@@ -1,0 +1,40 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: tool-calling-tests
+  datasource:
+    url: jdbc:postgresql://localhost:5432/nongfuai
+    username: nongfuai
+    password: nongfuai#123
+    driver-class-name: org.postgresql.Driver
+  ai:
+    deepseek:
+      api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
+      chat:
+        model: deepseek-flash
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
+    mcp:
+      server:
+        protocol: streamable
+        name: mcp-server
+        version: 1.0.0
+        tool-callback-converter: false
+      client:
+        type: sync
+        streamable-http:
+          connections:
+            amap:
+              url: https://mcp.amap.com
+              endpoint: /mcp?key=74d67fd19df368012cbe81ef474ee826
+
+  http:
+    clients:
+      imperative:
+        factory: jdk
+      reactive:
+        connector: jdk

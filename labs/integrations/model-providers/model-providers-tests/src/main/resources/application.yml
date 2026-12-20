@@ -1,0 +1,5 @@
+server:
+  port: 8115
+spring:
+  application:
+    name: model-providers-tests

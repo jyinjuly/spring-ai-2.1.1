@@ -1,0 +1,5 @@
+server:
+  port: 8121
+spring:
+  application:
+    name: upgrade-notes

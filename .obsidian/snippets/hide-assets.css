@@ -1,0 +1,5 @@
+/* 隐藏所有名为 assets 的文件夹（包含根目录与各级子目录） */
+.nav-folder:has(> .nav-folder-title[data-path='assets']),
+.nav-folder:has(> .nav-folder-title[data-path$='/assets']) {
+  display: none;
+}

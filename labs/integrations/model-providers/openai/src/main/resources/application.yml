@@ -1,0 +1,5 @@
+server:
+  port: 8105
+spring:
+  application:
+    name: openai

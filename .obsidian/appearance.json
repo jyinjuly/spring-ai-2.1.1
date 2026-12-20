@@ -1,0 +1,10 @@
+{
+  "showRibbon": false,
+  "cssTheme": "GitHub Dark Dimmed",
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "hide-assets",
+    "hide-sortspec",
+    "hide-labs"
+  ]
+}

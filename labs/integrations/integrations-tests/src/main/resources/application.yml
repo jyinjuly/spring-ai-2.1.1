@@ -1,0 +1,5 @@
+server:
+  port: 8119
+spring:
+  application:
+    name: integrations-tests

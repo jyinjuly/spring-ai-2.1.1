@@ -1,0 +1,5 @@
+server:
+  port: 8116
+spring:
+  application:
+    name: vector-stores

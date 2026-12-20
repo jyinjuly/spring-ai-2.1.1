@@ -1,0 +1,5 @@
+server:
+  port: 8112
+spring:
+  application:
+    name: quixotic-ai-jinfer-community

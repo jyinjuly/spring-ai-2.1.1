@@ -1,0 +1,5 @@
+server:
+  port: 8108
+spring:
+  application:
+    name: google-vertex-ai

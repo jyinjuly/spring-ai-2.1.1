@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.tengeer.springai</groupId>
+        <artifactId>integrations</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>model-providers</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>openai</module>
+        <module>anthropic</module>
+        <module>google-genai</module>
+        <module>google-vertex-ai</module>
+        <module>amazon-bedrock</module>
+        <module>mistral-ai</module>
+        <module>ollama</module>
+        <module>quixotic-ai-jinfer-community</module>
+        <module>jitllm-community</module>
+        <module>openai-compatible-endpoints</module>
+        <module>model-providers-tests</module>
+    </modules>
+</project>

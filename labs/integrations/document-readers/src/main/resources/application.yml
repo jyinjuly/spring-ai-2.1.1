@@ -1,0 +1,5 @@
+server:
+  port: 8118
+spring:
+  application:
+    name: document-readers

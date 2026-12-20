@@ -1,0 +1,4 @@
+/* 全局隐藏所有名为 sortspec.md 的文件 */
+.nav-file:has(> .nav-file-title[data-path$='sortspec.md']) {
+  display: none;
+}
