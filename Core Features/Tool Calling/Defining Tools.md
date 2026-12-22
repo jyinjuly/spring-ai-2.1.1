@@ -124,6 +124,8 @@ class WeatherTools {
 > [!quote]- 英文原文
 > For dynamic tool registration — when you don’t control the source class, or you want to build the tool definition at runtime — use `MethodToolCallback`:
 
+[methodToolCallback](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.DefiningToolsTest.methodToolCallback)  ^1vpt8f
+
 ```java
 Method method = ReflectionUtils.findMethod(WeatherTools.class, "getWeather", String.class);
 
@@ -149,6 +151,8 @@ MethodToolCallback callback = MethodToolCallback.builder()
 > [!quote]- 英文原文
 > For tools backed by a `Function`, `Supplier`, `Consumer`, or `BiFunction` — including lambdas and method references — use `FunctionToolCallback`:
 
+[functionToolCallback](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.DefiningToolsTest.functionToolCallback)  ^j89kro
+
 ```java
 FunctionToolCallback callback = FunctionToolCallback.builder("currentWeather", weatherService::getWeather)
     .description("Get the weather in location")
@@ -169,6 +173,8 @@ FunctionToolCallback callback = FunctionToolCallback.builder("currentWeather", w
 > [!quote]- 英文原文
 > Define a tool once as a `ToolCallback` bean and inject it where needed, then pass it with `.tools(…)`.
 > Spring AI also registers `ToolCallback` beans with the `ToolCallbackResolver`, which resolves a tool by name when the [[Tool Specification Reference#工具解析（Tool Resolution）|resolution fallback]] is enabled:
+
+[toolCallbackBean](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.DefiningToolsTest.toolCallbackBean)  ^9hmxlc
 
 ```java
 @Configuration(proxyBeanMethods = false)

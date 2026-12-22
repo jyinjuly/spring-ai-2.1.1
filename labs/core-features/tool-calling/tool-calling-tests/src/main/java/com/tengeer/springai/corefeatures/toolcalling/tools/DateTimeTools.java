@@ -7,9 +7,6 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-/**
- * [Tool Calling](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FTool%20Calling%2FTool%20Calling.md&block=2y7azv)
- */
 @Slf4j
 public class DateTimeTools {
 

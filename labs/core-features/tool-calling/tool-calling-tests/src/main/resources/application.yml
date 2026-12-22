@@ -11,7 +11,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   ai:
     deepseek:
-      api-key: sk-b35be0016d0a4b67a4bf9d77051eab81
+      api-key: ${DEEPSEEK_API_KEY}
       chat:
         model: deepseek-flash
     session:
@@ -30,7 +30,7 @@ spring:
           connections:
             amap:
               url: https://mcp.amap.com
-              endpoint: /mcp?key=74d67fd19df368012cbe81ef474ee826
+              endpoint: "/mcp?key=${AMAP_MCP_KEY}"
 
   http:
     clients:
