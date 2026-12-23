@@ -36,7 +36,7 @@ translated_at: 2026-12-20
 | 运行时机 | 父智能体的图运行到该节点时。 | 父智能体的模型调用该工具时。 |
 | 输入与输出 | 该智能体带类型的输入与输出。 | 由模型选择的参数，以及序列化为 JSON 的输出。 |
 | 对话 | 默认是父智能体对话的副本。 | 为空：子智能体只知道模型传给它的内容。 |
-| 适用场景 | 步骤可预先确定，例如先分诊再搜索，见 [[Subagents#GraphAgent 图智能体（GraphAgent）]]。 | 由模型决定是否委派，例如助手在需要时把任务的一部分交给专门的智能体，见[[Subagents#作为工具的智能体（Agent as a Tool）]]。 |
+| 适用场景 | 步骤可预先确定，例如先分诊再搜索，见 [[Subagents#GraphAgent 图智能体（GraphAgent）\|GraphAgent 图智能体]]。 | 由模型决定是否委派，例如助手在需要时把任务的一部分交给专门的智能体，见[[Subagents#作为工具的智能体（Agent as a Tool）\|作为工具的智能体]]。 |
 
 > [!quote]- 英文原文
 > An agent runs a subagent in two ways:
@@ -47,7 +47,7 @@ translated_at: 2026-12-20
 > | Run when | The graph of the parent agent reaches the node. | The model of the parent agent calls the tool. |
 > | Input and output | The typed input and output of the agent. | Arguments chosen by the model, and the output serialized as JSON. |
 > | Conversation | A copy of the conversation of the parent, by default. | Empty: the subagent only knows what the model passes to it. |
-> | Choose it for | Steps known in advance, like a triage followed by a search, see [[Subagents#GraphAgent 图智能体（GraphAgent）]]. | Delegation decided by the model, like an assistant that hands a part of the task to a specialized agent when it needs to, see [[Subagents#作为工具的智能体（Agent as a Tool）]]. |
+> | Choose it for | Steps known in advance, like a triage followed by a search, see [[Subagents#GraphAgent 图智能体（GraphAgent）\|GraphAgent]]. | Delegation decided by the model, like an assistant that hands a part of the task to a specialized agent when it needs to, see [[Subagents#作为工具的智能体（Agent as a Tool）\|Agent as a Tool]]. |
 
 ## GraphAgent 图智能体（GraphAgent）
 

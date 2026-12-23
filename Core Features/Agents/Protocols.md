@@ -25,14 +25,14 @@ translated_at: 2026-12-20
 | 协议 | 连接对象 | 在 Spring AI 中 |
 | --- | --- | --- |
 | [[Model Context Protocol]] | 智能体与其工具、资源和提示词。 | Spring AI 的一部分：同时支持两代协议的 MCP 客户端和服务器。 |
-| [Agent2Agent (A2A)](https://a2a-protocol.org/) | 智能体与其他智能体，无论它们用什么框架或语言构建。 | 孵化中：一个 [[Agent＜I, O＞ (Incubating)]] 将远程 A2A 智能体作为智能体调用，并且任何智能体（包括 `ChatClient`）都可以暴露为 A2A 智能体，见 [[Protocols#智能体间协议 A2A（A2A）]]。 |
+| [Agent2Agent (A2A)](https://a2a-protocol.org/) | 智能体与其他智能体，无论它们用什么框架或语言构建。 | 孵化中：一个 [[Agent＜I, O＞ (Incubating)]] 将远程 A2A 智能体作为智能体调用，并且任何智能体（包括 `ChatClient`）都可以暴露为 A2A 智能体，见 [[Protocols#智能体间协议 A2A（A2A）\|智能体间协议 A2A]]。 |
 | [Agent Client Protocol (ACP)](https://agentclientprotocol.com) | 编辑器或命令行客户端与其驱动的智能体。 | 社区项目：[[Community-Maintained#^community-integrations\|ACP Spring Boot 自动配置]] 让 Spring AI 智能体成为 ACP 服务器，而 [[Community-Maintained#^community-integrations\|Spring AI ACP Harness Client]] 让 Spring 应用能够驱动说 ACP 的编码智能体。 |
 
 > [!quote]- 英文原文
 > | Protocol | Connects | In Spring AI |
 > | --- | --- | --- |
 > | [[Model Context Protocol]] | An agent and its tools, resources and prompts. | Part of Spring AI: MCP clients and servers, for both generations of the protocol. |
-> | [Agent2Agent (A2A)](https://a2a-protocol.org/) | An agent and other agents, whatever framework or language they are built with. | Incubating: an [[Agent＜I, O＞ (Incubating)]] calls remote A2A agents as agents, and any agent, including a `ChatClient`, is exposed as an A2A agent, see [[Protocols#智能体间协议 A2A（A2A）]]. |
+> | [Agent2Agent (A2A)](https://a2a-protocol.org/) | An agent and other agents, whatever framework or language they are built with. | Incubating: an [[Agent＜I, O＞ (Incubating)]] calls remote A2A agents as agents, and any agent, including a `ChatClient`, is exposed as an A2A agent, see [[Protocols#智能体间协议 A2A（A2A）\|A2A]]. |
 > | [Agent Client Protocol (ACP)](https://agentclientprotocol.com) | An editor or command-line client and the agents it drives. | Community projects: [[Community-Maintained#^community-integrations\|ACP Spring Boot Autoconfiguration]] makes a Spring AI agent an ACP server, and the [[Community-Maintained#^community-integrations\|Spring AI ACP Harness Client]] lets a Spring application drive coding agents that speak ACP. |
 
 图中的智能体可以是 Spring AI 应用，也可以是用其他技术栈构建的智能体：协议让它们能够协同工作。

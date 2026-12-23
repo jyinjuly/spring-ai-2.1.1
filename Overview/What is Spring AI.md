@@ -82,8 +82,8 @@ Spring AI 位于你的应用与模型之间。在一个方向上，它为模型�
 | Agent<I, O> | [[Agent with ChatClient]] |
 | Agent<I, O> | [[Agent as a Graph]] |
 | Agent<I, O> | [[Subagents]] |
-| Agent<I, O> | [[Protocols#智能体间协议 A2A（A2A）]] |
-| Agent<I, O> | [[Agent＜I, O＞ (Incubating)#特性（Features）]] |
+| Agent<I, O> | [[Protocols#智能体间协议 A2A（A2A）\|智能体间协议 A2A]] |
+| Agent<I, O> | [[Agent＜I, O＞ (Incubating)#特性（Features）\|特性]] |
 | 模型 | [[Overview]] |
 | 模型 | [[Chat Models]] |
 | 模型 | [[Embedding Models]] |
@@ -134,17 +134,17 @@ Spring AI 位于你的应用与模型之间。在一个方向上，它为模型�
 | 底部栏 | [[Resilience and Safety]] |
 | Spring AI Community | [[Community-Maintained]] |
 | Spring AI Community | [[Agent Utils (Community)]] |
-| Spring AI Community | [[Agent Utils (Community)#Agent Skills 智能体技能（Agent Skills）]] |
-| Spring AI Community | [[Agent Utils (Community)#向用户提问（Questions to the User）]] |
+| Spring AI Community | [[Agent Utils (Community)#Agent Skills 智能体技能（Agent Skills）\|Agent Skills 智能体技能]] |
+| Spring AI Community | [[Agent Utils (Community)#向用户提问（Questions to the User）\|向用户提问]] |
 | Spring AI Community | [[Agent Utils (Community)]] |
 | Spring AI Community | [[Agent Utils (Community)]] |
-| Spring AI Community | [[Agent Utils (Community)#长期记忆（Long-Term Memory）]] |
-| Spring AI Community | [[Agent Utils (Community)#停止并观察循环（Stopping and Observing the Loop）]] |
+| Spring AI Community | [[Agent Utils (Community)#长期记忆（Long-Term Memory）\|长期记忆]] |
+| Spring AI Community | [[Agent Utils (Community)#停止并观察循环（Stopping and Observing the Loop）\|停止并观察循环]] |
 | Spring AI Community | [[Community-Maintained#^community-integrations\|Agent Client Protocol（ACP）]] |
 | Spring AI Community | [[Community-Maintained#^community-integrations\|ACP Harness 客户端]] |
 | Spring AI Community | [[Community-Maintained#^community-integrations\|Amazon Bedrock AgentCore]] |
 | Spring AI Community | [[MCP Security (Community)]] |
-| Spring AI Community | [[Decision Models#基于决策模型构建（Building on Decision Models）]] |
+| Spring AI Community | [[Decision Models#基于决策模型构建（Building on Decision Models）\|基于决策模型构建]] |
 | Spring AI Community | [[Community-Maintained#^community-integrations\|会话扩展]] |
 
 > [!quote]- 英文原文
@@ -161,8 +161,8 @@ Spring AI 位于你的应用与模型之间。在一个方向上，它为模型�
 > | Agent<I, O> | [[Agent with ChatClient]] |
 > | Agent<I, O> | [[Agent as a Graph]] |
 > | Agent<I, O> | [[Subagents]] |
-> | Agent<I, O> | [[Protocols#智能体间协议 A2A（A2A）]] |
-> | Agent<I, O> | [[Agent＜I, O＞ (Incubating)#特性（Features）]] |
+> | Agent<I, O> | [[Protocols#智能体间协议 A2A（A2A）\|A2A]] |
+> | Agent<I, O> | [[Agent＜I, O＞ (Incubating)#特性（Features）\|Features]] |
 > | Models | [[Overview]] |
 > | Models | [[Chat Models]] |
 > | Models | [[Embedding Models]] |
@@ -213,17 +213,17 @@ Spring AI 位于你的应用与模型之间。在一个方向上，它为模型�
 > | Bottom row | [[Resilience and Safety]] |
 > | Spring AI Community | [[Community-Maintained]] |
 > | Spring AI Community | [[Agent Utils (Community)]] |
-> | Spring AI Community | [[Agent Utils (Community)#Agent Skills 智能体技能（Agent Skills）]] |
-> | Spring AI Community | [[Agent Utils (Community)#向用户提问（Questions to the User）]] |
+> | Spring AI Community | [[Agent Utils (Community)#Agent Skills 智能体技能（Agent Skills）\|Agent Skills]] |
+> | Spring AI Community | [[Agent Utils (Community)#向用户提问（Questions to the User）\|Questions to the User]] |
 > | Spring AI Community | [[Agent Utils (Community)]] |
 > | Spring AI Community | [[Agent Utils (Community)]] |
-> | Spring AI Community | [[Agent Utils (Community)#长期记忆（Long-Term Memory）]] |
-> | Spring AI Community | [[Agent Utils (Community)#停止并观察循环（Stopping and Observing the Loop）]] |
+> | Spring AI Community | [[Agent Utils (Community)#长期记忆（Long-Term Memory）\|Long-Term Memory]] |
+> | Spring AI Community | [[Agent Utils (Community)#停止并观察循环（Stopping and Observing the Loop）\|Stopping and Observing the Loop]] |
 > | Spring AI Community | [[Community-Maintained#^community-integrations\|Agent Client Protocol (ACP)]] |
 > | Spring AI Community | [[Community-Maintained#^community-integrations\|ACP Harness Client]] |
 > | Spring AI Community | [[Community-Maintained#^community-integrations\|Amazon Bedrock AgentCore]] |
 > | Spring AI Community | [[MCP Security (Community)]] |
-> | Spring AI Community | [[Decision Models#基于决策模型构建（Building on Decision Models）]] |
+> | Spring AI Community | [[Decision Models#基于决策模型构建（Building on Decision Models）\|Building on Decision Models]] |
 > | Spring AI Community | [[Community-Maintained#^community-integrations\|Session Extensions]] |
 
 下表描述了主要的构建模块：

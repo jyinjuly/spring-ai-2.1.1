@@ -160,7 +160,7 @@ dependencies {
 | --- | --- | --- |
 | spring.ai.model.chat | 启用 Ollama 聊天模型。 | ollama |
 | spring.ai.ollama.chat.model | 要使用的[受支持模型](https://github.com/ollama/ollama?tab=readme-ov-file#model-library)的名称。 | mistral |
-| spring.ai.ollama.chat.format | 返回响应的格式。接受 `"json"`（任意 JSON 结构）或 JSON Schema 对象（强制结构）。详情请参阅[[Chat#结构化输出（Structured Outputs）]]。 | - |
+| spring.ai.ollama.chat.format | 返回响应的格式。接受 `"json"`（任意 JSON 结构）或 JSON Schema 对象（强制结构）。详情请参阅[[Chat#结构化输出（Structured Outputs）\|结构化输出]]。 | - |
 | spring.ai.ollama.chat.keep_alive | 控制请求结束后模型在内存中保持加载状态的时长 | 5m |
 | spring.ai.ollama.chat.think | 控制模型是否在给出最终答案之前输出其推理过程。 | - |
 
@@ -171,7 +171,7 @@ dependencies {
 > | --- | --- | --- |
 > | spring.ai.model.chat | Enable Ollama chat model. | ollama |
 > | spring.ai.ollama.chat.model | The name of the [supported model](https://github.com/ollama/ollama?tab=readme-ov-file#model-library) to use. | mistral |
-> | spring.ai.ollama.chat.format | The format to return a response in. Accepts either `"json"` (any JSON structure) or a JSON Schema object (enforced structure). See [[Chat#结构化输出（Structured Outputs）]] for details. | - |
+> | spring.ai.ollama.chat.format | The format to return a response in. Accepts either `"json"` (any JSON structure) or a JSON Schema object (enforced structure). See [[Chat#结构化输出（Structured Outputs）\|Structured Outputs]] for details. | - |
 > | spring.ai.ollama.chat.keep_alive | Controls how long the model will stay loaded into memory following the request | 5m |
 > | spring.ai.ollama.chat.think | Controls whether models emit their reasoning trace before the final answer. | - |
 

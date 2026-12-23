@@ -61,7 +61,7 @@ translated_at: 2026-12-20
 | [[Chat]] | 文本、图像 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
 | [[Chat]] | 文本、图像、音频；以文本或音频作答 | 是 | 是 | 是 | 是 | 是 | 否 | 是 |
 | [[Responses API]] | 文本、图像、PDF；以文本或图像作答 | 是 | 是 | 是 | 是 | 是 | 否 | - |
-| [[Anthropic#兼容 Anthropic 的端点（Anthropic-Compatible Endpoints）]]，通过 Anthropic 模块 | 文本、图像 | 是 | 是 | 是 | 是 | 取决于服务 | 否 | 是 |
+| [[Anthropic#兼容 Anthropic 的端点（Anthropic-Compatible Endpoints）\|兼容 Anthropic 的端点]]，通过 Anthropic 模块 | 文本、图像 | 是 | 是 | 是 | 是 | 取决于服务 | 否 | 是 |
 | [[Groq]]，通过 OpenAI 模块 | 文本、图像 | 是 | 是 | 是 | 是 | 取决于服务 | 否 | 是 |
 | [[NVIDIA]]，通过 OpenAI 模块 | 文本、图像 | 是 | 是 | 是 | 是 | 取决于服务 | 否 | 是 |
 | [[Perplexity]]，通过 OpenAI 模块 | 文本 | 否 | 是 | 是 | 是 | 取决于服务 | 否 | 是 |
@@ -80,7 +80,7 @@ translated_at: 2026-12-20
 > | [[Chat]] | text, image | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
 > | [[Chat]] | text, image, audio; answers with text or audio | Yes | Yes | Yes | Yes | Yes | No | Yes |
 > | [[Responses API]] | text, image, PDF; answers with text or images | Yes | Yes | Yes | Yes | Yes | No | - |
-> | [[Anthropic#兼容 Anthropic 的端点（Anthropic-Compatible Endpoints）]], through the Anthropic module | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes |
+> | [[Anthropic#兼容 Anthropic 的端点（Anthropic-Compatible Endpoints）\|Anthropic-Compatible Endpoints]], through the Anthropic module | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes |
 > | [[Groq]], through the OpenAI module | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes |
 > | [[NVIDIA]], through the OpenAI module | text, image | Yes | Yes | Yes | Yes | Depends on the service | No | Yes |
 > | [[Perplexity]], through the OpenAI module | text | No | Yes | Yes | Yes | Depends on the service | No | Yes |

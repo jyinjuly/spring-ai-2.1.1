@@ -50,7 +50,7 @@ SSE 传输已弃用，请参阅 [[Client Transports#SSE 传输属性（SSE Trans
 | `connections.[name].command` | 为 MCP 服务器执行的命令 | - |
 | `connections.[name].args` | 命令参数列表 | - |
 | `connections.[name].env` | 服务器进程的环境变量映射 | - |
-| `connections.[name].protocol` | 连接所使用的协议：`LEGACY` 或 `MODERN`。有关现代协议以及现代连接的 `client-scope` 和 `listen` 属性，请参阅 [[MCP 2026-07-28 Connections#STDIO 连接（STDIO Connections）]]。 | `LEGACY` |
+| `connections.[name].protocol` | 连接所使用的协议：`LEGACY` 或 `MODERN`。有关现代协议以及现代连接的 `client-scope` 和 `listen` 属性，请参阅 [[MCP 2026-07-28 Connections#STDIO 连接（STDIO Connections）\|STDIO 连接]]。 | `LEGACY` |
 
 > [!quote]- 英文原文
 > Properties for Standard I/O transport are prefixed with `spring.ai.mcp.client.stdio`:
@@ -62,7 +62,7 @@ SSE 传输已弃用，请参阅 [[Client Transports#SSE 传输属性（SSE Trans
 > | `connections.[name].command` | The command to execute for the MCP server | - |
 > | `connections.[name].args` | List of command arguments | - |
 > | `connections.[name].env` | Map of environment variables for the server process | - |
-> | `connections.[name].protocol` | The protocol the connection speaks: `LEGACY` or `MODERN`. See [[MCP 2026-07-28 Connections#STDIO 连接（STDIO Connections）]] for the modern protocol and for the `client-scope` and `listen` properties of a modern connection. | `LEGACY` |
+> | `connections.[name].protocol` | The protocol the connection speaks: `LEGACY` or `MODERN`. See [[MCP 2026-07-28 Connections#STDIO 连接（STDIO Connections）\|STDIO Connections]] for the modern protocol and for the `client-scope` and `listen` properties of a modern connection. | `LEGACY` |
 
 示例配置：
 

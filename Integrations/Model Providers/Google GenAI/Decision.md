@@ -161,24 +161,24 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 | 特性 | 是否支持 | 备注 |
 | --- | --- | --- |
 | 文本输入 | 是 |  |
-| 带媒体的文本 | 是 | 图像、音频、视频和 PDF 文档，可以内联数据或 URL 的形式提供。请参阅[[Decision#请求映射（Request Mapping）]]。 |
+| 带媒体的文本 | 是 | 图像、音频、视频和 PDF 文档，可以内联数据或 URL 的形式提供。请参阅[[Decision#请求映射（Request Mapping）\|请求映射]]。 |
 | 字段输入 | 是 | 以文本形式发送。 |
 | 对话输入 | 是 | 以文本形式发送。工具调用和工具结果以文本形式发送，推理内容不发送。 |
 | 概率 | 是 | 适用于全部三种问题。 |
 | 置信度 | 是 | 适用于选择和评分答案。 |
-| 拒绝 | 是 | 针对整个请求，而不是单个问题。请参阅[[Decision#被阻止的请求（Blocked Requests）]]。 |
+| 拒绝 | 是 | 针对整个请求，而不是单个问题。请参阅[[Decision#被阻止的请求（Blocked Requests）\|被阻止的请求]]。 |
 | 响应 id | 否 | API 不返回响应 id。 |
 
 > [!quote]- 英文原文
 > | Feature | Supported | Notes |
 > | --- | --- | --- |
 > | Text input | Yes |  |
-> | Text with media | Yes | Images, audio, video and PDF documents, as inline data or as a URL. See [[Decision#请求映射（Request Mapping）]]. |
+> | Text with media | Yes | Images, audio, video and PDF documents, as inline data or as a URL. See [[Decision#请求映射（Request Mapping）\|Request Mapping]]. |
 > | Fields input | Yes | Sent as text. |
 > | Conversation input | Yes | Sent as text. Tool calls and tool results are sent as text, reasoning is not. |
 > | Probabilities | Yes | For all three kinds of questions. |
 > | Confidence | Yes | For choice and score answers. |
-> | Refusals | Yes | For the whole request, not for one question. See [[Decision#被阻止的请求（Blocked Requests）]]. |
+> | Refusals | Yes | For the whole request, not for one question. See [[Decision#被阻止的请求（Blocked Requests）\|Blocked Requests]]. |
 > | Response id | No | The API returns none. |
 
 ## 请求映射（Request Mapping）

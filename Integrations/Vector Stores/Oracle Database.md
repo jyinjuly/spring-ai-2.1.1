@@ -152,7 +152,7 @@ List<Document> results = this.vectorStore.similaritySearch(SearchRequest.builder
 | --- | --- | --- |
 | `spring.ai.vectorstore.oracle.index-type` | 最近邻搜索索引类型。可选项包括 `NONE`——精确最近邻搜索，`IVF`——倒排平坦文件索引，其构建速度比 HNSW 更快、内存占用更少，但查询性能较低（在速度与召回之间的权衡）。`HNSW`——构建多层图，其构建速度比 IVF 更慢、内存占用更多，但查询性能更好（在速度与召回之间的权衡）。 | IVF |
 | `spring.ai.vectorstore.oracle.distance-type` | 搜索距离类型，可选 `COSINE`（默认）、`DOT`、`EUCLIDEAN`、`EUCLIDEAN_SQUARED` 和 `MANHATTAN`。<br>注意：如果向量已归一化，可以使用 `DOT` 或 `COSINE` 以获得最佳性能。 | COSINE |
-| `spring.ai.vectorstore.oracle.forced-normalization` | 允许在插入前以及相似度搜索时启用向量归一化（若为 true）。<br>谨慎：将其设为 true 是使用[[Vector Store API#API 概览（API Overview）]]的前提条件。<br>注意：如果向量已归一化，可以使用 `DOT` 或 `COSINE` 以获得最佳性能。 | false |
+| `spring.ai.vectorstore.oracle.forced-normalization` | 允许在插入前以及相似度搜索时启用向量归一化（若为 true）。<br>谨慎：将其设为 true 是使用[[Vector Store API#API 概览（API Overview）\|API 概览]]的前提条件。<br>注意：如果向量已归一化，可以使用 `DOT` 或 `COSINE` 以获得最佳性能。 | false |
 | `spring.ai.vectorstore.oracle.dimensions` | 嵌入维度。默认值 `-1` 会创建一个没有固定大小的嵌入列（`VECTOR(*, FLOAT64)`），最多接受 65535 个维度。维度在创建表时设置到嵌入列上。如果更改维度，还必须重新创建表。 | -1 |
 | `spring.ai.vectorstore.oracle.remove-existing-vector-store-table` | 启动时删除现有的表。 | false |
 | `spring.ai.vectorstore.oracle.initialize-schema` | 是否初始化所需的 schema。 | false |
@@ -163,7 +163,7 @@ List<Document> results = this.vectorStore.similaritySearch(SearchRequest.builder
 > | --- | --- | --- |
 > | `spring.ai.vectorstore.oracle.index-type` | Nearest neighbor search index type. Options are `NONE` - exact nearest neighbor search, `IVF` - Inverted Flat File index. It has faster build times and uses less memory than HNSW, but has lower query performance (in terms of speed-recall tradeoff). `HNSW` - creates a multilayer graph. It has slower build times and uses more memory than IVF, but has better query performance (in terms of speed-recall tradeoff). | IVF |
 > | `spring.ai.vectorstore.oracle.distance-type` | Search distance type among `COSINE` (default), `DOT`, `EUCLIDEAN`, `EUCLIDEAN_SQUARED`, and `MANHATTAN`.<br>NOTE: If vectors are normalized, you can use `DOT` or `COSINE` for best performance. | COSINE |
-> | `spring.ai.vectorstore.oracle.forced-normalization` | Allows enabling vector normalization (if true) before insertion and for similarity search.<br>CAUTION: Setting this to true is a requirement to allow for [[Vector Store API#API 概览（API Overview）]].<br>NOTE: If vectors are normalized, you can use `DOT` or `COSINE` for best performance. | false |
+> | `spring.ai.vectorstore.oracle.forced-normalization` | Allows enabling vector normalization (if true) before insertion and for similarity search.<br>CAUTION: Setting this to true is a requirement to allow for [[Vector Store API#API 概览（API Overview）\|API Overview]].<br>NOTE: If vectors are normalized, you can use `DOT` or `COSINE` for best performance. | false |
 > | `spring.ai.vectorstore.oracle.dimensions` | Embeddings dimension.<br>The default, `-1`, creates the embedding column without a fixed size (`VECTOR(*, FLOAT64)`), which accepts up to 65535 dimensions.<br>Dimensions are set to the embedding column on table creation.<br>If you change the dimensions, you have to re-create the table as well. | -1 |
 > | `spring.ai.vectorstore.oracle.remove-existing-vector-store-table` | Drops the existing table on start up. | false |
 > | `spring.ai.vectorstore.oracle.initialize-schema` | Whether to initialize the required schema. | false |

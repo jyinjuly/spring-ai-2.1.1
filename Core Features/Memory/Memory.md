@@ -24,7 +24,7 @@ Spring AI 为此提供了两套 API。
 | API | 状态 |
 | --- | --- |
 | [[Session API]] | 推荐的 API。会话把对话保存为仅追加的事件日志，而会话记忆则基于该日志的一个视图构建提示词。 |
-| [[Chat Memory (Legacy)]] | 自 2.1.0 起已弃用，并计划在 3.0.0 中移除。[[Chat Memory (Legacy)#VectorStoreChatMemoryAdvisor（VectorStoreChatMemoryAdvisor）]] 并未弃用。 |
+| [[Chat Memory (Legacy)]] | 自 2.1.0 起已弃用，并计划在 3.0.0 中移除。[[Chat Memory (Legacy)#VectorStoreChatMemoryAdvisor（VectorStoreChatMemoryAdvisor）\|VectorStoreChatMemoryAdvisor]] 并未弃用。 |
 
 > [!quote]- 英文原文
 > Spring AI has two APIs for this.
@@ -32,7 +32,7 @@ Spring AI 为此提供了两套 API。
 > | API | Status |
 > | --- | --- |
 > | [[Session API]] | The recommended API. A session keeps the conversation as an append-only log of events, and session memory builds the prompt from a view of that log. |
-> | [[Chat Memory (Legacy)]] | Deprecated since 2.1.0 and scheduled for removal in 3.0.0. The [[Chat Memory (Legacy)#VectorStoreChatMemoryAdvisor（VectorStoreChatMemoryAdvisor）]] is not deprecated. |
+> | [[Chat Memory (Legacy)]] | Deprecated since 2.1.0 and scheduled for removal in 3.0.0. The [[Chat Memory (Legacy)#VectorStoreChatMemoryAdvisor（VectorStoreChatMemoryAdvisor）\|VectorStoreChatMemoryAdvisor]] is not deprecated. |
 
 新应用请使用会话记忆。如果你已经在使用 `ChatMemory` API，[[Chat Memory to Session Memory|迁移到会话记忆]] 说明了如何将一套 API 映射到另一套 API。
 

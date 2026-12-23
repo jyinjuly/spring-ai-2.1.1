@@ -262,6 +262,8 @@ var chatClient = ChatClient.builder(chatModel)
 > Opt out per call by setting `AdvisorParams.toolCallingAdvisorAutoRegister(false)` on the request.
 > You become responsible for detecting tool calls in the `ChatResponse` and executing them via `ToolCallingManager`:
 
+[userControlledToolExecution](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.TheToolCallingLoopTest.userControlledToolExecution)  ^32ibap
+
 ```java
 ChatClient chatClient = ...
 ToolCallingManager toolCallingManager = ToolCallingManager.builder().build();

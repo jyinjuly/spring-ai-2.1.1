@@ -206,7 +206,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 | 特性 | 是否支持 | 备注 |
 | --- | --- | --- |
 | 文本输入 | 是 | |
-| 带图像的文本 | 是 | 仅支持图像，且仅支持以内联数据形式提供，不支持托管 URL。请参阅[[Decision#请求映射（Request Mapping）]]。 |
+| 带图像的文本 | 是 | 仅支持图像，且仅支持以内联数据形式提供，不支持托管 URL。请参阅[[Decision#请求映射（Request Mapping）\|请求映射]]。 |
 | 字段输入 | 是 | |
 | 对话输入 | 是 | 工具调用和工具结果以文本形式发送，推理内容不发送。 |
 | 概率 | 是 | 适用于全部三种问题。 |
@@ -218,7 +218,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 > | Feature | Supported | Notes |
 > | --- | --- | --- |
 > | Text input | Yes | |
-> | Text with images | Yes | Only images, and only as inline data, not as hosted URLs. See [[Decision#请求映射（Request Mapping）]]. |
+> | Text with images | Yes | Only images, and only as inline data, not as hosted URLs. See [[Decision#请求映射（Request Mapping）\|Request Mapping]]. |
 > | Fields input | Yes | |
 > | Conversation input | Yes | Tool calls and tool results are sent as text, reasoning is not. |
 > | Probabilities | Yes | For all three kinds of questions. |

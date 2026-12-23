@@ -522,10 +522,10 @@ for (MessagePart part : message.getParts()) {
 | --- | --- |
 | `n`、停止序列、频率与存在惩罚、`seed`、`logit_bias`、`topK` | 没有对应的 Responses 设置。每个选项只警告一次，随后被忽略。 |
 | 音频输入与输出 | 该端点不支持，并会以明确的错误消息拒绝。 |
-| 服务器端会话状态 | 未实现；请参阅[[Responses API#无状态性（Statelessness）]]。 |
-| `store` | 始终按 `false` 发送且不可配置，因为存储的响应不会返回可用于重放的推理内容。请参阅[[Responses API#无状态性（Statelessness）]]。 |
+| 服务器端会话状态 | 未实现；请参阅[[Responses API#无状态性（Statelessness）\|无状态性]]。 |
+| `store` | 始终按 `false` 发送且不可配置，因为存储的响应不会返回可用于重放的推理内容。请参阅[[Responses API#无状态性（Statelessness）\|无状态性]]。 |
 | 后台执行、上下文压缩、MCP 审批、WebSocket 模式 | 未实现。 |
-| 跨轮次的推理连续性 | 除 `InMemoryChatMemoryRepository` 之外的聊天记忆存储库会丢失该连续性，因为它们不持久化消息部分。使用 `InMemoryChatMemoryRepository`、[[Session API]]的存储库时，以及在工具循环内，连续性会得以保留。请参阅[[Responses API#助手轮次的无损重放（Lossless replay of assistant turns）]]。 |
+| 跨轮次的推理连续性 | 除 `InMemoryChatMemoryRepository` 之外的聊天记忆存储库会丢失该连续性，因为它们不持久化消息部分。使用 `InMemoryChatMemoryRepository`、[[Session API]]的存储库时，以及在工具循环内，连续性会得以保留。请参阅[[Responses API#助手轮次的无损重放（Lossless replay of assistant turns）\|助手轮次的无损重放]]。 |
 | OpenAI 兼容后端（vLLM、Ollama、LiteLLM、网关） | 它们通常实现了 `/v1/chat/completions` 而未实现 `/v1/responses`。因此 Chat Completions 仍是默认选项。 |
 | GitHub Models | GitHub Models 不支持 Responses API |
 
@@ -534,10 +534,10 @@ for (MessagePart part : message.getParts()) {
 > | --- | --- |
 > | `n`, stop sequences, frequency and presence penalties, `seed`, `logit_bias`, `topK` | No Responses equivalent. Warned about once per option and ignored. |
 > | Audio in and out | Not supported by the endpoint. Rejected with a clear message. |
-> | Server-side conversation state | Not implemented; see [[Responses API#无状态性（Statelessness）]]. |
-> | `store` | Always sent as `false` and not configurable, because a stored response returns no reasoning to replay. See [[Responses API#无状态性（Statelessness）]]. |
+> | Server-side conversation state | Not implemented; see [[Responses API#无状态性（Statelessness）\|Statelessness]]. |
+> | `store` | Always sent as `false` and not configurable, because a stored response returns no reasoning to replay. See [[Responses API#无状态性（Statelessness）\|Statelessness]]. |
 > | Background execution, context compaction, MCP approvals, WebSocket mode | Not implemented. |
-> | Reasoning continuity across turns | Lost with the chat memory repositories other than `InMemoryChatMemoryRepository`, because they do not persist message parts. Preserved with `InMemoryChatMemoryRepository`, with the [[Session API]] repositories, and within a tool loop. See [[Responses API#助手轮次的无损重放（Lossless replay of assistant turns）]]. |
+> | Reasoning continuity across turns | Lost with the chat memory repositories other than `InMemoryChatMemoryRepository`, because they do not persist message parts. Preserved with `InMemoryChatMemoryRepository`, with the [[Session API]] repositories, and within a tool loop. See [[Responses API#助手轮次的无损重放（Lossless replay of assistant turns）\|Lossless replay of assistant turns]]. |
 > | OpenAI-compatible backends (vLLM, Ollama, LiteLLM, gateways) | Frequently implement `/v1/chat/completions` but not `/v1/responses`. Chat Completions remains the default for that reason. |
 > | GitHub Models | GitHub Models do not support the Responses API |
 

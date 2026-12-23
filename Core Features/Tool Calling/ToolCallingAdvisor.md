@@ -67,13 +67,13 @@ var chatClient = ChatClient.builder(chatModel)
 
 ### Builder 选项（Builder Options）
 
-| 选项 | 描述 | 默认值 |
-| --- | --- | --- |
-| `toolCallingManager(ToolCallingManager)` | 用于执行工具调用的 `ToolCallingManager` 实例。 | 自动构建的实例 |
-| `toolExecutionEligibilityChecker(ToolExecutionEligibilityChecker)` | 判断某个模型响应是否应触发另一次工具调用迭代的谓词。默认检查 `chatResponse.hasToolCalls()`。可覆盖它来应用提供方特定的停止原因逻辑（例如除是否存在工具调用之外，再检查 finish-reason 字段）。 | `chatResponse → chatResponse != null && chatResponse.hasToolCalls()` |
-| `advisorOrder(int)` | 该 advisor 在链中被应用的顺序。必须大于 `BaseAdvisor.HIGHEST_PRECEDENCE` 且小于 `BaseAdvisor.LOWEST_PRECEDENCE`。它决定了哪些其他 advisor 运行在循环内部、哪些运行在外部。 | `HIGHEST_PRECEDENCE + 300` |
-| `conversationHistoryEnabled(boolean)` | 该 advisor 是否在内部跨迭代维护对话历史。为 `true`（默认值）时，循环内的每次 LLM 调用都会收到此前所有工具调用与响应的完整历史，这些历史由 advisor 自身管理。为 `false` 时，advisor 只转发最新一条消息——当循环内有 `MemoryAdvisor` 接管历史管理时，这很有用。 | `true` |
-| `disableInternalConversationHistory()` | `conversationHistoryEnabled(false)` 的快捷方式。 | — |
+| 选项                                                                 | 描述                                                                                                                                                              | 默认值                                                                  |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `toolCallingManager(ToolCallingManager)`                           | 用于执行工具调用的 `ToolCallingManager` 实例。                                                                                                                              | 自动构建的实例                                                              |
+| `toolExecutionEligibilityChecker(ToolExecutionEligibilityChecker)` | 判断某个模型响应是否应触发另一次工具调用迭代的谓词。默认检查 `chatResponse.hasToolCalls()`。可覆盖它来应用提供方特定的停止原因逻辑（例如除是否存在工具调用之外，再检查 finish-reason 字段）。                                           | `chatResponse → chatResponse != null && chatResponse.hasToolCalls()` |
+| `advisorOrder(int)`                                                | 该 advisor 在链中被应用的顺序。必须大于 `BaseAdvisor.HIGHEST_PRECEDENCE` 且小于 `BaseAdvisor.LOWEST_PRECEDENCE`。它决定了哪些其他 advisor 运行在循环内部、哪些运行在外部。                                 | `HIGHEST_PRECEDENCE + 300`                                           |
+| `conversationHistoryEnabled(boolean)`                              | 该 advisor 是否在内部跨迭代维护对话历史。为 `true`（默认值）时，循环内的每次 LLM 调用都会收到此前所有工具调用与响应的完整历史，这些历史由 advisor 自身管理。为 `false` 时，advisor 只转发最新一条消息——当循环内有 `MemoryAdvisor` 接管历史管理时，这很有用。 | `true`                                                               |
+| `disableInternalConversationHistory()`                             | `conversationHistoryEnabled(false)` 的快捷方式。                                                                                                                      | —                                                                    |
 
 > [!quote]- 英文原文
 > | Option | Description | Default |
@@ -199,13 +199,13 @@ protected List<Message> doGetNextInstructionsForToolCall(
         ToolExecutionResult toolExecutionResult);
 ```
 
-| 钩子 | 作用与调用时机 |
-| --- | --- |
-| `doInitializeLoop` | 在第一次迭代之前调用一次。用于设置会话作用域的状态（索引、缓存、增强的提示词）。 |
-| `doBeforeCall` | 每次迭代之前调用。用于注入或移除工具、修改选项，或添加每次迭代的上下文。返回的请求就是发送给模型的请求。 |
-| `doAfterCall` | 每次迭代的模型响应之后调用。用于记录每次迭代的观测信息，或在循环决定是否继续之前转换响应。 |
-| `doFinalizeLoop` | 循环结束后调用一次。用于上报汇总指标、清理会话状态，或附加最终转换。 |
-| `doGetNextInstructionsForToolCall` | 决定下一次迭代向模型发送哪些消息。默认行为取决于 `conversationHistoryEnabled`：为 `true` 时返回完整对话历史；为 `false` 时只返回系统消息和最新的工具响应。这只影响转发给链中其余部分的内容——[[Tool Specification Reference#工具调用限制（Tool Call Limits）]]始终基于当前轮次的完整历史来评估，与此设置无关。 |
+| 钩子                                 | 作用与调用时机                                                                                                                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `doInitializeLoop`                 | 在第一次迭代之前调用一次。用于设置会话作用域的状态（索引、缓存、增强的提示词）。                                                                                                                                                                         |
+| `doBeforeCall`                     | 每次迭代之前调用。用于注入或移除工具、修改选项，或添加每次迭代的上下文。返回的请求就是发送给模型的请求。                                                                                                                                                             |
+| `doAfterCall`                      | 每次迭代的模型响应之后调用。用于记录每次迭代的观测信息，或在循环决定是否继续之前转换响应。                                                                                                                                                                    |
+| `doFinalizeLoop`                   | 循环结束后调用一次。用于上报汇总指标、清理会话状态，或附加最终转换。                                                                                                                                                                               |
+| `doGetNextInstructionsForToolCall` | 决定下一次迭代向模型发送哪些消息。默认行为取决于 `conversationHistoryEnabled`：为 `true` 时返回完整对话历史；为 `false` 时只返回系统消息和最新的工具响应。这只影响转发给链中其余部分的内容——[[Tool Specification Reference#工具调用限制（Tool Call Limits）\| 工具调用限制]]始终基于当前轮次的完整历史来评估，与此设置无关。 |
 
 > [!quote]- 英文原文
 > | Hook | When and what for |
@@ -214,7 +214,7 @@ protected List<Message> doGetNextInstructionsForToolCall(
 > | `doBeforeCall` | Before each iteration. Use to inject or remove tools, mutate options, or add per-iteration context. The returned request is what gets sent to the model. |
 > | `doAfterCall` | After each iteration’s model response. Use to record per-iteration observations or transform the response before the loop decides whether to continue. |
 > | `doFinalizeLoop` | Once, after the loop ends. Use to emit aggregate metrics, clean up session state, or attach a final transformation. |
-> | `doGetNextInstructionsForToolCall` | Decides what messages the next iteration sends to the model. The default behavior depends on `conversationHistoryEnabled`: when `true`, returns the full conversation history; when `false`, returns only the system message and the latest tool response. This only affects what’s forwarded to the rest of the chain — [[Tool Specification Reference#工具调用限制（Tool Call Limits）]] are always evaluated against the complete history for the current turn, independent of this setting. |
+> | `doGetNextInstructionsForToolCall` | Decides what messages the next iteration sends to the model. The default behavior depends on `conversationHistoryEnabled`: when `true`, returns the full conversation history; when `false`, returns only the system message and the latest tool response. This only affects what’s forwarded to the rest of the chain — [[Tool Specification Reference#工具调用限制（Tool Call Limits）\| tool call limit]] are always evaluated against the complete history for the current turn, independent of this setting. |
 
 ### 流式路径钩子（Stream-Path Hooks）
 
@@ -356,6 +356,8 @@ public class MyAuditingToolCallingAdvisor extends ToolCallingAdvisor {
 > [!quote]- 英文原文
 > When driving the loop manually with `.stream()`, each iteration produces a chunk `Flux`. You aggregate the chunks for tool-call detection using `ChatClientMessageAggregator`, while still forwarding the raw stream to your downstream subscriber (e.g. an SSE endpoint):
 
+[userControlledStreaming](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingAdvisorTest.userControlledStreaming)  ^grsquq
+
 ```java
 ChatClient chatClient = ...
 ToolCallingManager toolCallingManager = ToolCallingManager.builder().build();
@@ -455,6 +457,8 @@ public class ToolCallObservingAdvisor implements CallAdvisor, StreamAdvisor {
 
 > [!quote]- 英文原文
 > Register the observing advisor alongside the auto-registered `ToolCallingAdvisor`:
+
+[customizedAdvisorInsideLoop](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingAdvisorTest.customizedAdvisorInsideLoop)  ^x5hmd0
 
 ```java
 var chatClient = ChatClient.builder(chatModel)

@@ -55,20 +55,20 @@ fun <R : Any> resumeRun(runId: RunIdentification, value: R): AgentRun<O>
 
 | 智能体 | 用途 |
 | --- | --- |
-| `ModelGraphAgent` | 以图的方式构建一个拥有模型和工具的智能体，参见 [[Agent as a Graph#模型图 Agent（ModelGraphAgent）]]。 |
-| `GraphAgent` | 用图来编排其他智能体，自身不带模型，参见 [[Subagents#GraphAgent 图智能体（GraphAgent）]]。 |
+| `ModelGraphAgent` | 以图的方式构建一个拥有模型和工具的智能体，参见 [[Agent as a Graph#模型图 Agent（ModelGraphAgent）\|模型图 Agent]]。 |
+| `GraphAgent` | 用图来编排其他智能体，自身不带模型，参见 [[Subagents#GraphAgent 图智能体（GraphAgent）\|GraphAgent 图智能体]]。 |
 | `ChatClientAgent` | 把一个 `ChatClient`（连同它的工具和 advisor）暴露为 `Agent<String, O>`，其中 `O` 是其结构化输出类型，若为文本则为 `String`。 |
-| `A2ARemoteAgent` | 通过 A2A 协议调用远程智能体，参见 [[Protocols#智能体间协议 A2A（A2A）]]。 |
+| `A2ARemoteAgent` | 通过 A2A 协议调用远程智能体，参见 [[Protocols#智能体间协议 A2A（A2A）\|智能体间协议 A2A]]。 |
 
 > [!quote]- 英文原文
 > The following agents implement `Agent<I, O>`:
 >
 > | Agent | Use it to |
 > | --- | --- |
-> | `ModelGraphAgent` | Build an agent as a graph that owns a model and tools, see [[Agent as a Graph#模型图 Agent（ModelGraphAgent）]]. |
-> | `GraphAgent` | Orchestrate other agents with a graph, without a model of its own, see [[Subagents#GraphAgent 图智能体（GraphAgent）]]. |
+> | `ModelGraphAgent` | Build an agent as a graph that owns a model and tools, see [[Agent as a Graph#模型图 Agent（ModelGraphAgent）\|ModelGraphAgent]]. |
+> | `GraphAgent` | Orchestrate other agents with a graph, without a model of its own, see [[Subagents#GraphAgent 图智能体（GraphAgent）\|GraphAgent]]. |
 > | `ChatClientAgent` | Expose a `ChatClient`, with its tools and advisors, as an `Agent<String, O>`, `O` being its structured output type, or `String` for text. |
-> | `A2ARemoteAgent` | Call a remote agent through the A2A protocol, see [[Protocols#智能体间协议 A2A（A2A）]]. |
+> | `A2ARemoteAgent` | Call a remote agent through the A2A protocol, see [[Protocols#智能体间协议 A2A（A2A）\|A2A]]. |
 
 每个智能体的行为都可以用[[Agent＜I, O＞ (Incubating)#特性（Features）|特性]]来扩展，例如对话记忆、持久化执行或人在回路。概览请参见[发布公告博客](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement)，各项特性的细节请参见[设计文档](https://github.com/spring-projects-experimental/spring-ai-agent/blob/main/DESIGN.md)。
 

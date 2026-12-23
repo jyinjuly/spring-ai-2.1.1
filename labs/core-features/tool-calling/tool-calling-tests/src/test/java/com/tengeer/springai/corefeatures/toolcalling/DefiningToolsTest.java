@@ -15,7 +15,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.util.ReflectionUtils;
-import org.springframework.web.client.RestClient;
 
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -36,7 +35,7 @@ class DefiningToolsTest {
     private final ChatClient chatClient;
 
     @Autowired
-    public DefiningToolsTest(ChatClient.Builder chatClientBuilder, SessionService sessionService, RestClient.Builder restClientBuilder) {
+    public DefiningToolsTest(ChatClient.Builder chatClientBuilder, SessionService sessionService) {
         chatClient = chatClientBuilder
                 .defaultAdvisors(SessionAdvisors
                         .builder(sessionService).sessionIdInToolContext(true)

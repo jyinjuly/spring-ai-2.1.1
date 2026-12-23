@@ -113,7 +113,7 @@ dependencies {
 | `spring.ai.jinfer.decision.model` | **必需。** 决策模型的本地 GGUF 路径或模型引用。 | - |
 | `spring.ai.jinfer.decision.companions.media` | 模型的多模态投影器（`mmproj`），以路径或模型引用指定。使用图像、视频和音频输入时必需。 | - |
 | `spring.ai.jinfer.decision.context-capacity` | 一次输入及其所有问题的 token 数上限；媒体嵌入的每一行计为一个 token。`0` 使用 4096，若模型的最大上下文长度更小则使用该长度。`-1` 使用模型的最大上下文长度。超过模型最大值的值会导致启动失败。 | `0` |
-| `spring.ai.jinfer.decision.independent` | 将一次调用中的每个问题都当作单独提问来回答。参见[[Decision#在一次调用中提出多个问题（Several Questions in One Call）]]。 | `false` |
+| `spring.ai.jinfer.decision.independent` | 将一次调用中的每个问题都当作单独提问来回答。参见[[Decision#在一次调用中提出多个问题（Several Questions in One Call）\|在一次调用中提出多个问题]]。 | `false` |
 
 > [!quote]- 英文原文
 > | Property | Description | Default |
@@ -122,7 +122,7 @@ dependencies {
 > | `spring.ai.jinfer.decision.model` | **Required.** A local GGUF path or a model reference for a decision model. | - |
 > | `spring.ai.jinfer.decision.companions.media` | The model’s multimodal projector (`mmproj`), given as a path or a model reference. Required for image, video and audio input. | - |
 > | `spring.ai.jinfer.decision.context-capacity` | The upper bound of an input together with its questions, in tokens, where each row of media embeddings counts as one token. `0` uses 4096, or the model’s maximum context length when it is smaller. `-1` uses the model’s maximum context length. A value above the model’s maximum fails at startup. | `0` |
-> | `spring.ai.jinfer.decision.independent` | Answers each question of a call as if it were asked alone. See [[Decision#在一次调用中提出多个问题（Several Questions in One Call）]]. | `false` |
+> | `spring.ai.jinfer.decision.independent` | Answers each question of a call as if it were asked alone. See [[Decision#在一次调用中提出多个问题（Several Questions in One Call）\|Several Questions in One Call]]. | `false` |
 
 Liquid AI 的 d1 配置如下所示，其中包含用于图像和视频输入的投影器：
 

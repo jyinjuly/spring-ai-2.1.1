@@ -84,7 +84,7 @@ dependencies {
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
-| `spring.ai.jinfer.speech.model` | 本地 GGUF 路径，或用于语音模型的[[Chat#模型引用（Model References）]]。设置该属性即会创建 bean。 | - |
+| `spring.ai.jinfer.speech.model` | 本地 GGUF 路径，或用于语音模型的[[Chat#模型引用（Model References）\|模型引用]]。设置该属性即会创建 bean。 | - |
 | `spring.ai.jinfer.speech.companions.<capability>` | 模型的辅助文件，以路径或模型引用的形式给出：Inflect 使用 `lexicon`，Kokoro 使用 `voice`。 | - |
 | `spring.ai.jinfer.speech.speed` | 对未指定语速的请求所使用的语速，取值范围从 `0.5` 到 `2.0`，其中 `1.0` 是模型的自然语速。未设置时，使用模型自身的语速。 | - |
 | `spring.ai.jinfer.speech.max-input-chars` | 在合成开始前，若输入文本的 UTF-16 代码单元数（`String.length()`）超过此值，则以 `IllegalArgumentException` 拒绝该输入。合成开销会随输入长度增长，因此没有上限时，单个请求就可能占满 CPU。`0` 表示采用 OpenAI 的 4096 字符限制。 | `0` |
@@ -92,7 +92,7 @@ dependencies {
 > [!quote]- 英文原文
 > | Property | Description | Default |
 > | --- | --- | --- |
-> | `spring.ai.jinfer.speech.model` | A local GGUF path or a [[Chat#模型引用（Model References）]] for a speech model. Setting it creates the bean. | - |
+> | `spring.ai.jinfer.speech.model` | A local GGUF path or a [[Chat#模型引用（Model References）\|Model References]] for a speech model. Setting it creates the bean. | - |
 > | `spring.ai.jinfer.speech.companions.<capability>` | An auxiliary file for the model, given as a path or a model reference: `lexicon` for Inflect, `voice` for Kokoro. | - |
 > | `spring.ai.jinfer.speech.speed` | The speaking rate for requests that set none, from `0.5` to `2.0`, where `1.0` is the model’s natural rate. When unset, the model’s own pace is used. | - |
 > | `spring.ai.jinfer.speech.max-input-chars` | Rejects, with an `IllegalArgumentException`, input text longer than this many UTF-16 code units (`String.length()`) before synthesis starts. Synthesis cost grows with the input length, so an unbounded limit would let one request tie up the CPU. `0` applies OpenAI’s 4096-character limit. | `0` |

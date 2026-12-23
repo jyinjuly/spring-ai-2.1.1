@@ -298,7 +298,7 @@ dependencies {
 | `spring.ai.jinfer.chat.companions.<capability>` | 某项能力的辅助文件，以路径或模型引用给出。使用 `media` 指定多模态投影器（`mmproj`），使用 `speculation` 指定草稿头。 | - |
 | `spring.ai.jinfer.chat.context-capacity` | 对话上下文的上限，以 token 计。`0` 选择默认值，`-1` 选择模型的最大上下文长度。高于模型最大值的取值会在启动时失败。 | `0`（4096，若模型最大值更小则取该最大值） |
 | `spring.ai.jinfer.chat.retained-sessions` | 保留在内存中的已完成对话状态数量。扩展其中某个状态的后续请求会复用其状态，而不必重新处理整个历史记录。`0` 表示不保留任何状态。 | `1` |
-| `spring.ai.jinfer.chat.prompt-cache` | 启动时以只读方式加载的缓存提示词文件（`.jkv`）的路径。请参阅[[Chat#提示词缓存（Prompt Caching）]]。 | - |
+| `spring.ai.jinfer.chat.prompt-cache` | 启动时以只读方式加载的缓存提示词文件（`.jkv`）的路径。请参阅[[Chat#提示词缓存（Prompt Caching）\|提示词缓存]]。 | - |
 | `spring.ai.jinfer.chat.temperature` | 采样温度。`0` 表示贪心解码。 | 模型的推荐值，否则为 `0.8` |
 | `spring.ai.jinfer.chat.top-p` | 核采样（nucleus sampling）的概率质量，取值范围为 `(0, 1]`。 | 模型的推荐值，否则为 `0.95` |
 | `spring.ai.jinfer.chat.top-k` | top-k 截断值。`0` 表示禁用。 | 模型的推荐值，否则为 `40` |
@@ -309,7 +309,7 @@ dependencies {
 | `spring.ai.jinfer.chat.max-reasoning-tokens` | 用于推理的最大 token 数量。`-1` 取消限制。 | 模型系列自身的策略 |
 | `spring.ai.jinfer.chat.reasoning-cutoff-message` | 达到推理限制时插入的文本，以模型自身口吻表述。 | 一个段落分隔 |
 | `spring.ai.jinfer.chat.timeout` | 单次生成的挂钟时间上限，例如 `30s`。 | - |
-| `spring.ai.jinfer.chat.output-modalities` | 回复的组成形式。`text,audio` 让具有语音能力的模型以语音作答并附带文字转录；`audio` 则让它只说话，不附带转录。允许 `audio` 会关闭推理。请参阅[[Chat#语音回复（Spoken Replies）]]。 | 仅文本 |
+| `spring.ai.jinfer.chat.output-modalities` | 回复的组成形式。`text,audio` 让具有语音能力的模型以语音作答并附带文字转录；`audio` 则让它只说话，不附带转录。允许 `audio` 会关闭推理。请参阅[[Chat#语音回复（Spoken Replies）\|语音回复]]。 | 仅文本 |
 | `spring.ai.jinfer.chat.speculation-depth` | 推测解码中每个验证步骤的草稿 token 数量，取值为 `0` 到 `8`。`0` 表示禁用。它只对带有草稿头的模型生效：配有 `speculation` 伴随组件的 Gemma 4，或内嵌 MTP 头的 Qwen 3.5 GGUF。 | `0` |
 
 > [!quote]- 英文原文
@@ -320,7 +320,7 @@ dependencies {
 > | spring.ai.jinfer.chat.companions.<capability> | An auxiliary file for a capability, given as a path or a model reference. Use `media` for a multimodal projector (`mmproj`) and `speculation` for a draft head. | - |
 > | spring.ai.jinfer.chat.context-capacity | The upper bound of the conversation context, in tokens. `0` selects the default, and `-1` selects the model’s maximum context length. A value above the model’s maximum fails at startup. | `0` (4096, or the model maximum when smaller) |
 > | spring.ai.jinfer.chat.retained-sessions | The number of finished conversation states kept in memory. A follow-up request that extends one of them reuses its state instead of processing the whole history again. `0` keeps none. | `1` |
-> | spring.ai.jinfer.chat.prompt-cache | The path of a cached-prompt file (`.jkv`) to load read-only at startup. See [[Chat#提示词缓存（Prompt Caching）]]. | - |
+> | spring.ai.jinfer.chat.prompt-cache | The path of a cached-prompt file (`.jkv`) to load read-only at startup. See [[Chat#提示词缓存（Prompt Caching）\|Prompt Caching]]. | - |
 > | spring.ai.jinfer.chat.temperature | The sampling temperature. `0` gives greedy decoding. | The model’s recommendation, otherwise `0.8` |
 > | spring.ai.jinfer.chat.top-p | The nucleus sampling probability mass, in `(0, 1]`. | The model’s recommendation, otherwise `0.95` |
 > | spring.ai.jinfer.chat.top-k | The top-k cutoff. `0` disables it. | The model’s recommendation, otherwise `40` |
@@ -331,7 +331,7 @@ dependencies {
 > | spring.ai.jinfer.chat.max-reasoning-tokens | The maximum number of tokens spent on reasoning. `-1` removes the limit. | The model family’s policy |
 > | spring.ai.jinfer.chat.reasoning-cutoff-message | The text inserted when the reasoning limit is reached, phrased as the model’s own words. | A paragraph break |
 > | spring.ai.jinfer.chat.timeout | The wall-clock time limit for one generation, for example `30s`. | - |
-> | spring.ai.jinfer.chat.output-modalities | What a reply is made of. `text,audio` makes a model with a voice answer in speech with its transcript, and `audio` makes it speak without one. Allowing `audio` turns reasoning off. See [[Chat#语音回复（Spoken Replies）]]. | Text only |
+> | spring.ai.jinfer.chat.output-modalities | What a reply is made of. `text,audio` makes a model with a voice answer in speech with its transcript, and `audio` makes it speak without one. Allowing `audio` turns reasoning off. See [[Chat#语音回复（Spoken Replies）\|Spoken Replies]]. | Text only |
 > | spring.ai.jinfer.chat.speculation-depth | The number of draft tokens per verification step for speculative decoding, from `0` to `8`. `0` disables it. It has an effect only on a model with a draft head: Gemma 4 with a `speculation` companion, or a Qwen 3.5 GGUF that embeds an MTP head. | `0` |
 
 > [!tip] 提示
@@ -379,9 +379,9 @@ Spring 会创建 `JinferChatModel` bean，并在应用程序关闭时将其关�
 | `maxReasoningTokens` | 推理 token 的最大数量。`-1` 取消限制。 |
 | `reasoningCutoffMessage` | 达到推理限制时插入的文本。 |
 | `timeout` | 生成的时间上限。 |
-| `outputSchema` | 回复必须符合的 JSON schema。jinfer 在采样 token 时会强制执行该约束。请参阅[[Chat#结构化输出（Structured Output）]]。 |
+| `outputSchema` | 回复必须符合的 JSON schema。jinfer 在采样 token 时会强制执行该约束。请参阅[[Chat#结构化输出（Structured Output）\|结构化输出]]。 |
 | `grammar` | 回复必须符合的原始 [GBNF 语法](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)。它不能与 `outputSchema` 同时使用。 |
-| `outputModalities` | 回复可以包含的模态，由 `Modality.TEXT` 和 `Modality.AUDIO` 指定。请参阅[[Chat#语音回复（Spoken Replies）]]。 |
+| `outputModalities` | 回复可以包含的模态，由 `Modality.TEXT` 和 `Modality.AUDIO` 指定。请参阅[[Chat#语音回复（Spoken Replies）\|语音回复]]。 |
 
 > [!quote]- 英文原文
 > | Option | Description |
@@ -394,9 +394,9 @@ Spring 会创建 `JinferChatModel` bean，并在应用程序关闭时将其关�
 > | `maxReasoningTokens` | The maximum number of reasoning tokens. `-1` removes the limit. |
 > | `reasoningCutoffMessage` | The text inserted when the reasoning limit is reached. |
 > | `timeout` | The generation time limit. |
-> | `outputSchema` | A JSON schema the reply must conform to. jinfer enforces it while sampling tokens. See [[Chat#结构化输出（Structured Output）]]. |
+> | `outputSchema` | A JSON schema the reply must conform to. jinfer enforces it while sampling tokens. See [[Chat#结构化输出（Structured Output）\|Structured Output]]. |
 > | `grammar` | A raw [GBNF grammar](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md) the reply must conform to. It cannot be combined with `outputSchema`. |
-> | `outputModalities` | What the reply may be made of, as `Modality.TEXT` and `Modality.AUDIO`. See [[Chat#语音回复（Spoken Replies）]]. |
+> | `outputModalities` | What the reply may be made of, as `Modality.TEXT` and `Modality.AUDIO`. See [[Chat#语音回复（Spoken Replies）\|Spoken Replies]]. |
 
 ```java
 ChatResponse response = chatModel.call(

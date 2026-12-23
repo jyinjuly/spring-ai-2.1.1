@@ -430,7 +430,7 @@ ToolIndex decisionToolIndex(DecisionModel decisionModel) {
 | `systemMessageSuffix(String)` | 追加到系统消息的自定义提示词后缀，用于指示模型如何使用 `toolSearchTool`。 | 内置模板（见 `DEFAULT_SYSTEM_PROMPT_SUFFIX.md`） |
 | `referenceToolNameAccumulation(boolean)` | 为 `true` 时，汇总此前所有 `toolSearchTool` 调用中发现的工具名称并注入。为 `false` 时，只使用最近一个轮次的结果（包括该轮次内所有并行的 `toolSearchTool` 调用）。 | `true` |
 | `sessionIdKeyName(String)` | 用于查找对话/会话 ID 的 advisor 上下文键。 | `MemoryAdvisor.CONVERSATION_ID` |
-| `evictionStrategy(ToolIndexEvictionStrategy)` | 决定何时释放会话工具索引。见[[Tool Search#索引驱逐（Index Eviction）]]。 | `LruEvictionStrategy(1000)` |
+| `evictionStrategy(ToolIndexEvictionStrategy)` | 决定何时释放会话工具索引。见[[Tool Search#索引驱逐（Index Eviction）\|索引驱逐]]。 | `LruEvictionStrategy(1000)` |
 
 > [!quote]- 英文原文
 > | Option | Description | Default |
@@ -440,7 +440,7 @@ ToolIndex decisionToolIndex(DecisionModel decisionModel) {
 > | `systemMessageSuffix(String)` | Custom prompt suffix appended to the system message to instruct the model on how to use `toolSearchTool`. | Built-in template (see `DEFAULT_SYSTEM_PROMPT_SUFFIX.md`) |
 > | `referenceToolNameAccumulation(boolean)` | When `true`, tool names discovered across all prior `toolSearchTool` calls are accumulated and injected. When `false`, only the results from the most recent turn are used (including all parallel `toolSearchTool` calls within that turn). | `true` |
 > | `sessionIdKeyName(String)` | Advisor context key used to look up the conversation/session ID. | `MemoryAdvisor.CONVERSATION_ID` |
-> | `evictionStrategy(ToolIndexEvictionStrategy)` | Determines when session tool indexes are freed. See [[Tool Search#索引驱逐（Index Eviction）]]. | `LruEvictionStrategy(1000)` |
+> | `evictionStrategy(ToolIndexEvictionStrategy)` | Determines when session tool indexes are freed. See [[Tool Search#索引驱逐（Index Eviction）\|Index Eviction]]. | `LruEvictionStrategy(1000)` |
 
 ## ToolIndex API（ToolIndex API）
 

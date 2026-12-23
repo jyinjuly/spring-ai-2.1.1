@@ -49,38 +49,38 @@ MCP 定义了客户端提供的特性、服务器提供的特性，以及二者�
 | --- | --- |
 | MCP 客户端 | [[MCP Client]] |
 | MCP 服务器 | [[MCP Server]] |
-| 客户端特性 | [[MCP Client#客户端定制（Client Customization）]] |
-| 客户端特性 | [[Client Annotations#@McpSampling（@McpSampling）]] |
-| 客户端特性 | [[Client Annotations#@McpElicitation（@McpElicitation）]] |
-| 服务器特性 | [[Server Annotations#@McpTool 注解（@McpTool）]] |
-| 服务器特性 | [[Server Annotations#@McpResource 注解（@McpResource）]] |
-| 服务器特性 | [[Server Annotations#@McpPrompt 注解（@McpPrompt）]] |
-| 服务器特性 | [[Server Annotations#@McpComplete 注解（@McpComplete）]] |
-| 客户端特性 | [[Client Annotations#@McpLogging（@McpLogging）]] |
-| 变更通知 | [[MCP 2026-07-28 Connections#变更通知（Change Notifications）]] |
-| 变更通知 | [[Client Annotations#@McpToolListChanged（@McpToolListChanged）]] |
-| 变更通知 | [[Client Annotations#@McpResourceListChanged（@McpResourceListChanged）]] |
-| 变更通知 | [[Client Annotations#@McpPromptListChanged（@McpPromptListChanged）]] |
-| 共享特性 | [[Client Annotations#@McpProgress（@McpProgress）]] |
+| 客户端特性 | [[MCP Client#客户端定制（Client Customization）\|客户端定制]] |
+| 客户端特性 | [[Client Annotations#@McpSampling（@McpSampling）\|@McpSampling]] |
+| 客户端特性 | [[Client Annotations#@McpElicitation（@McpElicitation）\|@McpElicitation]] |
+| 服务器特性 | [[Server Annotations#@McpTool 注解（@McpTool）\|@McpTool 注解]] |
+| 服务器特性 | [[Server Annotations#@McpResource 注解（@McpResource）\|@McpResource 注解]] |
+| 服务器特性 | [[Server Annotations#@McpPrompt 注解（@McpPrompt）\|@McpPrompt 注解]] |
+| 服务器特性 | [[Server Annotations#@McpComplete 注解（@McpComplete）\|@McpComplete 注解]] |
+| 客户端特性 | [[Client Annotations#@McpLogging（@McpLogging）\|@McpLogging]] |
+| 变更通知 | [[MCP 2026-07-28 Connections#变更通知（Change Notifications）\|变更通知]] |
+| 变更通知 | [[Client Annotations#@McpToolListChanged（@McpToolListChanged）\|@McpToolListChanged]] |
+| 变更通知 | [[Client Annotations#@McpResourceListChanged（@McpResourceListChanged）\|@McpResourceListChanged]] |
+| 变更通知 | [[Client Annotations#@McpPromptListChanged（@McpPromptListChanged）\|@McpPromptListChanged]] |
+| 共享特性 | [[Client Annotations#@McpProgress（@McpProgress）\|@McpProgress]] |
 
 > [!quote]- 英文原文
 > | Area | Link |
 > | --- | --- |
 > | MCP client | [[MCP Client]] |
 > | MCP server | [[MCP Server]] |
-> | Client features | [[MCP Client#客户端定制（Client Customization）]] |
-> | Client features | [[Client Annotations#@McpSampling（@McpSampling）]] |
-> | Client features | [[Client Annotations#@McpElicitation（@McpElicitation）]] |
-> | Server features | [[Server Annotations#@McpTool 注解（@McpTool）]] |
-> | Server features | [[Server Annotations#@McpResource 注解（@McpResource）]] |
-> | Server features | [[Server Annotations#@McpPrompt 注解（@McpPrompt）]] |
-> | Server features | [[Server Annotations#@McpComplete 注解（@McpComplete）]] |
-> | Client features | [[Client Annotations#@McpLogging（@McpLogging）]] |
-> | Change notifications | [[MCP 2026-07-28 Connections#变更通知（Change Notifications）]] |
-> | Change notifications | [[Client Annotations#@McpToolListChanged（@McpToolListChanged）]] |
-> | Change notifications | [[Client Annotations#@McpResourceListChanged（@McpResourceListChanged）]] |
-> | Change notifications | [[Client Annotations#@McpPromptListChanged（@McpPromptListChanged）]] |
-> | Shared features | [[Client Annotations#@McpProgress（@McpProgress）]] |
+> | Client features | [[MCP Client#客户端定制（Client Customization）\|Client Customization]] |
+> | Client features | [[Client Annotations#@McpSampling（@McpSampling）\|@McpSampling]] |
+> | Client features | [[Client Annotations#@McpElicitation（@McpElicitation）\|@McpElicitation]] |
+> | Server features | [[Server Annotations#@McpTool 注解（@McpTool）\|@McpTool]] |
+> | Server features | [[Server Annotations#@McpResource 注解（@McpResource）\|@McpResource]] |
+> | Server features | [[Server Annotations#@McpPrompt 注解（@McpPrompt）\|@McpPrompt]] |
+> | Server features | [[Server Annotations#@McpComplete 注解（@McpComplete）\|@McpComplete]] |
+> | Client features | [[Client Annotations#@McpLogging（@McpLogging）\|@McpLogging]] |
+> | Change notifications | [[MCP 2026-07-28 Connections#变更通知（Change Notifications）\|Change Notifications]] |
+> | Change notifications | [[Client Annotations#@McpToolListChanged（@McpToolListChanged）\|@McpToolListChanged]] |
+> | Change notifications | [[Client Annotations#@McpResourceListChanged（@McpResourceListChanged）\|@McpResourceListChanged]] |
+> | Change notifications | [[Client Annotations#@McpPromptListChanged（@McpPromptListChanged）\|@McpPromptListChanged]] |
+> | Shared features | [[Client Annotations#@McpProgress（@McpProgress）\|@McpProgress]] |
 
 带星号的特性仅在旧版连接上可用；参见[[MCP Annotations#协议支持（Protocol Support）|协议支持]]。
 
@@ -199,9 +199,9 @@ MCP 注解模块包括：
 | `@McpResource` 的 `ttlMs` 和 `cacheScope` 属性 | 否 | 是 | 在旧版服务器上会被忽略，并给出警告。 |
 | `McpSyncServerExchange`, `McpAsyncServerExchange` | 是 | 否 | 没有可供回调的会话。旧版无状态服务器会跳过声明了这些参数的方法，并给出警告。 |
 | `McpSyncRequestContext`, `McpAsyncRequestContext` | 是 | 否 | 请改用 `McpModernRequestContext`。旧版无状态服务器会跳过声明了这些参数的方法，并给出警告。 |
-| `McpModernRequestContext`, `McpSyncNotifier`, `McpAsyncNotifier` | 否 | 是 | 参见[[MCP 2026-07-28 Servers#编程模型（Programming Model）]]。 |
+| `McpModernRequestContext`, `McpSyncNotifier`, `McpAsyncNotifier` | 否 | 是 | 参见[[MCP 2026-07-28 Servers#编程模型（Programming Model）\|编程模型]]。 |
 | **客户端** |  |  |  |
-| `@McpElicitation`, `@McpProgress` | 是 | 是 | 参见[[MCP 2026-07-28 Connections#信息征询与进度处理器（Elicitation and Progress Handlers）]]。 |
+| `@McpElicitation`, `@McpProgress` | 是 | 是 | 参见[[MCP 2026-07-28 Connections#信息征询与进度处理器（Elicitation and Progress Handlers）\|信息征询与进度处理器]]。 |
 | `@McpToolListChanged`, `@McpResourceListChanged`, `@McpPromptListChanged` | 是 | 是 | 2026-07-28 连接只有在设置 `listen=true` 时才会调用它们。 |
 | `@McpSampling`, `@McpLogging` | 是 | 否 | 2026-07-28 修订版既没有采样请求，也没有日志记录请求；启动时会记录一条警告。 |
 
@@ -214,9 +214,9 @@ MCP 注解模块包括：
 > | `ttlMs` and `cacheScope` attributes of `@McpResource` | No | Yes | Ignored with a warning on a legacy server. |
 > | `McpSyncServerExchange`, `McpAsyncServerExchange` | Yes | No | There is no session to call back on. The legacy stateless server skips methods that declare them, with a warning. |
 > | `McpSyncRequestContext`, `McpAsyncRequestContext` | Yes | No | Use `McpModernRequestContext` instead. The legacy stateless server skips methods that declare them, with a warning. |
-> | `McpModernRequestContext`, `McpSyncNotifier`, `McpAsyncNotifier` | No | Yes | See [[MCP 2026-07-28 Servers#编程模型（Programming Model）]]. |
+> | `McpModernRequestContext`, `McpSyncNotifier`, `McpAsyncNotifier` | No | Yes | See [[MCP 2026-07-28 Servers#编程模型（Programming Model）\|Programming Model]]. |
 > | **Client** |  |  |  |
-> | `@McpElicitation`, `@McpProgress` | Yes | Yes | See [[MCP 2026-07-28 Connections#信息征询与进度处理器（Elicitation and Progress Handlers）]]. |
+> | `@McpElicitation`, `@McpProgress` | Yes | Yes | See [[MCP 2026-07-28 Connections#信息征询与进度处理器（Elicitation and Progress Handlers）\|Elicitation and Progress Handlers]]. |
 > | `@McpToolListChanged`, `@McpResourceListChanged`, `@McpPromptListChanged` | Yes | Yes | A 2026-07-28 connection calls them only when it sets `listen=true`. |
 > | `@McpSampling`, `@McpLogging` | Yes | No | The 2026-07-28 revision has neither sampling nor logging requests; a warning is logged at startup. |
 

@@ -140,7 +140,7 @@ dependencies {
 | `spring.ai.openai.audio.transcription.known-speaker-names` | 说话人名称（最多 4 个），按位置与 `known-speaker-references` 匹配。仅与 `gpt-4o-transcribe-diarize` 一起使用。 |  |
 | `spring.ai.openai.audio.transcription.known-speaker-references` | 已知说话人的音频样本（以 data URL 形式提供，例如 `data:audio/wav;base64,…`），按位置与 `known-speaker-names` 匹配。仅与 `gpt-4o-transcribe-diarize` 一起使用。 |  |
 | `spring.ai.openai.audio.transcription.chunking-strategy` | 控制如何对音频进行分块。此属性仅支持 `auto`；如需调整语音活动检测（voice activity detection），请以编程方式使用 `OpenAiAudioTranscriptionOptions.Builder`。`whisper-1` 不支持此属性。 |  |
-| `spring.ai.openai.audio.transcription.diarized-json-workaround-enabled` | 是否规避一个已知的 OpenAI Java SDK 缺陷（[openai-java#802](https://github.com/openai/openai-java/issues/802)），该缺陷会错误分类 `diarized_json` 响应。请参阅 [[Transcription#`diarized_json` SDK 变通方案（diarized_json SDK Workaround）]]。 | true |
+| `spring.ai.openai.audio.transcription.diarized-json-workaround-enabled` | 是否规避一个已知的 OpenAI Java SDK 缺陷（[openai-java#802](https://github.com/openai/openai-java/issues/802)），该缺陷会错误分类 `diarized_json` 响应。请参阅 [[Transcription#`diarized_json` SDK 变通方案（diarized_json SDK Workaround）\|`diarized_json` SDK 变通方案]]。 | true |
 
 > [!quote]- 英文原文
 > | Property | Description | Default |
@@ -158,7 +158,7 @@ dependencies {
 > | `spring.ai.openai.audio.transcription.known-speaker-names` | Speaker names (up to 4), positionally matched with `known-speaker-references`. Only used with `gpt-4o-transcribe-diarize`. |  |
 > | `spring.ai.openai.audio.transcription.known-speaker-references` | Audio samples (as data URLs, e.g. `data:audio/wav;base64,…​`) of the known speakers, positionally matched with `known-speaker-names`. Only used with `gpt-4o-transcribe-diarize`. |  |
 > | `spring.ai.openai.audio.transcription.chunking-strategy` | Controls how the audio is chunked. Only `auto` is supported through this property; use `OpenAiAudioTranscriptionOptions.Builder` programmatically for voice-activity-detection tuning. Not supported by `whisper-1`. |  |
-> | `spring.ai.openai.audio.transcription.diarized-json-workaround-enabled` | Whether to work around a known OpenAI Java SDK bug ([openai-java#802](https://github.com/openai/openai-java/issues/802)) that misclassifies `diarized_json` responses. See [[Transcription#`diarized_json` SDK 变通方案（diarized_json SDK Workaround）]]. | true |
+> | `spring.ai.openai.audio.transcription.diarized-json-workaround-enabled` | Whether to work around a known OpenAI Java SDK bug ([openai-java#802](https://github.com/openai/openai-java/issues/802)) that misclassifies `diarized_json` responses. See [[Transcription#`diarized_json` SDK 变通方案（diarized_json SDK Workaround）\|diarized_json SDK Workaround]]. | true |
 
 > [!note] 说明
 > 你可以覆盖通用的 `spring.ai.openai.base-url`、`spring.ai.openai.api-key`、`spring.ai.openai.organization-id` 属性。如果设置了 `spring.ai.openai.audio.transcription.base-url`、`spring.ai.openai.audio.transcription.api-key` 和 `spring.ai.openai.audio.transcription.organization-id` 属性，它们将优先于通用属性。如果你想为不同的模型和不同的模型端点使用不同的 OpenAI 账户，这会很有用。

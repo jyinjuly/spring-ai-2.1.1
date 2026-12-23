@@ -13,12 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Core Features/Tool Calling/Defining Tools.md",
+                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
                 "mode": "preview",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Defining Tools"
+              "title": "ToolCallingAdvisor"
             }
           }
         ]
@@ -160,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Tool Calling/Defining Tools.md",
+                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -195,7 +198,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Core Features/Tool Calling/Defining Tools.md",
+                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -227,11 +230,12 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 743.0999755859375
+    "width": 743.0999755859375,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -245,25 +249,30 @@
       "custom-sort:Toggle custom sorting": false,
       "translate:Open translation view": false,
       "obsidian-git:Open Git source control": false,
-      "code-linker:Code index": false,
-      "llm-translator:LLM Translator": false
+      "code-linker:Code index": false
     }
   },
-  "active": "5ffd9ac1dbf5a3cd",
+  "active": "d7c44228bbf238d4",
   "lastOpenFiles": [
-    "Core Features/Tool Calling/Tool Calling.md",
-    "Core Features/Tool Calling/Defining Tools.md",
+    "Core Features/Tool Calling/The Tool Calling Loop.md",
+    "Core Features/Tool Calling/ToolCallingAdvisor.md",
+    "Core Features/Tool Calling/Tool Call Confirmation.md",
+    "Core Features/Tool Calling/Tool Specification Reference.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingAdvisorTest.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/advisor/ToolCallObservingAdvisor.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/advisor",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/advisor/ToolCallObservingAdvisor.java~",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/advisor/ToolCallObservingAdvisor.java",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/advisor",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/UsingMCPToolsTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/CurrencyExchangeTools.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/CurrencyExchangeTools$CurrentExchangeRequest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/WeatherTools.class",
-    "labs/core-features/tool-calling/tool-calling-tests/src/test/java/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.java~",
-    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/CurrencyExchangeTools.java~",
-    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/CurrencyExchangeTools.java",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/WeatherTools$WeatherRequest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/config/WeatherToolsConfig.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/config",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolArgumentAugmentationTest.class",
     "Core Features/Agents/Agent Utils (Community).md",
+    "Core Features/Memory/Session API/Session API.md",
+    "Core Features/Advisors/Recursive Advisors.md",
+    "Core Features/Tool Calling/Defining Tools.md",
+    "Core Features/Tool Calling/Tool Calling.md",
     "Core Features/Tool Calling/Tool Calling with ChatModel.md",
     "Overview/AI Concepts.md",
     "Overview/What is Spring AI.md"

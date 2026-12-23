@@ -19,18 +19,18 @@ Spring AI 提供了三种定义工具的方式，从最高层到最显式：
 
 | 风格 | 适用场景 | 章节 |
 | --- | --- | --- |
-| 声明式 `@Tool` | 你拥有该方法，并希望仪式最少 | [[Defining Tools#声明式：@Tool（Declarative: @Tool）]] |
-| `MethodToolCallback` | 你需要以编程方式控制基于方法的工具 | [[Defining Tools#编程式：MethodToolCallback（Programmatic: MethodToolCallback）]] |
-| `FunctionToolCallback` | 你想公开一个 `Function` / `Supplier` / `Consumer` lambda 或方法引用 | [[Defining Tools#编程式：FunctionToolCallback（Programmatic: FunctionToolCallback）]] |
+| 声明式 `@Tool` | 你拥有该方法，并希望仪式最少 | [[Defining Tools#声明式：@Tool（Declarative: @Tool）\|声明式：@Tool]] |
+| `MethodToolCallback` | 你需要以编程方式控制基于方法的工具 | [[Defining Tools#编程式：MethodToolCallback（Programmatic: MethodToolCallback）\|编程式：MethodToolCallback]] |
+| `FunctionToolCallback` | 你想公开一个 `Function` / `Supplier` / `Consumer` lambda 或方法引用 | [[Defining Tools#编程式：FunctionToolCallback（Programmatic: FunctionToolCallback）\|编程式：FunctionToolCallback]] |
 
 > [!quote]- 英文原文
 > Spring AI offers three ways to define tools, from highest-level to most explicit:
 >
 > | Style | Use when | Section |
 > | --- | --- | --- |
-> | Declarative `@Tool` | You own the method and want minimal ceremony | [[Defining Tools#声明式：@Tool（Declarative: @Tool）]] |
-> | `MethodToolCallback` | You need programmatic control over a method-backed tool | [[Defining Tools#编程式：MethodToolCallback（Programmatic: MethodToolCallback）]] |
-> | `FunctionToolCallback` | You want to expose a `Function` / `Supplier` / `Consumer` lambda or method reference | [[Defining Tools#编程式：FunctionToolCallback（Programmatic: FunctionToolCallback）]] |
+> | Declarative `@Tool` | You own the method and want minimal ceremony | [[Defining Tools#声明式：@Tool（Declarative: @Tool）\|Declarative: @Tool]] |
+> | `MethodToolCallback` | You need programmatic control over a method-backed tool | [[Defining Tools#编程式：MethodToolCallback（Programmatic: MethodToolCallback）\|Programmatic: MethodToolCallback]] |
+> | `FunctionToolCallback` | You want to expose a `Function` / `Supplier` / `Consumer` lambda or method reference | [[Defining Tools#编程式：FunctionToolCallback（Programmatic: FunctionToolCallback）\|Programmatic: FunctionToolCallback]] |
 
 这三种方式都会生成 `ToolCallback` 实例，它们都流经同一个循环。你可以自由混合使用这些风格。
 

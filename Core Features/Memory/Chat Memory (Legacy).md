@@ -289,7 +289,7 @@ String answer = chatClient.prompt()
 | 构建器方法 | 说明 | 默认值 |
 | --- | --- | --- |
 | `defaultTopK(int)` | 一次搜索返回的消息数量。它必须大于 0。 | `20` |
-| `systemPromptTemplate(PromptTemplate)` | 将检索到的消息合并到系统消息中的模板；参见[[Chat Memory (Legacy)#自定义模板（Custom Template）]]。 | 内置模板 |
+| `systemPromptTemplate(PromptTemplate)` | 将检索到的消息合并到系统消息中的模板；参见[[Chat Memory (Legacy)#自定义模板（Custom Template）\|自定义模板]]。 | 内置模板 |
 | `order(int)` | 该 advisor 在 advisor 链中的顺序。 | `Advisor.DEFAULT_CHAT_MEMORY_PRECEDENCE_ORDER`（`Ordered.HIGHEST_PRECEDENCE + 200`） |
 | `scheduler(Scheduler)` | 流式调用在其上执行搜索和写入的调度器。 | `BaseAdvisor.DEFAULT_SCHEDULER` |
 
@@ -299,7 +299,7 @@ String answer = chatClient.prompt()
 > | Builder method | Description | Default |
 > | --- | --- | --- |
 > | `defaultTopK(int)` | The number of messages a search returns. It must be greater than 0. | `20` |
-> | `systemPromptTemplate(PromptTemplate)` | The template that merges the retrieved messages into the system message; see [[Chat Memory (Legacy)#自定义模板（Custom Template）]]. | A built-in template |
+> | `systemPromptTemplate(PromptTemplate)` | The template that merges the retrieved messages into the system message; see [[Chat Memory (Legacy)#自定义模板（Custom Template）\|Custom Template]]. | A built-in template |
 > | `order(int)` | The order of the advisor in the advisor chain. | `Advisor.DEFAULT_CHAT_MEMORY_PRECEDENCE_ORDER` (`Ordered.HIGHEST_PRECEDENCE + 200`) |
 > | `scheduler(Scheduler)` | The scheduler that a streamed call runs the search and the writes on. | `BaseAdvisor.DEFAULT_SCHEDULER` |
 

@@ -78,47 +78,47 @@ MCP 服务器支持多种协议和传输机制。请使用专用的 starter 和�
 | 服务器类型 | 依赖项 | 属性 |
 | --- | --- | --- |
 | [[STDIO and SSE]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` |
-| [[MCP 2026-07-28 Servers#STDIO 服务器（STDIO Server）]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` 和 `spring.ai.mcp.server.protocol=MODERN` |
+| [[MCP 2026-07-28 Servers#STDIO 服务器（STDIO Server）\|STDIO 服务器]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` 和 `spring.ai.mcp.server.protocol=MODERN` |
 
 > [!quote]- 英文原文
 > | Server Type | Dependency | Property |
 > | --- | --- | --- |
 > | [[STDIO and SSE]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` |
-> | [[MCP 2026-07-28 Servers#STDIO 服务器（STDIO Server）]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` and `spring.ai.mcp.server.protocol=MODERN` |
+> | [[MCP 2026-07-28 Servers#STDIO 服务器（STDIO Server）\|STDIO Server]] | `spring-ai-starter-mcp-server` | `spring.ai.mcp.server.stdio=true` and `spring.ai.mcp.server.protocol=MODERN` |
 
 ### WebMVC（WebMVC）
 
 | 服务器类型 | 依赖项 | 属性 |
 | --- | --- | --- |
-| [[STDIO and SSE#SSE WebMVC 服务器（SSE WebMVC Server）]]（自 2.0.0 起已弃用，请改用 STREAMABLE） | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=SSE` |
-| [[Streamable HTTP#Streamable-HTTP WebMVC 服务器（Streamable-HTTP WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STREAMABLE` |
-| [[Stateless Streamable HTTP#无状态 WebMVC 服务器（Stateless WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STATELESS` |
-| [[MCP 2026-07-28 Servers#WebMVC 服务器（WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=MODERN` |
+| [[STDIO and SSE#SSE WebMVC 服务器（SSE WebMVC Server）\|SSE WebMVC 服务器]]（自 2.0.0 起已弃用，请改用 STREAMABLE） | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=SSE` |
+| [[Streamable HTTP#Streamable-HTTP WebMVC 服务器（Streamable-HTTP WebMVC Server）\|Streamable-HTTP WebMVC 服务器]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STREAMABLE` |
+| [[Stateless Streamable HTTP#无状态 WebMVC 服务器（Stateless WebMVC Server）\|无状态 WebMVC 服务器]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STATELESS` |
+| [[MCP 2026-07-28 Servers#WebMVC 服务器（WebMVC Server）\|WebMVC 服务器]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=MODERN` |
 
 > [!quote]- 英文原文
 > | Server Type | Dependency | Property |
 > | --- | --- | --- |
-> | [[STDIO and SSE#SSE WebMVC 服务器（SSE WebMVC Server）]] (deprecated since 2.0.0, use STREAMABLE instead) | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=SSE` |
-> | [[Streamable HTTP#Streamable-HTTP WebMVC 服务器（Streamable-HTTP WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STREAMABLE` |
-> | [[Stateless Streamable HTTP#无状态 WebMVC 服务器（Stateless WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STATELESS` |
-> | [[MCP 2026-07-28 Servers#WebMVC 服务器（WebMVC Server）]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=MODERN` |
+> | [[STDIO and SSE#SSE WebMVC 服务器（SSE WebMVC Server）\|SSE WebMVC Server]] (deprecated since 2.0.0, use STREAMABLE instead) | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=SSE` |
+> | [[Streamable HTTP#Streamable-HTTP WebMVC 服务器（Streamable-HTTP WebMVC Server）\|Streamable-HTTP WebMVC Server]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STREAMABLE` |
+> | [[Stateless Streamable HTTP#无状态 WebMVC 服务器（Stateless WebMVC Server）\|Stateless WebMVC Server]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=STATELESS` |
+> | [[MCP 2026-07-28 Servers#WebMVC 服务器（WebMVC Server）\|WebMVC Server]] | `spring-ai-starter-mcp-server-webmvc` | `spring.ai.mcp.server.protocol=MODERN` |
 
 ### WebFlux 响应式（WebFlux (Reactive)）
 
 | 服务器类型 | 依赖项 | 属性 |
 | --- | --- | --- |
-| [[STDIO and SSE#SSE WebFlux 服务器（SSE WebFlux Server）]]（自 2.0.0 起已弃用，请改用 STREAMABLE） | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=SSE` |
-| [[Streamable HTTP#Streamable-HTTP WebFlux 服务器（Streamable-HTTP WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STREAMABLE` |
-| [[Stateless Streamable HTTP#无状态 WebFlux 服务器（Stateless WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STATELESS` |
-| [[MCP 2026-07-28 Servers#WebFlux 服务器（WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=MODERN` |
+| [[STDIO and SSE#SSE WebFlux 服务器（SSE WebFlux Server）\|SSE WebFlux 服务器]]（自 2.0.0 起已弃用，请改用 STREAMABLE） | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=SSE` |
+| [[Streamable HTTP#Streamable-HTTP WebFlux 服务器（Streamable-HTTP WebFlux Server）\|Streamable-HTTP WebFlux 服务器]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STREAMABLE` |
+| [[Stateless Streamable HTTP#无状态 WebFlux 服务器（Stateless WebFlux Server）\|无状态 WebFlux 服务器]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STATELESS` |
+| [[MCP 2026-07-28 Servers#WebFlux 服务器（WebFlux Server）\|WebFlux 服务器]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=MODERN` |
 
 > [!quote]- 英文原文
 > | Server Type | Dependency | Property |
 > | --- | --- | --- |
-> | [[STDIO and SSE#SSE WebFlux 服务器（SSE WebFlux Server）]] (deprecated since 2.0.0, use STREAMABLE instead) | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=SSE` |
-> | [[Streamable HTTP#Streamable-HTTP WebFlux 服务器（Streamable-HTTP WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STREAMABLE` |
-> | [[Stateless Streamable HTTP#无状态 WebFlux 服务器（Stateless WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STATELESS` |
-> | [[MCP 2026-07-28 Servers#WebFlux 服务器（WebFlux Server）]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=MODERN` |
+> | [[STDIO and SSE#SSE WebFlux 服务器（SSE WebFlux Server）\|SSE WebFlux Server]] (deprecated since 2.0.0, use STREAMABLE instead) | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=SSE` |
+> | [[Streamable HTTP#Streamable-HTTP WebFlux 服务器（Streamable-HTTP WebFlux Server）\|Streamable-HTTP WebFlux Server]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STREAMABLE` |
+> | [[Stateless Streamable HTTP#无状态 WebFlux 服务器（Stateless WebFlux Server）\|Stateless WebFlux Server]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=STATELESS` |
+> | [[MCP 2026-07-28 Servers#WebFlux 服务器（WebFlux Server）\|WebFlux Server]] | `spring-ai-starter-mcp-server-webflux` | `spring.ai.mcp.server.protocol=MODERN` |
 
 ## 服务器能力（Server Capabilities）
 

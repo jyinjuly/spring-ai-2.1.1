@@ -9,7 +9,6 @@ import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.web.client.RestClient;
 
 import java.util.UUID;
 
@@ -26,7 +25,7 @@ class ToolCallingTest {
     private final ChatClient chatClient;
 
     @Autowired
-    public ToolCallingTest(ChatClient.Builder chatClientBuilder, SessionService sessionService, RestClient.Builder restClientBuilder) {
+    public ToolCallingTest(ChatClient.Builder chatClientBuilder, SessionService sessionService) {
         chatClient = chatClientBuilder
                 .defaultAdvisors(SessionAdvisors
                         .builder(sessionService).sessionIdInToolContext(true)

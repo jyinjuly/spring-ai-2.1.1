@@ -79,12 +79,12 @@ dependencies {
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
-| `spring.ai.jinfer.transcription.model` | 本地 GGUF 路径，或用于转写模型的[[Chat#模型引用（Model References）]]。设置该属性即会创建 bean。 | - |
+| `spring.ai.jinfer.transcription.model` | 本地 GGUF 路径，或用于转写模型的[[Chat#模型引用（Model References）\|模型引用]]。设置该属性即会创建 bean。 | - |
 
 > [!quote]- 英文原文
 > | Property | Description | Default |
 > | --- | --- | --- |
-> | `spring.ai.jinfer.transcription.model` | A local GGUF path or a [[Chat#模型引用（Model References）]] for a transcription model. Setting it creates the bean. | - |
+> | `spring.ai.jinfer.transcription.model` | A local GGUF path or a [[Chat#模型引用（Model References）\|Model References]] for a transcription model. Setting it creates the bean. | - |
 
 ```yaml
 spring:

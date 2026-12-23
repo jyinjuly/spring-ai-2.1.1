@@ -57,7 +57,7 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 
 | 模型 | 构件 | 说明 |
 | --- | --- | --- |
-| [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | 文本，以及通过其 `media` 投影器处理的图像、音频和视频。参见[[Embeddings#媒体嵌入（Media Embeddings）]]。768 维，采用 Matryoshka 训练，可降至 128 维。 |
+| [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | 文本，以及通过其 `media` 投影器处理的图像、音频和视频。参见[[Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。768 维，采用 Matryoshka 训练，可降至 128 维。 |
 | [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF)（0.6B、4B、8B） | `jinfer-qwen3` | 采用 Matryoshka 训练：可针对每次请求减小输出维度。 |
 | [LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF) | `jinfer-lfm2` | 固定输出维度。 |
 | [Qwen3-Reranker](https://huggingface.co/mradermacher/Qwen3-Reranker-0.6B-GGUF) | `jinfer-qwen3` | 重排序器。分数是 `[0, 1]` 内的概率。 |
@@ -66,7 +66,7 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 > [!quote]- 英文原文
 > | Model | Artifact | Notes |
 > | --- | --- | --- |
-> | [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | Text, plus images, audio and video with its `media` projector. See [[Embeddings#媒体嵌入（Media Embeddings）]]. 768 dimensions, Matryoshka-trained down to 128. |
+> | [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | Text, plus images, audio and video with its `media` projector. See [[Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. 768 dimensions, Matryoshka-trained down to 128. |
 > | [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) (0.6B, 4B, 8B) | `jinfer-qwen3` | Matryoshka-trained: the output dimension can be reduced per request. |
 > | [LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF) | `jinfer-lfm2` | Fixed output dimension. |
 > | [Qwen3-Reranker](https://huggingface.co/mradermacher/Qwen3-Reranker-0.6B-GGUF) | `jinfer-qwen3` | Reranker. Scores are probabilities in `[0, 1]`. |
@@ -128,7 +128,7 @@ dependencies {
 | --- | --- | --- |
 | `spring.ai.model.embedding` | 选择嵌入提供方。将其设置为 `jinfer`。 | - |
 | `spring.ai.jinfer.embedding.model` | **必需。** 本地 GGUF 路径或模型引用，例如 `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`。 | - |
-| `spring.ai.jinfer.embedding.companions.media` | 多模态嵌入器（例如 EmbeddingGemma 2）的多模态投影器（`mmproj`），以本地路径或模型引用指定。它启用[[Embeddings#媒体嵌入（Media Embeddings）]]。 | - |
+| `spring.ai.jinfer.embedding.companions.media` | 多模态嵌入器（例如 EmbeddingGemma 2）的多模态投影器（`mmproj`），以本地路径或模型引用指定。它启用[[Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。 | - |
 | `spring.ai.jinfer.embedding.context-capacity` | 批处理窗口，也是每个被嵌入文本的最大长度（以 token 计）。图像、音频和视频输入也会计入其位置。较大的值可在一次前向传播中容纳更多文本并接受更长的文本，但会占用更多内存。`0` 使用 4096 个 token，若模型的最大上下文长度更小则使用该长度。`-1` 使用模型的最大上下文长度。 | `0` |
 | `spring.ai.jinfer.embedding.dimensions` | 用于每个未显式设置宽度的调用的嵌入宽度，同时也是 `dimensions()` 向向量存储报告的宽度。`0` 使用模型的原生宽度。Matryoshka 模型接受其范围内的任意宽度（EmbeddingGemma 2：128 到 768，Qwen3-Embedding：32 到其原生宽度）。固定宽度模型仅接受其原生宽度。其他任何值都会在启动时失败。 | `0` |
 
@@ -137,7 +137,7 @@ dependencies {
 > | --- | --- | --- |
 > | `spring.ai.model.embedding` | Selects the embedding provider. Set it to `jinfer`. | - |
 > | `spring.ai.jinfer.embedding.model` | **Required.** A local GGUF path or a model reference, for example `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`. | - |
-> | `spring.ai.jinfer.embedding.companions.media` | The multimodal projector (`mmproj`) of a multimodal embedder, such as EmbeddingGemma 2, given as a local path or a model reference. It enables [[Embeddings#媒体嵌入（Media Embeddings）]]. | - |
+> | `spring.ai.jinfer.embedding.companions.media` | The multimodal projector (`mmproj`) of a multimodal embedder, such as EmbeddingGemma 2, given as a local path or a model reference. It enables [[Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. | - |
 > | `spring.ai.jinfer.embedding.context-capacity` | The batching window, and the maximum length of each embedded text, in tokens. Image, audio and video inputs count their positions too. A larger value fits more texts into one forward pass and accepts longer texts, but uses more memory. `0` uses 4096 tokens, or the model’s maximum context length when that is smaller. `-1` uses the model’s maximum context length. | `0` |
 > | `spring.ai.jinfer.embedding.dimensions` | The embedding width for every call that does not set one, and the width that `dimensions()` reports to vector stores. `0` uses the model’s native width. A Matryoshka model accepts any width in its range (EmbeddingGemma 2: 128 to 768, Qwen3-Embedding: 32 to its native width). A fixed-width model accepts only its native width. Any other value fails at startup. | `0` |
 

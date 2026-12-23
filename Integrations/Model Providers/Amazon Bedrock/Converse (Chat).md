@@ -169,10 +169,10 @@ dependencies {
 | spring.ai.bedrock.converse.chat.frequency-penalty | 不会发送到 Bedrock，因为 Converse API 没有此字段。 | - |
 | spring.ai.bedrock.converse.chat.presence-penalty | 不会发送到 Bedrock，因为 Converse API 没有此字段。 | - |
 | spring.ai.bedrock.converse.chat.request-parameters.* | 模型特定的请求字段，作为 Converse 的 `additionalModelRequestFields` 发送。值可以嵌套，例如 `request-parameters.output_config.effort=low`。 | - |
-| spring.ai.bedrock.converse.chat.cache-options.strategy | 提示词缓存策略，取值为 `BedrockCacheStrategy`，参见[[Converse (Chat)#缓存策略（Cache Strategies）]]。 | NONE |
+| spring.ai.bedrock.converse.chat.cache-options.strategy | 提示词缓存策略，取值为 `BedrockCacheStrategy`，参见[[Converse (Chat)#缓存策略（Cache Strategies）\|缓存策略]]。 | NONE |
 | spring.ai.bedrock.converse.chat.cache-options.ttl | 缓存的生存时间：`FIVE_MINUTES` 或 `ONE_HOUR`。 | - |
 | spring.ai.bedrock.converse.chat.cache-options.cache-tool-results | 配合 `CONVERSATION_HISTORY` 策略，在最后一条工具结果消息之后添加一个缓存点。 | false |
-| spring.ai.bedrock.converse.chat.guardrail-id | 要应用的护栏 ID 或 ARN，参见[[Converse (Chat)#护栏（Guardrails）]]。 | - |
+| spring.ai.bedrock.converse.chat.guardrail-id | 要应用的护栏 ID 或 ARN，参见[[Converse (Chat)#护栏（Guardrails）\|护栏]]。 | - |
 | spring.ai.bedrock.converse.chat.guardrail-version | 护栏的版本，例如 `1` 或 `DRAFT`。 | - |
 | spring.ai.bedrock.converse.chat.guardrail-trace | Bedrock 是否返回护栏的追踪信息：`enabled`、`enabled_full` 或 `disabled`。 | disabled |
 | spring.ai.bedrock.converse.chat.guardrail-stream-processing-mode | 护栏是同步（`sync`）还是异步（`async`）检查流式响应。 | sync |
@@ -192,10 +192,10 @@ dependencies {
 > | spring.ai.bedrock.converse.chat.frequency-penalty | Not sent to Bedrock, because the Converse API has no such field. | - |
 > | spring.ai.bedrock.converse.chat.presence-penalty | Not sent to Bedrock, because the Converse API has no such field. | - |
 > | spring.ai.bedrock.converse.chat.request-parameters.* | Model-specific request fields, sent as the Converse `additionalModelRequestFields`. Values can be nested, for example `request-parameters.output_config.effort=low`. | - |
-> | spring.ai.bedrock.converse.chat.cache-options.strategy | The prompt caching strategy, a `BedrockCacheStrategy` value, see [[Converse (Chat)#缓存策略（Cache Strategies）]]. | NONE |
+> | spring.ai.bedrock.converse.chat.cache-options.strategy | The prompt caching strategy, a `BedrockCacheStrategy` value, see [[Converse (Chat)#缓存策略（Cache Strategies）\|Cache Strategies]]. | NONE |
 > | spring.ai.bedrock.converse.chat.cache-options.ttl | The cache time to live: `FIVE_MINUTES` or `ONE_HOUR`. | - |
 > | spring.ai.bedrock.converse.chat.cache-options.cache-tool-results | Adds a cache point after the last tool result message, with the `CONVERSATION_HISTORY` strategy. | false |
-> | spring.ai.bedrock.converse.chat.guardrail-id | The ID or the ARN of the guardrail to apply, see [[Converse (Chat)#护栏（Guardrails）]]. | - |
+> | spring.ai.bedrock.converse.chat.guardrail-id | The ID or the ARN of the guardrail to apply, see [[Converse (Chat)#护栏（Guardrails）\|Guardrails]]. | - |
 > | spring.ai.bedrock.converse.chat.guardrail-version | The version of the guardrail, such as `1` or `DRAFT`. | - |
 > | spring.ai.bedrock.converse.chat.guardrail-trace | Whether Bedrock returns the trace of the guardrail: `enabled`, `enabled_full` or `disabled`. | disabled |
 > | spring.ai.bedrock.converse.chat.guardrail-stream-processing-mode | Whether the guardrail checks a streamed response synchronously (`sync`) or asynchronously (`async`). | sync |

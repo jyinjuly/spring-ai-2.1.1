@@ -356,7 +356,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 | 概率 | 是 | 适用于全部三种问题。 |
 | 置信度 | 是 | 适用于选择答案和评分答案。置信度为 `0` 可能表示服务器未报告置信度。 |
 | 拒绝回答 | 否 |  |
-| 响应 id | 取决于后端 | 只有 TypeSafe Jev 会报告它。参见[[System One#后端（Backends）]]。 |
+| 响应 id | 取决于后端 | 只有 TypeSafe Jev 会报告它。参见[[System One#后端（Backends）\|后端]]。 |
 
 > [!quote]- 英文原文
 > | Feature | Supported | Notes |
@@ -368,7 +368,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 > | Probabilities | Yes | For all three kinds of questions. |
 > | Confidence | Yes | For choice and score answers.<br>A confidence of `0` can mean that the server reported none. |
 > | Refusals | No |  |
-> | Response id | Depends on the backend | Only TypeSafe Jev reports one.<br>See [[System One#后端（Backends）]]. |
+> | Response id | Depends on the backend | Only TypeSafe Jev reports one.<br>See [[System One#后端（Backends）\|Backends]]. |
 
 ## 请求映射（Request Mapping）
 

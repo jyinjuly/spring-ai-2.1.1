@@ -22,20 +22,20 @@ Spring AI 会为每个 AI 操作记录一个 [Micrometer 观测](https://docs.mi
 
 | 组件 | 观测名称 | 可记录或导出的内容 |
 | --- | --- | --- |
-| [[Observability#Chat 客户端（Chat Client）]] | `spring.ai.chat.client` | 提示词与补全 |
-| [[Observability#Chat 客户端 Advisor（Chat Client Advisors）]] | `spring.ai.advisor`，每个 advisor 一个 | 无 |
-| [[Observability#Chat 模型（Chat Model）]]、[[Observability#嵌入模型（EmbeddingModel）]]、[[Observability#图像模型（Image Model）]]、[[Observability#文本转语音模型（Text-to-Speech Model）]]、[[Observability#转录模型（Transcription Model）]]和[[Observability#决策模型（Decision Model）]]模型 | `gen_ai.client.operation`，通过 `gen_ai.operation.name` 键加以区分 | Chat 提示词与补全、图像提示词、文本转语音文本、转录文本 |
-| [[Observability#工具调用（Tool Calling）]] | `spring.ai.tool` | 工具调用参数与结果 |
-| [[Observability#向量存储（Vector Stores）]] | `db.vector.client.operation` | 查询响应 |
+| [[Observability#Chat 客户端（Chat Client）\|Chat 客户端]] | `spring.ai.chat.client` | 提示词与补全 |
+| [[Observability#Chat 客户端 Advisor（Chat Client Advisors）\|Chat 客户端 Advisor]] | `spring.ai.advisor`，每个 advisor 一个 | 无 |
+| [[Observability#Chat 模型（Chat Model）\|Chat 模型]]、[[Observability#嵌入模型（EmbeddingModel）\|嵌入模型]]、[[Observability#图像模型（Image Model）\|图像模型]]、[[Observability#文本转语音模型（Text-to-Speech Model）\|文本转语音模型]]、[[Observability#转录模型（Transcription Model）\|转录模型]]和[[Observability#决策模型（Decision Model）\|决策模型]]模型 | `gen_ai.client.operation`，通过 `gen_ai.operation.name` 键加以区分 | Chat 提示词与补全、图像提示词、文本转语音文本、转录文本 |
+| [[Observability#工具调用（Tool Calling）\|工具调用]] | `spring.ai.tool` | 工具调用参数与结果 |
+| [[Observability#向量存储（Vector Stores）\|向量存储]] | `db.vector.client.operation` | 查询响应 |
 
 > [!quote]- 英文原文
 > | Component | Observation name | Content you can log or export |
 > | --- | --- | --- |
-> | [[Observability#Chat 客户端（Chat Client）]] | `spring.ai.chat.client` | Prompt and completion |
-> | [[Observability#Chat 客户端 Advisor（Chat Client Advisors）]] | `spring.ai.advisor`, one per advisor | None |
-> | [[Observability#Chat 模型（Chat Model）]], [[Observability#嵌入模型（EmbeddingModel）]], [[Observability#图像模型（Image Model）]], [[Observability#文本转语音模型（Text-to-Speech Model）]], [[Observability#转录模型（Transcription Model）]] and [[Observability#决策模型（Decision Model）]] models | `gen_ai.client.operation`, told apart by the `gen_ai.operation.name` key | Chat prompt and completion, image prompt, text-to-speech text, transcript |
-> | [[Observability#工具调用（Tool Calling）]] | `spring.ai.tool` | Tool call arguments and result |
-> | [[Observability#向量存储（Vector Stores）]] | `db.vector.client.operation` | Query response |
+> | [[Observability#Chat 客户端（Chat Client）\|Chat Client]] | `spring.ai.chat.client` | Prompt and completion |
+> | [[Observability#Chat 客户端 Advisor（Chat Client Advisors）\|Chat Client Advisors]] | `spring.ai.advisor`, one per advisor | None |
+> | [[Observability#Chat 模型（Chat Model）\|Chat Model]], [[Observability#嵌入模型（EmbeddingModel）\|EmbeddingModel]], [[Observability#图像模型（Image Model）\|Image Model]], [[Observability#文本转语音模型（Text-to-Speech Model）\|Text-to-Speech Model]], [[Observability#转录模型（Transcription Model）\|Transcription Model]] and [[Observability#决策模型（Decision Model）\|Decision Model]] models | `gen_ai.client.operation`, told apart by the `gen_ai.operation.name` key | Chat prompt and completion, image prompt, text-to-speech text, transcript |
+> | [[Observability#工具调用（Tool Calling）\|Tool Calling]] | `spring.ai.tool` | Tool call arguments and result |
+> | [[Observability#向量存储（Vector Stores）\|Vector Stores]] | `db.vector.client.operation` | Query response |
 
 模型调用还会递增 `gen_ai.client.token.usage` 计数器。[[Metrics Reference|指标参考]]列出了这些观测在 Prometheus 中产生的序列。
 

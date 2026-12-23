@@ -54,8 +54,8 @@ Spring AI 允许你用 `ChatClient` 或 `ModelGraphAgent` 来构建智能体的�
 | 状态 | 稳定。 | 孵化中，计划纳入 Spring AI 3.0。 |
 | 承载层 | 客户端的 [[Advisors]]，围绕着由模型驱动的[[The Tool Calling Loop]]。 | 一张图，每次模型调用和每次工具执行都是一个步骤，此外还有确定性步骤和等待人员处理的暂停。 |
 | 输入与输出 | 以提示词作为输入，输出文本或带类型的[[Structured Output]]。 | 带类型的输入与输出，例如 Java record 或 Kotlin data class，图内各步骤之间也是如此。 |
-| 扩展方式 | advisor。 | 图的节点，以及[[Agent＜I, O＞ (Incubating)#特性（Features）]]。 |
-| 持久性 | [[Session API]]保存对话（包括工具调用）。因[[Tool Call Confirmation]]而暂停的状态保存在会话中，并可在任意实例上恢复；配合社区 [[Community-Maintained#^community-integrations\|Session Extensions]] 的轮次 advisor，即使使用持久化的会话存储库重启之后也能恢复。崩溃的调用不会恢复。 | 借助 [[Agent＜I, O＞ (Incubating)#内置特性（Built-in Features）]]，因等待人员处理而暂停或已经崩溃的运行，在以相同 run id 再次运行时，会从最后一个已完成的步骤之后恢复；配合持久化的检查点存储，重启后也能恢复。 |
+| 扩展方式 | advisor。 | 图的节点，以及[[Agent＜I, O＞ (Incubating)#特性（Features）\|特性]]。 |
+| 持久性 | [[Session API]]保存对话（包括工具调用）。因[[Tool Call Confirmation]]而暂停的状态保存在会话中，并可在任意实例上恢复；配合社区 [[Community-Maintained#^community-integrations\|Session Extensions]] 的轮次 advisor，即使使用持久化的会话存储库重启之后也能恢复。崩溃的调用不会恢复。 | 借助 [[Agent＜I, O＞ (Incubating)#内置特性（Built-in Features）\|内置特性]]，因等待人员处理而暂停或已经崩溃的运行，在以相同 run id 再次运行时，会从最后一个已完成的步骤之后恢复；配合持久化的检查点存储，重启后也能恢复。 |
 | 适用场景 | 循环由模型驱动的智能体，从助手到编码智能体，可借助 [[Guardrails]] 之类的 advisor 以及[[Tool Call Confirmation]]进行扩展。 | 步骤由你掌控的智能体：必须执行的第一步、对最终答案的检查、由人员批准某项操作，或为每个阶段使用不同的提示词。 |
 | 了解更多 | [[Agent with ChatClient]] | [[Agent as a Graph]] |
 
@@ -67,8 +67,8 @@ Spring AI 允许你用 `ChatClient` 或 `ModelGraphAgent` 来构建智能体的�
 > | Status | Stable. | Incubating, planned for Spring AI 3.0. |
 > | The harness | The [[Advisors]] of the client, around a [[The Tool Calling Loop]] driven by the model. | A graph in which each model call and each tool execution is a step, next to deterministic steps and pauses for a person. |
 > | Input and output | A prompt as input, and text or typed [[Structured Output]]. | Typed input and output, like Java records or Kotlin data classes, also between the steps of the graph. |
-> | Extended with | Advisors. | Nodes of the graph, and [[Agent＜I, O＞ (Incubating)#特性（Features）]]. |
-> | Durability | [[Session API]] keeps the conversation, including tool calls. A pause for a [[Tool Call Confirmation]] is kept in the session and resumed on any instance, also after a restart with a durable session repository, with the turn advisors of the community [[Community-Maintained#^community-integrations\|Session Extensions]]. A crashed call is not resumed. | With the [[Agent＜I, O＞ (Incubating)#内置特性（Built-in Features）]], a run that paused for a person, or that crashed, resumes after its last completed step when it is run again with the same run id, also after a restart with a durable checkpoint store. |
+> | Extended with | Advisors. | Nodes of the graph, and [[Agent＜I, O＞ (Incubating)#特性（Features）\|Features]]. |
+> | Durability | [[Session API]] keeps the conversation, including tool calls. A pause for a [[Tool Call Confirmation]] is kept in the session and resumed on any instance, also after a restart with a durable session repository, with the turn advisors of the community [[Community-Maintained#^community-integrations\|Session Extensions]]. A crashed call is not resumed. | With the [[Agent＜I, O＞ (Incubating)#内置特性（Built-in Features）\|Built-in Features]], a run that paused for a person, or that crashed, resumes after its last completed step when it is run again with the same run id, also after a restart with a durable checkpoint store. |
 > | Choose it for | An agent whose loop is driven by the model, from an assistant to a coding agent, extended with advisors like [[Guardrails]], and with [[Tool Call Confirmation]]. | An agent whose steps you control: a required first step, a check of the final answer, a person approving an action, or a different prompt for each stage. |
 > | Learn more | [[Agent with ChatClient]] | [[Agent as a Graph]] |
 

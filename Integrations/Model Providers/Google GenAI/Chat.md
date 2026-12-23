@@ -163,7 +163,7 @@ dependencies {
 | `spring.ai.google.genai.chat.model` | 要使用的受支持 [Google GenAI 聊天模型](https://ai.google.dev/gemini-api/docs/models)，包括 `gemini-2.5-flash`、`gemini-2.5-flash-lite`、`gemini-2.5-pro`、`gemini-3.1-pro-preview`、`gemini-3.1-flash-lite` 和 `gemini-3.5-flash`。 | gemini-2.5-flash |
 | `spring.ai.google.genai.chat.response-mime-type` | 生成的候选文本的输出响应 MIME 类型。 | `text/plain`：（默认）文本输出，或 `application/json`：JSON 响应。 |
 | `spring.ai.google.genai.chat.google-search-retrieval` | 使用 Google 搜索 Grounding 功能 | `true` 或 `false`，默认为 `false`。 |
-| `spring.ai.google.genai.chat.include-server-side-tool-invocations` | 当为 true 时，API 响应会在响应元数据中包含服务端工具调用和响应（例如 Google Search 调用），从而可以观察服务端的工具使用情况。仅 Gemini Developer API（MLDev）支持，Vertex AI 不支持。参见[[Chat#服务端工具调用（Server-Side Tool Invocations）]]。 | `false` |
+| `spring.ai.google.genai.chat.include-server-side-tool-invocations` | 当为 true 时，API 响应会在响应元数据中包含服务端工具调用和响应（例如 Google Search 调用），从而可以观察服务端的工具使用情况。仅 Gemini Developer API（MLDev）支持，Vertex AI 不支持。参见[[Chat#服务端工具调用（Server-Side Tool Invocations）\|服务端工具调用]]。 | `false` |
 | `spring.ai.google.genai.chat.temperature` | 控制输出的随机性。取值范围为 [0.0,1.0]，包含两端。越接近 1.0，生成的响应越多样；而越接近 0.0，生成模型的响应通常越平淡、越可预期。 | - |
 | `spring.ai.google.genai.chat.top-k` | 采样时考虑的最大 token 数。生成式模型结合使用 Top-k 和 nucleus 采样。Top-k 采样考虑概率最高的 topK 个 token 的集合。 | - |
 | `spring.ai.google.genai.chat.top-p` | 采样时考虑的最大累积概率。生成式模型结合使用 Top-k 和 nucleus 采样。Nucleus 采样考虑概率之和至少为 topP 的最小 token 集合。 | - |
@@ -171,16 +171,16 @@ dependencies {
 | `spring.ai.google.genai.chat.max-output-tokens` | 要生成的最大 token 数。 | - |
 | `spring.ai.google.genai.chat.frequency-penalty` | 用于减少重复的频率惩罚。 | - |
 | `spring.ai.google.genai.chat.presence-penalty` | 用于减少重复的存在惩罚。 | - |
-| `spring.ai.google.genai.chat.thinking-budget` | 用于思考过程的思考预算。参见[[Chat#思考配置（Thinking Configuration）]]。 | - |
-| `spring.ai.google.genai.chat.thinking-level` | 模型应生成的思考 token 等级。有效值：`MINIMAL`、`LOW`、`MEDIUM`、`HIGH`、`THINKING_LEVEL_UNSPECIFIED`；不同模型接受的等级有所不同。参见[[Chat#思考配置（Thinking Configuration）]]。 | - |
-| `spring.ai.google.genai.chat.include-thoughts` | 为函数调用启用思考签名。对于 Gemini 3 Pro，在工具调用循环期间**必须**启用，以避免校验错误。参见[[Chat#思考签名（Thought Signatures）]]。 | false |
+| `spring.ai.google.genai.chat.thinking-budget` | 用于思考过程的思考预算。参见[[Chat#思考配置（Thinking Configuration）\|思考配置]]。 | - |
+| `spring.ai.google.genai.chat.thinking-level` | 模型应生成的思考 token 等级。有效值：`MINIMAL`、`LOW`、`MEDIUM`、`HIGH`、`THINKING_LEVEL_UNSPECIFIED`；不同模型接受的等级有所不同。参见[[Chat#思考配置（Thinking Configuration）\|思考配置]]。 | - |
+| `spring.ai.google.genai.chat.include-thoughts` | 为函数调用启用思考签名。对于 Gemini 3 Pro，在工具调用循环期间**必须**启用，以避免校验错误。参见[[Chat#思考签名（Thought Signatures）\|思考签名]]。 | false |
 | `spring.ai.google.genai.chat.safety-settings` | 用于控制安全过滤器的安全设置列表，定义见 [Google GenAI 安全设置](https://ai.google.dev/gemini-api/docs/safety-settings)。每项安全设置可以包含 method、threshold 和 category。 | - |
-| `spring.ai.google.genai.chat.cached-content-name` | 此请求要使用的缓存内容名称。与 `use-cached-content=true` 一同设置时，将把缓存内容用作上下文。参见[[Chat#缓存内容（Cached Content）]]。 | - |
+| `spring.ai.google.genai.chat.cached-content-name` | 此请求要使用的缓存内容名称。与 `use-cached-content=true` 一同设置时，将把缓存内容用作上下文。参见[[Chat#缓存内容（Cached Content）\|缓存内容]]。 | - |
 | `spring.ai.google.genai.chat.use-cached-content` | 是否使用可用的缓存内容。当为 true 且设置了 `cached-content-name` 时，系统将使用缓存内容。 | false |
-| `spring.ai.google.genai.chat.auto-cache-threshold` | 已接受但尚未生效：聊天模型不会自动缓存提示词。参见[[Chat#缓存内容（Cached Content）]]。 | - |
-| `spring.ai.google.genai.chat.auto-cache-ttl` | 已接受但尚未生效。参见[[Chat#缓存内容（Cached Content）]]。 | - |
+| `spring.ai.google.genai.chat.auto-cache-threshold` | 已接受但尚未生效：聊天模型不会自动缓存提示词。参见[[Chat#缓存内容（Cached Content）\|缓存内容]]。 | - |
+| `spring.ai.google.genai.chat.auto-cache-ttl` | 已接受但尚未生效。参见[[Chat#缓存内容（Cached Content）\|缓存内容]]。 | - |
 | `spring.ai.google.genai.chat.service-tier` | 请求要使用的服务层级。有效值：`STANDARD`、`PRIORITY`、`FLEX`。 | - |
-| `spring.ai.google.genai.chat.tool-choice.mode` | 在提供工具时控制模型如何选择函数。有效值：`AUTO`（由模型决定）、`ANY`（始终调用函数）、`VALIDATED`（调用函数或自然语言回答）、`NONE`（不调用函数）。参见[[Chat#工具选择（Tool Choice）]]。 | - |
+| `spring.ai.google.genai.chat.tool-choice.mode` | 在提供工具时控制模型如何选择函数。有效值：`AUTO`（由模型决定）、`ANY`（始终调用函数）、`VALIDATED`（调用函数或自然语言回答）、`NONE`（不调用函数）。参见[[Chat#工具选择（Tool Choice）\|工具选择]]。 | - |
 | `spring.ai.google.genai.chat.tool-choice.allowed-function-names` | 模型可以调用的函数名称的逗号分隔列表。仅当 `tool-choice.mode` 为 `ANY` 或 `VALIDATED` 时应用；其他模式下忽略。 | - |
 
 > [!quote]- 英文原文
@@ -189,7 +189,7 @@ dependencies {
 > | spring.ai.google.genai.chat.model | Supported [Google GenAI Chat models](https://ai.google.dev/gemini-api/docs/models) to use, includes `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-2.5-pro`, `gemini-3.1-pro-preview`, `gemini-3.1-flash-lite` and `gemini-3.5-flash`. | gemini-2.5-flash |
 > | spring.ai.google.genai.chat.response-mime-type | Output response mimetype of the generated candidate text. | `text/plain`: (default) Text output or `application/json`: JSON response. |
 > | spring.ai.google.genai.chat.google-search-retrieval | Use Google search Grounding feature | `true` or `false`, default `false`. |
-> | spring.ai.google.genai.chat.include-server-side-tool-invocations | When true, the API response includes server-side tool calls and responses (e.g., Google Search invocations) in the response metadata, allowing observation of the server’s tool usage. Only supported with Gemini Developer API (MLDev), not Vertex AI. See [[Chat#服务端工具调用（Server-Side Tool Invocations）]]. | `false` |
+> | spring.ai.google.genai.chat.include-server-side-tool-invocations | When true, the API response includes server-side tool calls and responses (e.g., Google Search invocations) in the response metadata, allowing observation of the server’s tool usage. Only supported with Gemini Developer API (MLDev), not Vertex AI. See [[Chat#服务端工具调用（Server-Side Tool Invocations）\|Server-Side Tool Invocations]]. | `false` |
 > | spring.ai.google.genai.chat.temperature | Controls the randomness of the output. Values can range over [0.0,1.0], inclusive. A value closer to 1.0 will produce responses that are more varied, while a value closer to 0.0 will typically result in less surprising responses from the generative. | - |
 > | spring.ai.google.genai.chat.top-k | The maximum number of tokens to consider when sampling. The generative uses combined Top-k and nucleus sampling. Top-k sampling considers the set of topK most probable tokens. | - |
 > | spring.ai.google.genai.chat.top-p | The maximum cumulative probability of tokens to consider when sampling. The generative uses combined Top-k and nucleus sampling. Nucleus sampling considers the smallest set of tokens whose probability sum is at least topP. | - |
@@ -197,16 +197,16 @@ dependencies {
 > | spring.ai.google.genai.chat.max-output-tokens | The maximum number of tokens to generate. | - |
 > | spring.ai.google.genai.chat.frequency-penalty | Frequency penalties for reducing repetition. | - |
 > | spring.ai.google.genai.chat.presence-penalty | Presence penalties for reducing repetition. | - |
-> | spring.ai.google.genai.chat.thinking-budget | Thinking budget for the thinking process. See [[Chat#思考配置（Thinking Configuration）]]. | - |
-> | spring.ai.google.genai.chat.thinking-level | The level of thinking tokens the model should generate. Valid values: `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `THINKING_LEVEL_UNSPECIFIED`; the levels a model accepts differ. See [[Chat#思考配置（Thinking Configuration）]]. | - |
-> | spring.ai.google.genai.chat.include-thoughts | Enable thought signatures for function calling. **Required** for Gemini 3 Pro to avoid validation errors during the tool-call loop. See [[Chat#思考签名（Thought Signatures）]]. | false |
+> | spring.ai.google.genai.chat.thinking-budget | Thinking budget for the thinking process. See [[Chat#思考配置（Thinking Configuration）\|Thinking Configuration]]. | - |
+> | spring.ai.google.genai.chat.thinking-level | The level of thinking tokens the model should generate. Valid values: `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `THINKING_LEVEL_UNSPECIFIED`; the levels a model accepts differ. See [[Chat#思考配置（Thinking Configuration）\|Thinking Configuration]]. | - |
+> | spring.ai.google.genai.chat.include-thoughts | Enable thought signatures for function calling. **Required** for Gemini 3 Pro to avoid validation errors during the tool-call loop. See [[Chat#思考签名（Thought Signatures）\|Thought Signatures]]. | false |
 > | spring.ai.google.genai.chat.safety-settings | List of safety settings to control safety filters, as defined by [Google GenAI Safety Settings](https://ai.google.dev/gemini-api/docs/safety-settings). Each safety setting can have a method, threshold, and category. | - |
-> | spring.ai.google.genai.chat.cached-content-name | The name of cached content to use for this request. When set along with `use-cached-content=true`, the cached content will be used as context. See [[Chat#缓存内容（Cached Content）]]. | - |
+> | spring.ai.google.genai.chat.cached-content-name | The name of cached content to use for this request. When set along with `use-cached-content=true`, the cached content will be used as context. See [[Chat#缓存内容（Cached Content）\|Cached Content]]. | - |
 > | spring.ai.google.genai.chat.use-cached-content | Whether to use cached content if available. When true and `cached-content-name` is set, the system will use the cached content. | false |
-> | spring.ai.google.genai.chat.auto-cache-threshold | Accepted but not applied yet: the chat model does not cache prompts automatically. See [[Chat#缓存内容（Cached Content）]]. | - |
-> | spring.ai.google.genai.chat.auto-cache-ttl | Accepted but not applied yet. See [[Chat#缓存内容（Cached Content）]]. | - |
+> | spring.ai.google.genai.chat.auto-cache-threshold | Accepted but not applied yet: the chat model does not cache prompts automatically. See [[Chat#缓存内容（Cached Content）\|Cached Content]]. | - |
+> | spring.ai.google.genai.chat.auto-cache-ttl | Accepted but not applied yet. See [[Chat#缓存内容（Cached Content）\|Cached Content]]. | - |
 > | spring.ai.google.genai.chat.service-tier | The service tier to use for the request. Valid values: `STANDARD`, `PRIORITY`, `FLEX`. | - |
-> | spring.ai.google.genai.chat.tool-choice.mode | Controls how the model selects functions when tools are provided. Valid values: `AUTO` (model decides), `ANY` (always calls a function), `VALIDATED` (function call or natural language), `NONE` (no function calls). See [[Chat#工具选择（Tool Choice）]]. | - |
+> | spring.ai.google.genai.chat.tool-choice.mode | Controls how the model selects functions when tools are provided. Valid values: `AUTO` (model decides), `ANY` (always calls a function), `VALIDATED` (function call or natural language), `NONE` (no function calls). See [[Chat#工具选择（Tool Choice）\|Tool Choice]]. | - |
 > | spring.ai.google.genai.chat.tool-choice.allowed-function-names | Comma-separated list of function names the model may call. Only applied when `tool-choice.mode` is `ANY` or `VALIDATED`; ignored for other modes. | - |
 
 > [!tip] 提示

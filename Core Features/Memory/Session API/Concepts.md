@@ -251,7 +251,7 @@ int removed = sessionService.deleteExpiredSessions(Instant.now());
 | `findById(id)` | 返回该会话，不存在则为 `null`。 |
 | `findByMetadata(name, value)` | 返回在已建立索引的键下、其元数据保存了指定值的会话，最旧的在前。 |
 | `appendEvent(event)`, `appendMessage(id, message)` | 向日志追加一个事件。除非设置了 `allowSystemMessages(true)`，否则 `SystemMessage` 会被拒绝。 |
-| `appendEvents(id, events, expectedVersion)`, `getEventVersion(id)` | 仅当日志的版本仍是读取时的版本时，一次性追加多个事件；若版本已变化则返回 `false`。每追加一个新事件，版本都会前进；每个成功批次只前进一次。参见[[Concepts#乐观并发（Optimistic concurrency）]]。 |
+| `appendEvents(id, events, expectedVersion)`, `getEventVersion(id)` | 仅当日志的版本仍是读取时的版本时，一次性追加多个事件；若版本已变化则返回 `false`。每追加一个新事件，版本都会前进；每个成功批次只前进一次。参见[[Concepts#乐观并发（Optimistic concurrency）\|乐观并发]]。 |
 | `getEvents(id, filter)`, `getEvents(id)` | 返回[[Event Filtering]]选出的事件，按日志顺序排列；未提供过滤器时返回整个日志。 |
 | `getMessages(id)`, `getActiveMessages(id)` | 返回整个日志中的消息，或活动视图中的消息。 |
 | `searchEvents(id, query)` | 返回在整个日志中通过关键词搜索找到的消息事件，每次返回一页；参见[[Recall]]。 |
@@ -267,7 +267,7 @@ int removed = sessionService.deleteExpiredSessions(Instant.now());
 > | `findById(id)` | The session, or `null`. |
 > | `findByMetadata(name, value)` | The sessions whose metadata holds the value under an indexed key, oldest first. |
 > | `appendEvent(event)`, `appendMessage(id, message)` | Appends an event to the log. A `SystemMessage` is rejected unless `allowSystemMessages(true)` is set. |
-> | `appendEvents(id, events, expectedVersion)`, `getEventVersion(id)` | Appends several events at once, only if the log’s version is still the one read; `false` when it moved. The version advances on every append of a new event and once per successful batch. See [[Concepts#乐观并发（Optimistic concurrency）]]. |
+> | `appendEvents(id, events, expectedVersion)`, `getEventVersion(id)` | Appends several events at once, only if the log’s version is still the one read; `false` when it moved. The version advances on every append of a new event and once per successful batch. See [[Concepts#乐观并发（Optimistic concurrency）\|Optimistic concurrency]]. |
 > | `getEvents(id, filter)`, `getEvents(id)` | The events a [[Event Filtering]] selects, in log order; the whole log without one. |
 > | `getMessages(id)`, `getActiveMessages(id)` | The messages of the whole log, or of the active view. |
 > | `searchEvents(id, query)` | The message events a keyword search finds in the whole log, a page at a time; see [[Recall]]. |

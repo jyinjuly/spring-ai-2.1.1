@@ -29,7 +29,7 @@ translated_at: 2026-12-20
 | Spring AI A2A | 将基于 `ChatClient` 构建的 Spring AI agent 作为 [Agent2Agent（A2A）协议](https://a2a-protocol.org/)的服务器对外提供 | [spring-ai-a2a](https://github.com/spring-ai-community/spring-ai-a2a) |
 | ACP Spring Boot Autoconfiguration | 为 [Agent Client Protocol（ACP）](https://agentclientprotocol.com) Java SDK 提供自动配置的客户端、agent 和传输层 | [acp-autoconfig](https://github.com/spring-ai-community/acp-autoconfig) |
 | Spring AI ACP Harness Client | 为使用 ACP 的编码 agent（例如 Goose、Codex 和 OpenCode）提供统一的编程模型和配置 | [spring-ai-acp-harness-client](https://spring-ai-community.github.io/spring-ai-acp-harness-client/) |
-| Spring AI Decision Extensions | 评委模型（model-as-a-judge）、自我修正（self-refine）和护栏 advisor，以及基于 [[Decision Models]] API 构建的模式 | [[Decision Models#基于决策模型构建（Building on Decision Models）]] |
+| Spring AI Decision Extensions | 评委模型（model-as-a-judge）、自我修正（self-refine）和护栏 advisor，以及基于 [[Decision Models]] API 构建的模式 | [[Decision Models#基于决策模型构建（Building on Decision Models）\|基于决策模型构建]] |
 | Spring AI Session Extensions | 为[[Session API]]提供的附加组件：为每个会话提供轮次状态，以及保存在会话日志中并可在任意实例上恢复的工具调用确认 | [spring-ai-session-extensions](https://spring-ai-community.github.io/spring-ai-session-extensions/latest-snapshot/) |
 | Spring AI AgentCore | 适用于 Spring AI 的 Amazon Bedrock AgentCore：运行时端点、身份、记忆、浏览器、代码解释器等 | [spring-ai-agentcore](https://github.com/spring-ai-community/spring-ai-agentcore) |
 
@@ -47,7 +47,7 @@ translated_at: 2026-12-20
 > | Spring AI A2A | Exposes a Spring AI agent, built on `ChatClient`, as a server of the [Agent2Agent (A2A) protocol](https://a2a-protocol.org/) | [spring-ai-a2a](https://github.com/spring-ai-community/spring-ai-a2a) |
 > | ACP Spring Boot Autoconfiguration | Auto-configured clients, agents and transports for the [Agent Client Protocol (ACP)](https://agentclientprotocol.com) Java SDK | [acp-autoconfig](https://github.com/spring-ai-community/acp-autoconfig) |
 > | Spring AI ACP Harness Client | One programming model and configuration for coding agents that speak ACP, such as Goose, Codex and OpenCode | [spring-ai-acp-harness-client](https://spring-ai-community.github.io/spring-ai-acp-harness-client/) |
-> | Spring AI Decision Extensions | Model-as-a-judge, self-refine and guardrail advisors, and patterns built on the [[Decision Models]] API | [[Decision Models#基于决策模型构建（Building on Decision Models）]] |
+> | Spring AI Decision Extensions | Model-as-a-judge, self-refine and guardrail advisors, and patterns built on the [[Decision Models]] API | [[Decision Models#基于决策模型构建（Building on Decision Models）\|Building on Decision Models]] |
 > | Spring AI Session Extensions | Add-ons for [[Session API]]: a turn status for each session, and tool call confirmations that are kept in the session log and resumed on any instance | [spring-ai-session-extensions](https://spring-ai-community.github.io/spring-ai-session-extensions/latest-snapshot/) |
 > | Spring AI AgentCore | Amazon Bedrock AgentCore for Spring AI: runtime endpoints, identity, memory, browser, code interpreter and more | [spring-ai-agentcore](https://github.com/spring-ai-community/spring-ai-agentcore) |
 

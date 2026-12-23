@@ -745,7 +745,7 @@ byte[] waveAudio = response.getResult().getOutput().getMedia().get(0).getDataAsB
 | --- | --- |
 | `reasoning_content` 或 `reasoning`（仅 OpenAI 兼容服务器） | 带有推理文本、不含 payload 的 `ReasoningPart` |
 | `content` | `TextPart` |
-| 一个 `function` 工具调用 | `ToolCallPart`；工具调用的额外字段（如有）为其 `OpaquePayload`（参见 [[OpenAI-Compatible Endpoints#OpenAI 兼容提供方的工具调用附加属性（Tool Call Additional Properties for OpenAI-Compatible Providers）]]） |
+| 一个 `function` 工具调用 | `ToolCallPart`；工具调用的额外字段（如有）为其 `OpaquePayload`（参见 [[OpenAI-Compatible Endpoints#OpenAI 兼容提供方的工具调用附加属性（Tool Call Additional Properties for OpenAI-Compatible Providers）\|OpenAI 兼容提供方的工具调用附加属性]]） |
 | `audio` | `MediaPart` |
 
 > [!quote]- 英文原文
@@ -753,7 +753,7 @@ byte[] waveAudio = response.getResult().getOutput().getMedia().get(0).getDataAsB
 > | --- | --- |
 > | `reasoning_content` or `reasoning` (OpenAI-compatible servers only) | `ReasoningPart` with the reasoning text and no payload |
 > | `content` | `TextPart` |
-> | a `function` tool call | `ToolCallPart`; the extra fields of the tool call, if any, are its `OpaquePayload` (see [[OpenAI-Compatible Endpoints#OpenAI 兼容提供方的工具调用附加属性（Tool Call Additional Properties for OpenAI-Compatible Providers）]]) |
+> | a `function` tool call | `ToolCallPart`; the extra fields of the tool call, if any, are its `OpaquePayload` (see [[OpenAI-Compatible Endpoints#OpenAI 兼容提供方的工具调用附加属性（Tool Call Additional Properties for OpenAI-Compatible Providers）\|Tool Call Additional Properties for OpenAI-Compatible Providers]]) |
 > | `audio` | `MediaPart` |
 
 各部分的顺序如下：推理、文本、工具调用、音频。没有内容的候选项不含 `TextPart`，但 `getText()` 仍像以往一样返回空字符串。
