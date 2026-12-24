@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "992145a2863c845f",
+        "id": "f325bb5ff2655f80",
         "type": "tabs",
         "children": [
           {
-            "id": "d7c44228bbf238d4",
+            "id": "d0fc00f290e41081",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
+                "file": "Core Features/Tool Calling/Tool Call Confirmation.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "ToolCallingAdvisor"
+              "title": "Tool Call Confirmation"
             }
           }
         ]
@@ -163,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
+                "file": "Core Features/Tool Calling/Tool Call Confirmation.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -198,7 +198,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Core Features/Tool Calling/ToolCallingAdvisor.md",
+                "file": "Core Features/Tool Calling/Tool Call Confirmation.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -234,7 +234,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 743.0999755859375,
+    "width": 945.5,
     "collapsed": true
   },
   "left-ribbon": {
@@ -252,11 +252,16 @@
       "code-linker:Code index": false
     }
   },
-  "active": "d7c44228bbf238d4",
+  "active": "d0fc00f290e41081",
   "lastOpenFiles": [
-    "Core Features/Tool Calling/The Tool Calling Loop.md",
-    "Core Features/Tool Calling/ToolCallingAdvisor.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallConfirmationTest.class",
+    "labs/core-features/tool-calling/tool-calling-tests/src/test/java/com/tengeer/springai/corefeatures/toolcalling/ToolCallConfirmationTest.java~",
+    "Core Features/Memory/Session API/Session API.md",
     "Core Features/Tool Calling/Tool Call Confirmation.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/BookingTools.class",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/BookingTools.java",
+    "Core Features/Tool Calling/ToolCallingAdvisor.md",
+    "Core Features/Tool Calling/The Tool Calling Loop.md",
     "Core Features/Tool Calling/Tool Specification Reference.md",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingAdvisorTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/advisor/ToolCallObservingAdvisor.class",
@@ -265,11 +270,7 @@
     "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/advisor/ToolCallObservingAdvisor.java",
     "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/advisor",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/UsingMCPToolsTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolArgumentAugmentationTest.class",
     "Core Features/Agents/Agent Utils (Community).md",
-    "Core Features/Memory/Session API/Session API.md",
     "Core Features/Advisors/Recursive Advisors.md",
     "Core Features/Tool Calling/Defining Tools.md",
     "Core Features/Tool Calling/Tool Calling.md",

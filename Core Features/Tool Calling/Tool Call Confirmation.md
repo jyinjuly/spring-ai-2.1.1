@@ -231,6 +231,8 @@ spring.ai.tools.confirmation.enabled=false
 > [!quote]- 英文原文
 > A paused reply is a regular `ChatResponse` whose assistant message holds the tool calls. `ToolCallDecisions.awaitingDecision(response)` returns the keys of the calls that wait for a decision, and an empty list for any other response. A key is usually the call’s id, see [[Tool Call Confirmation#工具调用键（Tool Call Keys）|Tool Call Keys]].
 
+[recognizingAPausedReply](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallConfirmationTest.recognizingAPausedReply)  ^1yapy2
+
 ```java
 ChatResponse reply = chatClient.prompt()
     .user("Book flight VX205 for tomorrow")
@@ -259,6 +261,8 @@ if (!awaiting.isEmpty()) {
 
 > [!quote]- 英文原文
 > When streaming, the reply’s text streams as usual, and a last chunk carries the tool calls and the awaiting keys. Check the last chunk, since an aggregated response does not carry the keys:
+
+[recognizingAPausedReplyStreaming](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallConfirmationTest.recognizingAPausedReplyStreaming)  ^nhewew
 
 ```java
 List<ChatResponse> chunks = chatClient.prompt()
@@ -399,6 +403,8 @@ String answer = chatClient.prompt()
 
 > [!quote]- 英文原文
 > The memory already holds the user message and the paused reply. Send only the tool results, which are the last message of the history:
+
+[resumingTheConversationBySessionMemoryAdvisor](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallConfirmationTest.resumingTheConversationBySessionMemoryAdvisor)  ^2pa6v6
 
 ```java
 ToolExecutionResult result = toolCallingManager.executeToolCalls(
