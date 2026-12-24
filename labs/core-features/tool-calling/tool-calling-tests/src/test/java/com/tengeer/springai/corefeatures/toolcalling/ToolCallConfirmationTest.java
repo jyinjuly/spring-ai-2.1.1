@@ -98,7 +98,7 @@ class ToolCallConfirmationTest {
      * {@link com.tengeer.springai.corefeatures.toolcalling.tools.BookingTools}
      */
     @Test
-    void resumingTheConversationBySessionMemoryAdvisor() {
+    void resumingTheConversation() {
         String sessionId = UUID.randomUUID().toString();
 
         ChatResponse chatResponse = this.chatClient

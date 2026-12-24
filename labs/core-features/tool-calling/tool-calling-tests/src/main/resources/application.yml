@@ -5,9 +5,9 @@ spring:
   application:
     name: tool-calling-tests
   datasource:
-    url: jdbc:postgresql://localhost:5432/nongfuai
-    username: nongfuai
-    password: nongfuai#123
+    url: jdbc:postgresql://localhost:5432/springai
+    username: tengeer
+    password: tengeer#123
     driver-class-name: org.postgresql.Driver
   ai:
     deepseek:
@@ -18,19 +18,6 @@ spring:
       repository:
         jdbc:
           initialize-schema: always
-    mcp:
-      server:
-        protocol: streamable
-        name: mcp-server
-        version: 1.0.0
-        tool-callback-converter: false
-      client:
-        type: sync
-        streamable-http:
-          connections:
-            amap:
-              url: https://mcp.amap.com
-              endpoint: "/mcp?key=${AMAP_MCP_KEY}"
 
   http:
     clients:

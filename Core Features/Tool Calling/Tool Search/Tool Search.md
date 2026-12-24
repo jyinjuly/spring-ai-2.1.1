@@ -172,6 +172,8 @@ dependencies {
 > The fastest path is the auto-configuration — see [[Tool Search#Spring Boot 自动配置（Spring Boot Auto-Configuration）|Spring Boot Auto-Configuration]] below.
 > For manual wiring:
 
+[toolSearchQuickStart](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.toolsearch.ToolSearchTest.toolSearchQuickStart)  ^mah24j
+
 ```java
 // 1. Configure a ToolIndex (semantic, keyword, or regex)
 @Bean

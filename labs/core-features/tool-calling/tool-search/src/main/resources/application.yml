@@ -3,3 +3,39 @@ server:
 spring:
   application:
     name: tool-search
+  datasource:
+    url: jdbc:postgresql://localhost:5432/springai
+    username: tengeer
+    password: tengeer#123
+    driver-class-name: org.postgresql.Driver
+  ai:
+    model:
+      chat: deepseek
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        model: deepseek-flash
+    openai:
+      api-key: ${GLM_API_KEY}
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      embedding:
+        model: embedding-3
+        dimensions: 1536
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
+    vectorstore:
+      pgvector:
+        index-type: HNSW                # 索引类型，可选 HNSW 或 IVFFlat
+        distance-type: COSINE_DISTANCE  # 距离算法，如 COSINE_DISTANCE, EUCLIDEAN_DISTANCE
+        dimensions: 1536                # 嵌入维度，必须与你使用的 EmbeddingModel 输出维度一致
+        initialize-schema: true         # 显式开启：启动时自动创建 vector_store 表
+        max-document-batch-size: 10000  # 批量写入时的最大文档数量
+
+  http:
+    clients:
+      imperative:
+        factory: jdk
+      reactive:
+        connector: jdk

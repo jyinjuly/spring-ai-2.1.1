@@ -404,7 +404,7 @@ String answer = chatClient.prompt()
 > [!quote]- 英文原文
 > The memory already holds the user message and the paused reply. Send only the tool results, which are the last message of the history:
 
-[resumingTheConversationBySessionMemoryAdvisor](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallConfirmationTest.resumingTheConversationBySessionMemoryAdvisor)  ^2pa6v6
+[resumingTheConversation](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallConfirmationTest.resumingTheConversation)  ^2pa6v6
 
 ```java
 ToolExecutionResult result = toolCallingManager.executeToolCalls(
