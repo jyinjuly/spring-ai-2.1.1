@@ -566,6 +566,8 @@ var advisor = ToolSearchToolCallingAdvisor.builder()
 > The `spring-ai-starter-tool-search-advisor` starter provides zero-boilerplate setup.
 > Enable it with a single property:
 
+[toolSearchAutoConfiguration](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.toolsearch.ToolSearchTest.toolSearchAutoConfiguration)  ^8me2xs
+
 ```properties
 spring.ai.chat.client.tool-search-advisor.enabled=true
 ```

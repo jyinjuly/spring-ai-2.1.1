@@ -62,4 +62,23 @@ class ToolSearchTest {
 
         log.info(response);
     }
+
+    /**
+     * [Tool Search](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FTool%20Calling%2FTool%20Search%2FTool%20Search.md&block=8me2xs)
+     * {@link com.tengeer.springai.corefeatures.toolcalling.toolsearch.tools.WeatherTools}
+     */
+    @Test
+    void toolSearchAutoConfiguration() {
+        String sessionId = UUID.randomUUID().toString();
+
+        String response = this.chatClient
+                .prompt("你可以帮我查询一下北京的天气吗？")
+                .advisors(SessionAdvisors.session(sessionId))
+                .tools(new WeatherTools())
+                .call()
+                .content();
+
+        log.info(response);
+    }
+
 }
