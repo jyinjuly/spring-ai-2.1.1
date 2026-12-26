@@ -65,6 +65,8 @@ public record AgentThinking(
 > [!quote]- 英文原文
 > Wrap your tools with `AugmentedToolCallbackProvider`:
 
+[augmentedToolCallbackProvider](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolArgumentAugmentationTest.augmentedToolCallbackProvider)  ^8fm8r1
+
 ```java
 AugmentedToolCallbackProvider<AgentThinking> provider = AugmentedToolCallbackProvider
     .<AgentThinking>builder()
