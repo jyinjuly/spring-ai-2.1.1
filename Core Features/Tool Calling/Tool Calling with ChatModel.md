@@ -70,6 +70,8 @@ translated_at: 2026-12-20
 
 ### 每次请求的工具（Per-Request Tools）
 
+[perRequestTools](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingWithChatModelTest.perRequestTools)  ^klieos
+
 ```java
 ToolCallback[] tools = ToolCallbacks.from(new DateTimeTools());
 
@@ -92,6 +94,8 @@ ChatResponse response = chatModel.call(new Prompt("What day is tomorrow?", optio
 
 > [!quote]- 英文原文
 > Tools set in the options of the chat model are sent with every request that has no options of its own:
+
+[defaultTools](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingWithChatModelTest.defaultTools)  ^nl77mf
 
 ```java
 ChatModel chatModel = OpenAiChatModel.builder()
@@ -119,6 +123,8 @@ ChatModel chatModel = OpenAiChatModel.builder()
 
 > [!quote]- 英文原文
 > To use the default tools plus one more, build the request options from the defaults:
+
+[requestOptionsReplaceTheDefaultOptions](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingWithChatModelTest.requestOptionsReplaceTheDefaultOptions)  ^bft9i9
 
 ```java
 OpenAiChatOptions defaults = (OpenAiChatOptions) chatModel.getOptions();
@@ -148,6 +154,8 @@ OpenAiChatOptions options = defaults.mutate()
 > When the response contains tool calls, execute them and call the model again with the results, until the model answers without tool calls. This is the loop that `ToolCallingAdvisor` runs for `ChatClient`.
 
 ### 阻塞式（Blocking）
+
+[drivingTheLoopManuallyBlocking](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingWithChatModelTest.drivingTheLoopManuallyBlocking)  ^g6dagh
 
 ```java
 ToolCallingManager toolCallingManager = ToolCallingManager.builder().build();
@@ -193,6 +201,8 @@ while (response.hasToolCalls()) {
 
 > [!quote]- 英文原文
 > With `stream()`, aggregate the chunks of each round with `MessageAggregator` before you check for tool calls. You can pass the chunks on, for example to a server-sent events endpoint, while they are aggregated:
+
+[drivingTheLoopManuallyStreaming](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolCallingWithChatModelTest.drivingTheLoopManuallyStreaming)  ^09g1mo
 
 ```java
 Prompt prompt = new Prompt("What is the weather in Amsterdam and Paris?", options);

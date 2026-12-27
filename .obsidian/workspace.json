@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Core Features/Tool Calling/Using MCP Tools.md",
+                "file": "Core Features/Tool Calling/Tool Calling with ChatModel.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Using MCP Tools"
+              "title": "Tool Calling with ChatModel"
             }
           }
         ]
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Tool Calling/Using MCP Tools.md",
+                "file": "Core Features/Tool Calling/Tool Calling with ChatModel.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -234,8 +234,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 454.2999267578125,
-    "collapsed": true
+    "width": 454.2999267578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -254,9 +253,17 @@
   },
   "active": "9ea394dde429c785",
   "lastOpenFiles": [
-    "Core Features/Model Context Protocol/MCP Client/MCP Tool Callbacks.md",
-    "Core Features/Tool Calling/Using MCP Tools.md",
+    "Core Features/Tool Calling/Tool Specification Reference.md",
+    "Core Features/Tool Calling/Tool Calling with ChatModel.md",
+    "Core Features/Tool Calling/The Tool Calling Loop.md",
+    "Core Features/Tool Calling/ToolCallingAdvisor.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.class",
+    "Core Features/Tool Calling/Defining Tools.md",
+    "labs/core-features/tool-calling/tool-calling-tests/src/test/java/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.java~",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/UsingMCPToolsTest.class",
+    "Core Features/Tool Calling/Tool Calling.md",
+    "Core Features/Tool Calling/Using MCP Tools.md",
+    "Core Features/Model Context Protocol/MCP Client/MCP Tool Callbacks.md",
     "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp",
     "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.java",
@@ -266,23 +273,15 @@
     "Core Features/Model Context Protocol/MCP Client/MCP Client.md",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolArgumentAugmentationTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingAdvisorTest.class",
     "Core Features/Tool Calling/Tool Argument Augmentation.md",
     "Core Features/Tool Calling/Tool Search/Guide： Dynamic Tool Discovery.md",
     "Core Features/Tool Calling/Tool Search/Tool Search.md",
-    "Core Features/Tool Calling/ToolCallingAdvisor.md",
     "Model APIs/Decision Models.md",
-    "Core Features/Tool Calling/Tool Calling.md",
     "Model APIs/Embedding Models.md",
     "Core Features/Tool Calling/Tool Call Confirmation.md",
     "Core Features/Agents/Agent Utils (Community).md",
-    "Core Features/Tool Calling/Tool Specification Reference.md",
-    "Core Features/Tool Calling/The Tool Calling Loop.md",
     "Core Features/Memory/Session API/Session API.md",
     "Core Features/Advisors/Recursive Advisors.md",
-    "Core Features/Tool Calling/Defining Tools.md",
-    "Core Features/Tool Calling/Tool Calling with ChatModel.md",
     "Overview/AI Concepts.md",
     "Overview/What is Spring AI.md"
   ]
