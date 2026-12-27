@@ -11,10 +11,17 @@
             "id": "9ea394dde429c785",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Core Features/Tool Calling/Using MCP Tools.md",
+                "mode": "preview",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "Using MCP Tools"
             }
           }
         ]
@@ -79,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "0648ce5638e9e091",
@@ -156,6 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Core Features/Tool Calling/Using MCP Tools.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -225,7 +234,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 454.2999267578125
+    "width": 454.2999267578125,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -244,17 +254,21 @@
   },
   "active": "9ea394dde429c785",
   "lastOpenFiles": [
-    "Core Features/Tool Calling/Tool Argument Augmentation.md",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
+    "Core Features/Model Context Protocol/MCP Client/MCP Tool Callbacks.md",
+    "Core Features/Tool Calling/Using MCP Tools.md",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/UsingMCPToolsTest.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.java",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/mcp",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/resources/application.yml~",
+    "Core Features/Model Context Protocol/MCP Server/MCP Server.md",
+    "Core Features/Model Context Protocol/MCP Client/MCP Client.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolArgumentAugmentationTest.class",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingAdvisorTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/TheToolCallingLoopTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallConfirmationTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolSpecificationReferenceTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling",
+    "Core Features/Tool Calling/Tool Argument Augmentation.md",
     "Core Features/Tool Calling/Tool Search/Guide： Dynamic Tool Discovery.md",
     "Core Features/Tool Calling/Tool Search/Tool Search.md",
     "Core Features/Tool Calling/ToolCallingAdvisor.md",

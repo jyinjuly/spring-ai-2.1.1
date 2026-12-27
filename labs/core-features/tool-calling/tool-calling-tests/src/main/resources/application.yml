@@ -18,6 +18,17 @@ spring:
       repository:
         jdbc:
           initialize-schema: always
+    mcp:
+      server:
+        protocol: streamable
+        tool-callback-converter: false
+      client:
+        type: sync
+        streamable-http:
+          connections:
+            amap:
+              url: https://mcp.amap.com
+              endpoint: "/mcp?key=${AMAP_MCP_KEY}"
 
   http:
     clients:

@@ -47,6 +47,8 @@ spring.ai.mcp.client.stdio.connections.my-server.args=-y,@modelcontextprotocol/s
 > [!quote]- 英文原文
 > The provider lists the tools of the servers when it is first used, not at startup. MCP tools are not added to the `ToolCallbackResolver`, which would list them eagerly, so they cannot be resolved by name: inject the provider and pass it to the `ChatClient` explicitly:
 
+[mcpTools](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.UsingMCPToolsTest.mcpTools)  ^254oh9
+
 ```java
 @Autowired SyncMcpToolCallbackProvider mcpTools;
 
@@ -90,6 +92,8 @@ chatClient.prompt()
 ```properties
 spring.ai.mcp.server.protocol=STREAMABLE
 ```
+
+[localMcpServer](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.UsingMCPToolsTest.localMcpServer)  ^gqju5v
 
 ```java
 @Component
