@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "cd57f4113cb71a24",
+        "id": "b0f153254c6e2a2f",
         "type": "tabs",
         "children": [
           {
-            "id": "9ea394dde429c785",
+            "id": "016c415ed10da19b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Core Features/Tool Calling/Tool Calling with ChatModel.md",
+                "file": "Core Features/Tool Calling/Tool Specification Reference.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Tool Calling with ChatModel"
+              "title": "Tool Specification Reference"
             }
           }
         ]
@@ -86,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "right": {
     "id": "0648ce5638e9e091",
@@ -164,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Tool Calling/Tool Calling with ChatModel.md",
+                "file": "Core Features/Tool Calling/Tool Specification Reference.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -251,30 +250,31 @@
       "code-linker:Code index": false
     }
   },
-  "active": "9ea394dde429c785",
+  "active": "016c415ed10da19b",
   "lastOpenFiles": [
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolSpecificationReferenceTest.class",
+    "Core Features/Observability/Observability.md",
     "Core Features/Tool Calling/Tool Specification Reference.md",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/UserTools.class",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/UserTools.java",
+    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.class",
+    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/tools/CustomerTools.class",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/CustomerTools.java~",
+    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/tools/CustomerTools.java",
     "Core Features/Tool Calling/Tool Calling with ChatModel.md",
+    "Core Features/Tool Calling/Tool Calling.md",
+    "Core Features/Tool Calling/Defining Tools.md",
+    "Core Features/Tool Calling/Tool Search/Guide： Dynamic Tool Discovery.md",
     "Core Features/Tool Calling/The Tool Calling Loop.md",
     "Core Features/Tool Calling/ToolCallingAdvisor.md",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.class",
-    "Core Features/Tool Calling/Defining Tools.md",
     "labs/core-features/tool-calling/tool-calling-tests/src/test/java/com/tengeer/springai/corefeatures/toolcalling/ToolCallingWithChatModelTest.java~",
     "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/UsingMCPToolsTest.class",
-    "Core Features/Tool Calling/Tool Calling.md",
     "Core Features/Tool Calling/Using MCP Tools.md",
     "Core Features/Model Context Protocol/MCP Client/MCP Tool Callbacks.md",
     "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/classes/com/tengeer/springai/corefeatures/toolcalling/mcp",
-    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/mcp/McpDateTimeTools.java",
-    "labs/core-features/tool-calling/tool-calling-tests/src/main/java/com/tengeer/springai/corefeatures/toolcalling/mcp",
-    "labs/core-features/tool-calling/tool-calling-tests/src/main/resources/application.yml~",
     "Core Features/Model Context Protocol/MCP Server/MCP Server.md",
     "Core Features/Model Context Protocol/MCP Client/MCP Client.md",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/ToolCallingTest.class",
-    "labs/core-features/tool-calling/tool-calling-tests/target/test-classes/com/tengeer/springai/corefeatures/toolcalling/DefiningToolsTest.class",
     "Core Features/Tool Calling/Tool Argument Augmentation.md",
-    "Core Features/Tool Calling/Tool Search/Guide： Dynamic Tool Discovery.md",
     "Core Features/Tool Calling/Tool Search/Tool Search.md",
     "Model APIs/Decision Models.md",
     "Model APIs/Embedding Models.md",

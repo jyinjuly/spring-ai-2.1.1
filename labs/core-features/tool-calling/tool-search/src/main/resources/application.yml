@@ -44,3 +44,7 @@ spring:
         factory: jdk
       reactive:
         connector: jdk
+
+logging:
+  level:
+    org.springframework.ai: DEBUG

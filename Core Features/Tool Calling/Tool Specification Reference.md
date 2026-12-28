@@ -203,6 +203,8 @@ class CustomerTools {
 > [!quote]- 英文原文
 > In the example below, the `Map.of("tenantId", "acme")` passed to `.toolContext()` is the tool context from step (1), and `getCustomerInfo` reads it through its `ToolContext` parameter at step (3") — the `tenantId` reaches the tool without ever being exposed to the model.
 
+[toolContext](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolSpecificationReferenceTest.toolContext)  ^6khpug
+
 ```java
 class CustomerTools {
 
@@ -241,6 +243,8 @@ String response = ChatClient.create(chatModel)
 
 > [!quote]- 英文原文
 > For declarative tools:
+
+[returnDirect](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.toolcalling.ToolSpecificationReferenceTest.returnDirect)  ^2safbi
 
 ```java
 @Tool(description = "Retrieve customer information", returnDirect = true)
