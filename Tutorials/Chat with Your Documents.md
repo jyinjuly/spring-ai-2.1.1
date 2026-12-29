@@ -74,6 +74,8 @@ class RagConfiguration {
 > Put a text file, for example `handbook.txt`, in `src/main/resources`.
 > Then read it, split it into chunks and add the chunks to the vector store when the application starts:
 
+[loadDocuments](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.tutorials.ChatWithYourDocumentsTest.loadDocuments)  ^ub36qg
+
 ```java
 @Bean
 ApplicationRunner loadDocuments(VectorStore vectorStore,
@@ -104,6 +106,8 @@ ApplicationRunner loadDocuments(VectorStore vectorStore,
 > [!quote]- 英文原文
 > Add the `QuestionAnswerAdvisor` to the `ChatClient`.
 > For each request it searches the vector store for chunks related to the question and appends them to the user text:
+
+[answerQuestionsFromTheDocument](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.tutorials.ChatWithYourDocumentsTest.answerQuestionsFromTheDocument)  ^ajqphi
 
 ```java
 @RestController

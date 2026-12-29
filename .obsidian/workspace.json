@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Integrations/Document Readers/JSON and Plain Text.md",
+                "file": "Tutorials/Chat with Your Documents.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "JSON and Plain Text"
+              "title": "Chat with Your Documents"
             }
           }
         ]
@@ -86,7 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 428.16668701171875
+    "width": 438.8333435058594
   },
   "right": {
     "id": "0648ce5638e9e091",
@@ -163,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Integrations/Document Readers/JSON and Plain Text.md",
+                "file": "Tutorials/Chat with Your Documents.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -234,7 +234,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 454.2999267578125
+    "width": 585.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -253,23 +253,31 @@
   },
   "active": "593803921e4425a9",
   "lastOpenFiles": [
-    "labs/integrations/document-readers/target/test-classes/com/tengeer/springai/integrations/documentreaders/JSONAndPlainTextTest.class",
-    "labs/integrations/document-readers/target/classes/text/红楼梦节选.txt",
-    "labs/integrations/document-readers/target/classes/text",
-    "labs/integrations/document-readers/src/main/resources/text/红楼梦节选.txt",
-    "labs/integrations/document-readers/target/test-classes/com/tengeer/springai/integrations/documentreaders/MarkdownTest.class",
-    "labs/integrations/document-readers/target/classes/json/bikes.json",
-    "labs/integrations/document-readers/target/classes/json",
-    "labs/integrations/document-readers/src/main/resources/json/bikes.json",
-    "Integrations/Document Readers/Document Readers.md",
+    "labs/tutorials/src/test/java/com/tengeer/springai/tutorials/ChatWithYourDocumentsTest.java~",
+    "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
+    "labs/tutorials/target/test-classes/com/tengeer/springai/tutorials/ChatWithYourDocumentsTest.class",
+    "Tutorials/Chat with Your Documents.md",
+    "Core Features/Tool Calling/Tool Calling.md",
+    "Core Features/Retrieval Augmented Generation/Vector Store API/Metadata Filters.md",
+    "labs/tutorials/target/classes/com/tengeer/springai/tutorials/TutorialsApplication.class",
+    "labs/tutorials/target/classes/com/tengeer/springai/tutorials",
+    "labs/tutorials/target/classes/com/tengeer/springai",
+    "labs/tutorials/target/classes/com/tengeer",
+    "labs/tutorials/target/classes/com",
+    "Core Features/Retrieval Augmented Generation/Vector Store API/Vector Store API.md",
+    "labs/tutorials/src/main/java/com/tengeer/springai/tutorials/TutorialsApplication.java~",
+    "labs/tutorials/target/test-classes/com/tengeer/springai/tutorials/GiveTheModelToolsTest.class",
+    "labs/tutorials/target/test-classes/com/tengeer/springai/tutorials/BuildAndUseAnMCPServerTest.class",
+    "Get Started/Quickstart.md",
+    "Tutorials/Build and Use an MCP Server.md",
+    "Tutorials/A Conversational App with Sessions.md",
+    "Tutorials/Give the Model Tools.md",
+    "Integrations/Community-Maintained.md",
     "Integrations/Document Readers/JSON and Plain Text.md",
-    "labs/integrations/document-readers/src/main/resources/text",
-    "labs/integrations/document-readers/src/main/resources/json",
+    "Integrations/Document Readers/Document Readers.md",
     "Integrations/Document Readers/Markdown.md",
     "labs/integrations/document-readers/target/classes/markdown/code.md",
     "labs/integrations/document-readers/src/main/resources/markdown/code.md",
-    "Core Features/Tool Calling/Tool Calling.md",
-    "labs/integrations/document-readers/target/test-classes/com/tengeer/springai/integrations/documentreaders/DocumentReadersTest.class",
     "labs/integrations/document-readers/target/classes/markdown/Tool Calling.md",
     "labs/integrations/document-readers/src/main/resources/markdown/Tool Calling.md",
     "Integrations/Document Readers/HTML (jsoup).md",
@@ -277,17 +285,8 @@
     "Integrations/Document Readers/PDF.md",
     "Integrations/Document Readers/Tika (DOCX, PPTX and More.md",
     "Core Features/Retrieval Augmented Generation/ETL Pipeline/ETL Pipeline.md",
-    "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
     "Core Features/Retrieval Augmented Generation/Modular RAG.md",
     "Core Features/Retrieval Augmented Generation/Vector Store API/Batching and Schema Initialization.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Deleting Documents.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Understanding Vectors.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Metadata Filters.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Vector Store API.md",
-    "Core Features/Retrieval Augmented Generation/Semantic Caching.md",
-    "Core Features/Retrieval Augmented Generation/ETL Pipeline/Writers.md",
-    "Core Features/Retrieval Augmented Generation/ETL Pipeline/Transformers.md",
-    "Overview/AI Concepts.md",
-    "Tutorials/Chat with Your Documents.md"
+    "Core Features/Retrieval Augmented Generation/Vector Store API/Deleting Documents.md"
   ]
 }
