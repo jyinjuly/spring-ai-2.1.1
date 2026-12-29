@@ -65,6 +65,8 @@ Spring AI 使用 `Advisor` API 为常见的 RAG 流程提供开箱即用的支�
 > [!quote]- 英文原文
 > Assuming you have already loaded data into a `VectorStore`, you can perform Retrieval Augmented Generation (RAG) by providing an instance of `QuestionAnswerAdvisor` to the `ChatClient`.
 
+[questionAnswerAdvisor](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.questionAnswerAdvisor)  ^raft9m
+
 ```java
 ChatResponse response = ChatClient.builder(chatModel)
         .build().prompt()
@@ -89,6 +91,8 @@ ChatResponse response = ChatClient.builder(chatModel)
 > [!quote]- 英文原文
 > Here is how to create an instance of `QuestionAnswerAdvisor` where the threshold is `0.8` and to return the top `6` results.
 
+[questionAnswerAdvisorWithSearchRequest](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.questionAnswerAdvisorWithSearchRequest)  ^60fjyz
+
 ```java
 var qaAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
         .searchRequest(SearchRequest.builder().similarityThreshold(0.8d).topK(6).build())
@@ -101,6 +105,8 @@ var qaAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
 
 > [!quote]- 英文原文
 > Update the `SearchRequest` filter expression at runtime using the `FILTER_EXPRESSION` advisor context parameter:
+
+[questionAnswerAdvisorWithDynamicFilterExpressions](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.questionAnswerAdvisorWithDynamicFilterExpressions)  ^bsyslk
 
 ```java
 ChatClient chatClient = ChatClient.builder(chatModel)
@@ -147,6 +153,8 @@ String content = this.chatClient.prompt()
 > - a `query` placeholder to receive the user question.
 >
 > - a `question_answer_context` placeholder to receive the retrieved context.
+
+[questionAnswerAdvisorWithCustomTemplate](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.questionAnswerAdvisorWithCustomTemplate)  ^vm4n5i
 
 ```java
 PromptTemplate customPromptTemplate = PromptTemplate.builder()
@@ -211,6 +219,8 @@ Spring AI 包含一个 [[Modular RAG|RAG 模块库]]，你可以用它来构建�
 
 ##### 朴素 RAG（Naive RAG）
 
+[naiveRAG](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.naiveRAG)  ^ezwshy
+
 ```java
 Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
         .documentRetriever(VectorStoreDocumentRetriever.builder()
@@ -230,6 +240,8 @@ String answer = chatClient.prompt()
 
 > [!quote]- 英文原文
 > By default, the `RetrievalAugmentationAdvisor` does not allow the retrieved context to be empty. When that happens, it instructs the model not to answer the user query. You can allow empty context as follows.
+
+[naiveRAGWithQueryAugmenter](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.naiveRAGWithQueryAugmenter)  ^ok23qv
 
 ```java
 Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
@@ -253,6 +265,8 @@ String answer = chatClient.prompt()
 
 > [!quote]- 英文原文
 > The `VectorStoreDocumentRetriever` accepts a `Filter.Expression` to filter the search results based on metadata. You can provide one when instantiating the `VectorStoreDocumentRetriever` or at runtime per request, using the `FILTER_EXPRESSION` advisor context parameter.
+
+[naiveRAGWithFilterExpression](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.naiveRAGWithFilterExpression)  ^88jd1d
 
 ```java
 Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
