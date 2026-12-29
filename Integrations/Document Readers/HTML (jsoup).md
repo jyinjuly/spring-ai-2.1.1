@@ -44,6 +44,8 @@ dependencies {
 
 ## 示例（Example）
 
+[htmlReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.HTMLJsoupTest.htmlReader)  ^lmatnq
+
 ```java
 @Component
 class MyHtmlReader {

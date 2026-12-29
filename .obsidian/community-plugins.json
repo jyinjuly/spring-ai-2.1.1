@@ -5,5 +5,7 @@
   "translate",
   "obsidian-git",
   "code-linker",
-  "obsidian-advanced-uri"
+  "obsidian-advanced-uri",
+  "embed-html",
+  "toggle-readable-line-length"
 ]

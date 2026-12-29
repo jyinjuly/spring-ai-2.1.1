@@ -46,6 +46,8 @@ dependencies {
 
 ### 示例（Example）
 
+[pagePdfDocumentReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.PDFTest.pagePdfDocumentReader)  ^hcj0li
+
 ```java
 @Component
 public class MyPagePdfDocumentReader {
@@ -146,6 +148,8 @@ dependencies {
 ```
 
 ### 示例（Example）
+
+[paragraphPdfDocumentReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.PDFTest.paragraphPdfDocumentReader)  ^2sof1a
 
 ```java
 @Component

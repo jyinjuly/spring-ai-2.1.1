@@ -44,6 +44,8 @@ dependencies {
 
 ## 示例（Example）
 
+[markdownReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.MarkdownTest.markdownReader)  ^7h92am
+
 ```java
 @Component
 class MyMarkdownReader {
@@ -100,6 +102,8 @@ class MyMarkdownReader {
 
 > [!quote]- 英文原文
 > To read all the resources that match a pattern, resolve them with a `ResourcePatternResolver` and pass them to the constructor that accepts a `List<Resource>`:
+
+[readingMultipleFiles](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.MarkdownTest.readingMultipleFiles)  ^upidor
 
 ```java
 Resource[] resources = new PathMatchingResourcePatternResolver().getResources("classpath:docs/*.md");

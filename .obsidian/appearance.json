@@ -5,6 +5,7 @@
   "enabledCssSnippets": [
     "hide-assets",
     "hide-sortspec",
-    "hide-labs"
+    "hide-labs",
+    "hide-pages"
   ]
 }

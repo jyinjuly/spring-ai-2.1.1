@@ -81,9 +81,9 @@ var require_lib = __commonJS({
     __exportStar(require_EventDispatcher(), exports);
     __exportStar(require_Resolver(), exports);
     exports.pluginId = "obsidian-front-matter-title-plugin";
-    var PluginNotEnabledError = class extends Error {
+    var PluginNotEnabledError2 = class extends Error {
     };
-    exports.PluginNotEnabledError = PluginNotEnabledError;
+    exports.PluginNotEnabledError = PluginNotEnabledError2;
     function isPluginEnabled(app) {
       var _a, _b, _c;
       return (_c = (_b = (_a = app === null || app === void 0 ? void 0 : app.plugins) === null || _a === void 0 ? void 0 : _a.enabledPlugins) === null || _b === void 0 ? void 0 : _b.has(exports.pluginId)) !== null && _c !== void 0 ? _c : false;
@@ -94,7 +94,7 @@ var require_lib = __commonJS({
       const plugin = (_b = (_a = app === null || app === void 0 ? void 0 : app.plugins) === null || _a === void 0 ? void 0 : _a.getPlugin(exports.pluginId)) !== null && _b !== void 0 ? _b : null;
       const defer = (_d = (_c = plugin === null || plugin === void 0 ? void 0 : plugin.getDefer) === null || _c === void 0 ? void 0 : _c.call(plugin)) !== null && _d !== void 0 ? _d : null;
       if (defer === null) {
-        throw new PluginNotEnabledError(`Plugin ${exports.pluginId} is not enabled or old version`);
+        throw new PluginNotEnabledError2(`Plugin ${exports.pluginId} is not enabled or old version`);
       }
       return defer;
     }
@@ -129,7 +129,7 @@ var require_lib = __commonJS({
         try {
           return getDefer3(this.app);
         } catch (e) {
-          if (e instanceof PluginNotEnabledError) {
+          if (e instanceof PluginNotEnabledError2) {
             return null;
           }
           throw e;
@@ -2222,6 +2222,16 @@ var AddSupportedFileModal = class extends import_obsidian17.Modal {
 // src/events/FrontMatterTitle.ts
 var import_front_matter_plugin_api_provider = __toESM(require_lib());
 var import_obsidian18 = require("obsidian");
+var EXPLORER_READY_TIMEOUT_MS = 1e4;
+var EXPLORER_READY_POLL_MS = 250;
+var TITLE_DELAYED_RETRY_COUNT = 3;
+var TITLE_RETRY_DELAY_MS = 400;
+function unpackUpdate(data) {
+  return "data" in data ? data.data : data;
+}
+function delay(milliseconds) {
+  return new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+}
 var FrontMatterTitlePluginHandler = class {
   constructor(plugin) {
     this.api = null;
@@ -2229,108 +2239,178 @@ var FrontMatterTitlePluginHandler = class {
     this.modifiedFolders = /* @__PURE__ */ new Map();
     this.eventRef = null;
     this.dispatcher = null;
+    this.disposed = false;
+    this.fileUpdates = /* @__PURE__ */ new WeakMap();
     this.plugin = plugin;
     this.app = plugin.app;
-    void (async () => {
-      var _a;
+    this.ready = this.initialize();
+  }
+  async initialize() {
+    var _a;
+    try {
       this.deffer = (0, import_front_matter_plugin_api_provider.getDefer)(this.app);
-      if (this.deffer.isPluginReady()) {
-        this.api = this.deffer.getApi();
-      } else {
+      if (!this.deffer.isPluginReady()) {
         await this.deffer.awaitPlugin();
-        this.api = this.deffer.getApi();
-        if (!this.deffer.isFeaturesReady()) {
-          await this.deffer.awaitFeatures();
-        }
       }
-      if (plugin.settings.frontMatterTitle.enabled) {
-        const dispatcher = (_a = this.api) == null ? void 0 : _a.getEventDispatcher();
-        if (dispatcher) {
-          this.dispatcher = dispatcher;
-        }
-        const event = {
-          name: "manager:update",
-          cb: (data) => {
-            void this.fmptUpdateFileName(data, true);
-          }
-        };
-        const ref = dispatcher == null ? void 0 : dispatcher.addListener(event);
-        if (ref) {
-          this.eventRef = ref;
-        }
-        plugin.updateAllBreadcrumbs();
+      this.api = this.deffer.getApi();
+    } catch (error) {
+      if (!(error instanceof import_front_matter_plugin_api_provider.PluginNotEnabledError)) {
+        console.error("[FolderNotes] Failed to initialize the Front Matter Title integration", error);
       }
-    })();
+      return;
+    }
+    if (this.disposed)
+      return;
+    if (this.plugin.settings.frontMatterTitle.enabled) {
+      const dispatcher = (_a = this.api) == null ? void 0 : _a.getEventDispatcher();
+      if (dispatcher) {
+        this.dispatcher = dispatcher;
+      }
+      const event = {
+        name: "manager:update",
+        cb: (data) => {
+          void this.fmptUpdateFileName(data, true);
+        }
+      };
+      const ref = dispatcher == null ? void 0 : dispatcher.addListener(event);
+      if (ref) {
+        this.eventRef = ref;
+      }
+      this.plugin.updateAllBreadcrumbs();
+    }
+    try {
+      if (!this.deffer.isFeaturesReady()) {
+        await this.deffer.awaitFeatures();
+      }
+    } catch (error) {
+      console.warn("[FolderNotes] Failed to await Front Matter Title features", error);
+    }
+    if (!this.disposed && this.plugin.settings.frontMatterTitle.enabled) {
+      void this.updateAllFolderNames();
+    }
   }
   deleteEvent() {
+    this.disposed = true;
     if (this.eventRef && this.dispatcher) {
       this.dispatcher.removeListener(this.eventRef);
     }
+    this.eventRef = null;
+    this.dispatcher = null;
   }
   async fmptUpdateFileName(data, isEvent) {
-    var _a, _b, _c;
-    const hasNestedData = "data" in data;
-    const actualData = hasNestedData ? data.data : data;
-    const file = this.app.vault.getAbstractFileByPath(actualData.path);
-    if (!(file instanceof import_obsidian18.TFile)) {
+    if (this.disposed)
+      return;
+    const actualData = unpackUpdate(data);
+    if (!this.plugin.settings.frontMatterTitle.enabled) {
+      const match2 = this.findFolderNote(actualData.path);
+      if (match2)
+        this.applyFolderTitle(match2.folder, null, actualData, isEvent);
       return;
     }
-    const resolver = (_b = (_a = this.api) == null ? void 0 : _a.getResolverFactory()) == null ? void 0 : _b.createResolver("#feature-id#");
-    const newName = resolver == null ? void 0 : resolver.resolve((_c = file == null ? void 0 : file.path) != null ? _c : "");
+    await this.ready;
+    if (this.disposed || !this.plugin.settings.frontMatterTitle.enabled || !this.api)
+      return;
+    const match = this.findFolderNote(actualData.path);
+    if (!match)
+      return;
+    const { folder, file } = match;
+    const update = {};
+    this.fileUpdates.set(folder, update);
+    let newName = this.resolveTitle(file.path);
+    if (this.shouldRetryMissingTitle(folder, newName, actualData)) {
+      newName = await this.resolveWithRetry(file.path, () => this.fileUpdates.get(folder) === update);
+      if (!this.isCurrentFileUpdate(file, folder, update))
+        return;
+    }
+    this.applyFolderTitle(folder, newName, actualData, isEvent);
+  }
+  findFolderNote(path) {
+    const file = this.app.vault.getAbstractFileByPath(path);
+    if (!(file instanceof import_obsidian18.TFile))
+      return null;
     const folder = getFolder(this.plugin, file);
-    if (!(folder instanceof import_obsidian18.TFolder)) {
-      return;
-    }
-    const folderNote = getFolderNote(this.plugin, folder.path);
-    if (!folderNote) {
-      return;
-    }
-    if (folderNote !== file) {
-      return;
-    }
-    if (!actualData.pathOnly) {
-      void this.plugin.changeFolderNameInExplorer(folder, newName);
-    }
-    const { breadcrumb } = actualData;
-    if (breadcrumb) {
-      void this.plugin.changeFolderNameInPath(folder, newName, breadcrumb);
-    }
-    if (isEvent) {
-      this.plugin.updateAllBreadcrumbs();
-    }
-    if (newName) {
-      folder.newName = newName;
+    if (!(folder instanceof import_obsidian18.TFolder))
+      return null;
+    return getFolderNote(this.plugin, folder.path) === file ? { folder, file } : null;
+  }
+  isCurrentFileUpdate(file, folder, update) {
+    return !this.disposed && this.plugin.settings.frontMatterTitle.enabled && this.fileUpdates.get(folder) === update && this.app.vault.getAbstractFileByPath(folder.path) === folder && getFolderNote(this.plugin, folder.path) === file;
+  }
+  shouldRetryMissingTitle(folder, title, data) {
+    return !title && Boolean(folder.newName) && !data.pathOnly;
+  }
+  applyFolderTitle(folder, title, data, isEvent) {
+    folder.newName = title;
+    if (title) {
       this.modifiedFolders.set(folder.path, folder);
     } else {
-      folder.newName = null;
       this.modifiedFolders.delete(folder.path);
     }
+    if (!data.pathOnly) {
+      const canRetry = () => !this.disposed && folder.newName === title;
+      void this.plugin.changeFolderNameInExplorer(folder, title, canRetry);
+    }
+    if (data.breadcrumb) {
+      void this.plugin.changeFolderNameInPath(folder, title, data.breadcrumb);
+    }
+    if (isEvent)
+      this.plugin.updateAllBreadcrumbs();
   }
   async fmptUpdateFolderName(data, _replacePath) {
-    var _a, _b, _c;
-    const hasNestedData = "data" in data;
-    const actualData = hasNestedData ? data.data : data;
+    await this.ready;
+    if (this.disposed || !this.plugin.settings.frontMatterTitle.enabled)
+      return;
+    const actualData = unpackUpdate(data);
     const folder = this.app.vault.getAbstractFileByPath(actualData.path);
-    if (!(folder instanceof import_obsidian18.TFolder)) {
+    if (!(folder instanceof import_obsidian18.TFolder))
       return;
-    }
     const folderNote = getFolderNote(this.plugin, folder.path);
-    if (!folderNote) {
+    if (!folderNote)
       return;
-    }
-    const resolver = (_b = (_a = this.api) == null ? void 0 : _a.getResolverFactory()) == null ? void 0 : _b.createResolver("#feature-id#");
-    const newName = resolver == null ? void 0 : resolver.resolve((_c = folderNote == null ? void 0 : folderNote.path) != null ? _c : "");
+    const newName = this.resolveTitle(folderNote.path);
     if (!newName)
       return;
-    if (!actualData.pathOnly) {
-      void this.plugin.changeFolderNameInExplorer(folder, newName);
+    if (!actualData.pathOnly)
+      this.fileUpdates.delete(folder);
+    this.applyFolderTitle(folder, newName, actualData, false);
+  }
+  async updateAllFolderNames() {
+    await this.waitForFileExplorer();
+    if (this.disposed || !this.plugin.settings.frontMatterTitle.enabled || !this.api)
+      return;
+    const paths = this.getFolderNotePaths();
+    await Promise.all([...paths].map((path) => this.fmptUpdateFileName({ id: "", result: false, path, pathOnly: false }, false)));
+    if (!this.disposed && this.plugin.settings.frontMatterTitle.enabled) {
+      this.plugin.updateAllBreadcrumbs();
     }
-    const { breadcrumb } = actualData;
-    if (breadcrumb) {
-      void this.plugin.changeFolderNameInPath(folder, newName, breadcrumb);
+  }
+  getFolderNotePaths() {
+    const paths = /* @__PURE__ */ new Set();
+    for (const folder of this.app.vault.getAllFolders()) {
+      const note = getFolderNote(this.plugin, folder.path);
+      if (note)
+        paths.add(note.path);
     }
-    folder.newName = newName;
-    this.modifiedFolders.set(folder.path, folder);
+    return paths;
+  }
+  async waitForFileExplorer() {
+    const doc = this.app.workspace.containerEl.ownerDocument;
+    const deadline = Date.now() + EXPLORER_READY_TIMEOUT_MS;
+    while (!this.disposed && !doc.querySelector(".nav-files-container .nav-folder-title")) {
+      if (Date.now() >= deadline)
+        return;
+      await delay(EXPLORER_READY_POLL_MS);
+    }
+  }
+  async resolveWithRetry(path, isLatest) {
+    let title = this.resolveTitle(path);
+    for (let retry = 0; retry < TITLE_DELAYED_RETRY_COUNT && !title; retry++) {
+      await delay(TITLE_RETRY_DELAY_MS);
+      if (this.disposed || !isLatest())
+        return null;
+      title = this.resolveTitle(path);
+    }
+    return title;
   }
   async getNewFolderName(folder) {
     var _a, _b, _c, _d;
@@ -3007,10 +3087,15 @@ async function renderFileExplorer(settingsTab) {
     cls: "fn-advanced-settings"
   });
   advancedSettings.createEl("summary", { text: "Advanced" });
-  new import_obsidian24.Setting(advancedSettings).setName("File explorer reveal margin").setDesc("Controls the margin around a folder when revealing a hidden folder note in the file explorer. Increase this if the revealed folder is not shown correctly.").addSlider((slider) => slider.setLimits(0, MAX_FILE_EXPLORER_REVEAL_MARGIN, 1).setDynamicTooltip().setValue(settingsTab.plugin.settings.fileExplorerRevealMargin).onChange(async (value) => {
-    settingsTab.plugin.settings.fileExplorerRevealMargin = value;
-    await settingsTab.plugin.saveSettings();
-  }));
+  new import_obsidian24.Setting(advancedSettings).setName("File explorer reveal margin").setDesc("Controls the margin around a folder when revealing a hidden folder note in the file explorer. Increase this if the revealed folder is not shown correctly.").addSlider((slider) => {
+    slider.setLimits(0, MAX_FILE_EXPLORER_REVEAL_MARGIN, 1).setValue(settingsTab.plugin.settings.fileExplorerRevealMargin).onChange(async (value) => {
+      settingsTab.plugin.settings.fileExplorerRevealMargin = value;
+      await settingsTab.plugin.saveSettings();
+    });
+    const valueEl = createSpan({ cls: "fn-slider-value", text: slider.sliderEl.value });
+    slider.sliderEl.before(valueEl);
+    slider.sliderEl.addEventListener("input", () => valueEl.setText(slider.sliderEl.value));
+  });
 }
 
 // src/settings/PathSettings.ts
@@ -6270,10 +6355,13 @@ var SettingsTab2 = class extends import_obsidian40.PluginSettingTab {
     if ((0, import_obsidian40.requireApiVersion)("1.13.0")) {
       this.update();
     } else {
-      this.display();
+      this.renderTabs();
     }
   }
   display() {
+    this.renderTabs();
+  }
+  renderTabs() {
     const { plugin } = this;
     plugin.settingsOpened = true;
     const { containerEl } = this;
@@ -6927,6 +7015,8 @@ async function handleFolderNoteCreation(event, plugin, folderPath) {
 
 // src/events/MutationObserver.ts
 var fileExplorerMutationObserver = null;
+var observedExplorer = null;
+var reconcileTimeout = null;
 function registerFileExplorerObserver(plugin) {
   plugin.app.workspace.onLayoutReady(() => {
     initializeFolderNoteFeatures(plugin);
@@ -6949,10 +7039,20 @@ function unregisterFileExplorerObserver() {
     fileExplorerMutationObserver.disconnect();
     fileExplorerMutationObserver = null;
   }
+  observedExplorer = null;
+  if (reconcileTimeout !== null) {
+    window.clearTimeout(reconcileTimeout);
+    reconcileTimeout = null;
+  }
 }
 function initializeFolderNoteFeatures(plugin) {
-  initializeAllFolderTitles(plugin);
-  observeFolderTitleMutations(plugin);
+  const doc = plugin.app.workspace.containerEl.ownerDocument;
+  const explorer = doc.querySelector(".nav-files-container");
+  if (!fileExplorerMutationObserver || explorer !== observedExplorer) {
+    unregisterFileExplorerObserver();
+    observeFolderTitleMutations(plugin, doc, explorer);
+  }
+  initializeAllFolderTitles(plugin, doc);
 }
 function initializeBreadcrumbs(plugin) {
   const titleContainers = activeDocument.querySelectorAll(".view-header-title-container");
@@ -6966,38 +7066,83 @@ function initializeBreadcrumbs(plugin) {
     }, { timeout: 1e3 });
   });
 }
-function observeFolderTitleMutations(plugin) {
-  if (fileExplorerMutationObserver) {
-    fileExplorerMutationObserver.disconnect();
-  }
+function observeFolderTitleMutations(plugin, doc, explorer) {
+  observedExplorer = explorer;
   fileExplorerMutationObserver = new MutationObserver((mutations) => {
     const affectedFolderPaths = /* @__PURE__ */ new Set();
+    let explorerTouched = false;
     for (const mutation of mutations) {
-      const folderPath = getAffectedFolderPath(mutation.target);
-      if (folderPath)
+      const target = mutation.target instanceof Element ? mutation.target : mutation.target.parentElement;
+      const folderPath = getAffectedFolderPath(target);
+      if (folderPath) {
+        if (explorer == null ? void 0 : explorer.contains(target))
+          explorerTouched = true;
         affectedFolderPaths.add(folderPath);
+      }
       for (const node of Array.from(mutation.addedNodes)) {
         if (!node.instanceOf(HTMLElement))
           continue;
-        processAddedFolders(node, plugin);
+        if (processAddedFolders(node, plugin) && (explorer == null ? void 0 : explorer.contains(node))) {
+          explorerTouched = true;
+        }
       }
     }
     affectedFolderPaths.forEach((folderPath) => {
+      var _a;
       void updateCSSClassesForFolder(folderPath, plugin);
+      if (plugin.settings.frontMatterTitle.enabled) {
+        void ((_a = plugin.fmtpHandler) == null ? void 0 : _a.fmptUpdateFolderName({ id: "", result: false, path: folderPath, pathOnly: false }, false));
+      }
     });
+    if (explorer && explorerTouched && plugin.settings.frontMatterTitle.enabled) {
+      scheduleFolderTitleReconcile(plugin, explorer);
+    }
   });
-  fileExplorerMutationObserver.observe(window.document, { childList: true, subtree: true });
+  fileExplorerMutationObserver.observe(doc, { childList: true, subtree: true });
+  if (explorer) {
+    fileExplorerMutationObserver.observe(explorer, {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+}
+var RECONCILE_DELAY_MS = 500;
+function scheduleFolderTitleReconcile(plugin, explorer) {
+  if (reconcileTimeout !== null) {
+    window.clearTimeout(reconcileTimeout);
+  }
+  reconcileTimeout = window.setTimeout(() => {
+    reconcileTimeout = null;
+    if (observedExplorer === explorer && explorer.isConnected) {
+      reconcileFolderTitles(plugin, explorer);
+    }
+  }, RECONCILE_DELAY_MS);
+}
+function reconcileFolderTitles(plugin, explorer) {
+  var _a;
+  if (!plugin.settings.frontMatterTitle.enabled)
+    return;
+  const allTitles = explorer.querySelectorAll(".nav-folder-title");
+  for (const folderTitle of Array.from(allTitles)) {
+    if (!folderTitle.instanceOf(HTMLElement))
+      continue;
+    const folderPath = folderTitle.getAttribute("data-path");
+    if (!folderPath)
+      continue;
+    void ((_a = plugin.fmtpHandler) == null ? void 0 : _a.fmptUpdateFolderName({ id: "", result: false, path: folderPath, pathOnly: false }, false));
+  }
 }
 function getAffectedFolderPath(target) {
   var _a;
-  if (!target.instanceOf(HTMLElement))
+  if (!target || !target.instanceOf(HTMLElement))
     return null;
   const folder = target.closest(".nav-folder");
   const folderTitle = folder == null ? void 0 : folder.querySelector(".nav-folder-title");
   return (_a = folderTitle == null ? void 0 : folderTitle.getAttribute("data-path")) != null ? _a : null;
 }
-function initializeAllFolderTitles(plugin) {
-  const allTitles = activeDocument.querySelectorAll(".nav-folder-title-content");
+function initializeAllFolderTitles(plugin, doc) {
+  const allTitles = doc.querySelectorAll(".nav-folder-title-content");
   for (const title of Array.from(allTitles)) {
     const folderTitle = title;
     const folderEl = folderTitle.closest(".nav-folder-title");
@@ -7015,6 +7160,8 @@ function processAddedFolders(node, plugin) {
   node.querySelectorAll(".nav-folder-title-content").forEach((el) => {
     titles.push(el);
   });
+  if (titles.length === 0)
+    return false;
   titles.forEach((folderTitle) => {
     const folderEl = folderTitle.closest(".nav-folder-title");
     const folderPath = (folderEl == null ? void 0 : folderEl.getAttribute("data-path")) || "";
@@ -7023,6 +7170,8 @@ function processAddedFolders(node, plugin) {
       window.setTimeout(() => {
         const retryFolderEl = folderTitle.closest(".nav-folder-title");
         const retryFolderPath = (retryFolderEl == null ? void 0 : retryFolderEl.getAttribute("data-path")) || "";
+        if (!fileExplorerMutationObserver || !folderTitle.isConnected)
+          return;
         if (retryFolderEl && retryFolderPath) {
           void setupFolderTitle(folderTitle, plugin, retryFolderPath);
         }
@@ -7031,6 +7180,7 @@ function processAddedFolders(node, plugin) {
     }
     void setupFolderTitle(folderTitle, plugin, folderPath);
   });
+  return true;
 }
 async function setupFolderTitle(folderTitle, plugin, folderPath) {
   var _a;
@@ -7040,6 +7190,10 @@ async function setupFolderTitle(folderTitle, plugin, folderPath) {
     return;
   folderTitle.dataset.initialized = "true";
   await updateCSSClassesForFolder(folderPath, plugin);
+  if (!fileExplorerMutationObserver || !folderTitle.isConnected) {
+    delete folderTitle.dataset.initialized;
+    return;
+  }
   if (plugin.settings.frontMatterTitle.enabled) {
     void ((_a = plugin.fmtpHandler) == null ? void 0 : _a.fmptUpdateFolderName({ id: "", result: false, path: folderPath, pathOnly: false }, false));
   }
@@ -8705,16 +8859,18 @@ var FolderNotesPlugin = class extends import_obsidian53.Plugin {
     }
     return true;
   }
-  async changeFolderNameInExplorer(folder, newName, waitForCreate = false, count = 0) {
+  async changeFolderNameInExplorer(folder, newName, canRetry, count = 0) {
     const MAX_RETRY_COUNT = 5;
     const RETRY_DELAY_MS = 500;
     if (!newName)
       newName = folder.name;
     let fileExplorerItem = getFileExplorerElement(folder.path, this);
     if (!fileExplorerItem) {
-      if (waitForCreate && count < MAX_RETRY_COUNT) {
+      if ((canRetry == null ? void 0 : canRetry()) && count < MAX_RETRY_COUNT) {
         await new Promise((resolve) => window.setTimeout(resolve, RETRY_DELAY_MS));
-        void this.changeFolderNameInExplorer(folder, newName, waitForCreate, count + 1);
+        if (canRetry()) {
+          void this.changeFolderNameInExplorer(folder, newName, canRetry, count + 1);
+        }
         return;
       }
       return;
@@ -8724,10 +8880,14 @@ var FolderNotesPlugin = class extends import_obsidian53.Plugin {
       return;
     }
     if (this.settings.frontMatterTitle.explorer && this.settings.frontMatterTitle.enabled) {
-      fileExplorerItem.innerText = newName;
+      if (fileExplorerItem.textContent !== newName) {
+        fileExplorerItem.textContent = newName;
+      }
       fileExplorerItem.setAttribute("old-name", folder.name);
     } else {
-      fileExplorerItem.innerText = folder.name;
+      if (fileExplorerItem.textContent !== folder.name) {
+        fileExplorerItem.textContent = folder.name;
+      }
       fileExplorerItem.removeAttribute("old-name");
     }
   }

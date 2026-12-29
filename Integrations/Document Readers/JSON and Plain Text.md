@@ -22,6 +22,8 @@ translated_at: 2026-12-20
 
 ### 示例（Example）
 
+[jsonReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.JSONAndPlainTextTest.jsonReader)  ^v24exe
+
 ```java
 @Component
 class MyJsonReader {
@@ -161,6 +163,8 @@ public List<Document> get(String pointer)
 
 ##### 示例（Example）
 
+[usingJsonPointers](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.JSONAndPlainTextTest.usingJsonPointers)  ^3jkzt6
+
 ```java
 JsonReader jsonReader = new JsonReader(resource, "description");
 List<Document> documents = this.jsonReader.get("/store/books/0");
@@ -215,6 +219,8 @@ List<Document> documents = this.jsonReader.get("/store/books/0");
 > The `TextReader` processes plain text documents, converting them into a list of `Document` objects.
 
 ### 示例（Example）
+
+[textReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.JSONAndPlainTextTest.textReader)  ^rch6w0
 
 ```java
 @Component

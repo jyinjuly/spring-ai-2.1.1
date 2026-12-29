@@ -39,6 +39,8 @@ dependencies {
 
 ## 示例（Example）
 
+[tikaDocumentReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.documentreaders.TikaDOCXPPTXAndMoreTest.tikaDocumentReader)  ^hp2oeo
+
 ```java
 @Component
 class MyTikaDocumentReader {
