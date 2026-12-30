@@ -4,24 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "f8e03442dd3d8995",
+        "id": "257ae2de6887a71f",
         "type": "tabs",
         "children": [
           {
-            "id": "31c0e7a1506d631a",
+            "id": "151a1677a0025b27",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
-                "mode": "preview",
+                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
+                "mode": "source",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Retrieval Augmented Generation"
+              "title": "Embeddings"
             }
           }
         ]
@@ -58,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "file:Chat.md",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -86,8 +86,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 438.8333435058594,
-    "collapsed": true
+    "width": 438.8333435058594
   },
   "right": {
     "id": "0648ce5638e9e091",
@@ -164,7 +163,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
+                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -199,7 +198,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
+                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -231,12 +230,11 @@
             }
           }
         ],
-        "currentTab": 4
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
-    "width": 585.5,
-    "collapsed": true
+    "width": 684.1666259765625
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -253,43 +251,43 @@
       "code-linker:Code index": false
     }
   },
-  "active": "31c0e7a1506d631a",
+  "active": "151a1677a0025b27",
   "lastOpenFiles": [
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Quixotic AI Embeddings.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Quixotic AI Jinfer (Community).md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Chat.md",
+    "Integrations/Model Providers/jitLLM (Community)/jitLLM (Community) Chat.md",
+    "Integrations/Model Providers/Anthropic/Anthropic.md",
+    "Integrations/Model Providers/Anthropic/Anthropic Chat.md",
+    "Model APIs/Audio Models/Transcription.md",
+    "Model APIs/Audio Models/Text to Speech.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Transcription.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Text to Speech.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Decision.md",
+    "Integrations/Model Providers/OpenAI/Transcription.md",
+    "Integrations/Model Providers/OpenAI/Text to Speech.md",
+    "Integrations/Model Providers/OpenAI/Embeddings.md",
+    "Integrations/Model Providers/OpenAI/Decision.md",
+    "Integrations/Model Providers/OpenAI/Chat.md",
+    "Integrations/Model Providers/Ollama/Embeddings.md",
+    "Integrations/Model Providers/Ollama/Decision.md",
+    "Integrations/Model Providers/Google GenAI/Image Generation.md",
+    "Integrations/Model Providers/Google GenAI/Decision.md",
+    "Integrations/Model Providers/Google GenAI/Chat.md",
+    "Integrations/Model Providers/Anthropic/Chat.md",
+    "Integrations/Model Providers/OpenAI/OpenAI Transcription.md",
+    "Integrations/Model Providers/OpenAI/OpenAI Embeddings.md",
+    "Integrations/Model Providers/OpenAI/OpenAI Decision.md",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.java~",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/main/resources/application.yml~",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.java~",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/SemanticCachingTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RAGTestsApplication.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
-    "Core Features/Retrieval Augmented Generation/Retrieval Augmented Generation.md",
-    "Tutorials/Chat with Your Documents.md",
-    "Core Features/Tool Calling/Tool Calling.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Metadata Filters.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Vector Store API.md",
-    "Get Started/Quickstart.md",
-    "Tutorials/Build and Use an MCP Server.md",
-    "Tutorials/A Conversational App with Sessions.md",
-    "Tutorials/Give the Model Tools.md",
-    "Integrations/Community-Maintained.md",
-    "Integrations/Document Readers/JSON and Plain Text.md",
-    "Integrations/Document Readers/Document Readers.md",
-    "Integrations/Document Readers/Markdown.md",
-    "labs/integrations/document-readers/target/classes/markdown/code.md",
-    "labs/integrations/document-readers/src/main/resources/markdown/code.md",
-    "labs/integrations/document-readers/target/classes/markdown/Tool Calling.md",
-    "labs/integrations/document-readers/src/main/resources/markdown/Tool Calling.md",
-    "Integrations/Document Readers/HTML (jsoup).md",
-    "Integrations/Document Readers/Tika (DOCX, PPTX and More).md",
-    "Integrations/Document Readers/PDF.md",
-    "Integrations/Document Readers/Tika (DOCX, PPTX and More.md",
-    "Core Features/Retrieval Augmented Generation/ETL Pipeline/ETL Pipeline.md",
-    "Core Features/Retrieval Augmented Generation/Modular RAG.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Batching and Schema Initialization.md",
-    "Core Features/Retrieval Augmented Generation/Vector Store API/Deleting Documents.md"
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer"
   ]
 }

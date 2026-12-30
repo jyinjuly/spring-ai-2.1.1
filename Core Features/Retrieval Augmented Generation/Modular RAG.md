@@ -50,6 +50,8 @@ Spring AI 实现了一种模块化 RAG 架构，其灵感来自论文 [Modular R
 > [!quote]- 英文原文
 > This transformer is useful when the conversation history is long and the follow-up query is related to the conversation context.
 
+[compressionQueryTransformer](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.compressionQueryTransformer)  ^pzy7d1
+
 ```java
 Query query = Query.builder()
         .text("And what is its second largest city?")
@@ -81,6 +83,8 @@ Query transformedQuery = queryTransformer.transform(query);
 > [!quote]- 英文原文
 > This transformer is useful when the user query is verbose, ambiguous, or contains irrelevant information that may affect the quality of the search results.
 
+[rewriteQueryTransformer](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.rewriteQueryTransformer)  ^3k16oh
+
 ```java
 Query query = new Query("I'm studying machine learning. What is an LLM?");
 
@@ -107,6 +111,8 @@ Query transformedQuery = queryTransformer.transform(query);
 
 > [!quote]- 英文原文
 > This transformer is useful when the embedding model is trained on a specific language and the user query is in a different language.
+
+[translationQueryTransformer](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.translationQueryTransformer)  ^3aqhup
 
 ```java
 Query query = new Query("Hvad er Danmarks hovedstad?");
@@ -137,6 +143,8 @@ Query transformedQuery = queryTransformer.transform(query);
 
 > [!quote]- 英文原文
 > A `MultiQueryExpander` uses a large language model to expand a query into multiple semantically diverse variations to capture different perspectives, useful for retrieving additional contextual information and increasing the chances of finding relevant results.
+
+[multiQueryExpander](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.multiQueryExpander)  ^1ooula
 
 ```java
 MultiQueryExpander queryExpander = MultiQueryExpander.builder()
@@ -184,6 +192,8 @@ MultiQueryExpander queryExpander = MultiQueryExpander.builder()
 > [!quote]- 英文原文
 > A `VectorStoreDocumentRetriever` retrieves documents from a vector store that are semantically similar to the input query. It supports filtering based on metadata, similarity threshold, and top-k results.
 
+[vectorStoreDocumentRetriever](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.vectorStoreDocumentRetriever)  ^9x3lqr
+
 ```java
 DocumentRetriever retriever = VectorStoreDocumentRetriever.builder()
     .vectorStore(vectorStore)
@@ -201,6 +211,8 @@ List<Document> documents = retriever.retrieve(new Query("What is the main charac
 > [!quote]- 英文原文
 > The filter expression can be static or dynamic. For dynamic filter expressions, you can pass a `Supplier`.
 
+[vectorStoreDocumentRetrieverWithDynamicFilterExpression](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.vectorStoreDocumentRetrieverWithDynamicFilterExpression)  ^jfnrri
+
 ```java
 DocumentRetriever retriever = VectorStoreDocumentRetriever.builder()
     .vectorStore(vectorStore)
@@ -215,6 +227,8 @@ List<Document> documents = retriever.retrieve(new Query("What are the KPIs for t
 
 > [!quote]- 英文原文
 > You can also provide a request-specific filter expression via the `Query` API, using the `FILTER_EXPRESSION` parameter. If both the request-specific and the retriever-specific filter expressions are provided, the request-specific filter expression takes precedence.
+
+[vectorStoreDocumentRetrieverWithQueryAPI](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.vectorStoreDocumentRetrieverWithQueryAPI)  ^r7dy9z
 
 ```java
 Query query = Query.builder()
@@ -237,6 +251,8 @@ List<Document> retrievedDocuments = documentRetriever.retrieve(query);
 
 > [!quote]- 英文原文
 > A `ConcatenationDocumentJoiner` combines documents retrieved based on multiple queries and from multiple data sources by concatenating them into a single collection of documents. Documents with the same ID are duplicates, and the first occurrence is kept. The score of each document is kept as is, and the result is sorted by score in descending order; a document without a score counts as `0.0`.
+
+[concatenationDocumentJoiner](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.concatenationDocumentJoiner)  ^3fsqv8
 
 ```java
 Map<Query, List<List<Document>>> documentsForQuery = ...
@@ -266,7 +282,7 @@ List<Document> documents = documentJoiner.join(documentsForQuery);
 例如，[[Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] 集成提供了 `JinferDocumentPostProcessor`，它使用本地重排模型对检索到的文档进行重排。
 
 > [!quote]- 英文原文
-> For example, the [[Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] integration provides `JinferDocumentPostProcessor`, which reranks the retrieved documents with a local reranker model.
+> For example, the [[Quixotic AI Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] integration provides `JinferDocumentPostProcessor`, which reranks the retrieved documents with a local reranker model.
 
 #### 决策文档重排器（DecisionDocumentReranker）
 

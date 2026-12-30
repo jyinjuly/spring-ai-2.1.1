@@ -1,14 +1,19 @@
 package com.tengeer.springai.corefeatures.retrievalaugmentedgeneration;
 
+import com.alibaba.fastjson.JSONObject;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
+import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter;
+import org.springframework.ai.rag.preretrieval.query.expansion.MultiQueryExpander;
+import org.springframework.ai.rag.preretrieval.query.transformation.RewriteQueryTransformer;
 import org.springframework.ai.rag.retrieval.search.VectorStoreDocumentRetriever;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
 import org.springframework.ai.reader.pdf.config.PdfDocumentReaderConfig;
@@ -42,8 +47,12 @@ class RetrievalAugmentedGenerationTest {
 
     private final ChatClient chatClient;
 
+    private final ChatClient.Builder pureChatClientBuilder;
+
     @Autowired
     public RetrievalAugmentedGenerationTest(ChatClient.Builder chatClientBuilder, SessionService sessionService) {
+        this.pureChatClientBuilder = chatClientBuilder.build().mutate();
+
         chatClient = chatClientBuilder
                 .defaultAdvisors(SessionAdvisors
                         .builder(sessionService).sessionIdInToolContext(true)
@@ -245,6 +254,91 @@ class RetrievalAugmentedGenerationTest {
                 .content();
 
         log.info(content);
+    }
+
+    /**
+     * [Retrieval Augmented Generation](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FRetrieval%20Augmented%20Generation.md&block=lf7qex)
+     */
+    @Test
+    void advancedRAGQueryTransformation() {
+        String sessionId = UUID.randomUUID().toString();
+
+        RewriteQueryTransformer rewriteQueryTransformer = RewriteQueryTransformer.builder()
+                .chatClientBuilder(this.pureChatClientBuilder).build(); // 原始 ChatClient.Builder 已经配置 SessionAdvisors，但这里无法传入 sessionId
+
+        Query originalQuery = new Query("帮我查询一下李芊昊在哪所学校就读。");
+        Query rewrittenQuery = rewriteQueryTransformer.transform(originalQuery);
+
+        log.info("Original query: {}", originalQuery.text());
+        log.info("Rewritten query: {}", rewrittenQuery.text());
+
+        RetrievalAugmentationAdvisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+                .queryTransformers(rewriteQueryTransformer)
+                .documentRetriever(VectorStoreDocumentRetriever.builder()
+                        .similarityThreshold(0.50)
+                        .vectorStore(vectorStore)
+                        .build())
+                .build();
+
+        String content = this.chatClient.prompt(originalQuery.text())
+                .advisors(SessionAdvisors.session(sessionId))
+                .advisors(retrievalAugmentationAdvisor)
+                .call()
+                .content();
+
+        log.info(content);
+    }
+
+    /**
+     * [Retrieval Augmented Generation](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FRetrieval%20Augmented%20Generation.md&block=5j1ust)
+     */
+    @Test
+    void advancedRAGQueryExpansion() {
+        String sessionId = UUID.randomUUID().toString();
+
+        MultiQueryExpander multiQueryExpander = MultiQueryExpander.builder()
+                .chatClientBuilder(this.pureChatClientBuilder)  // 原始 ChatClient.Builder 已经配置 SessionAdvisors，但这里无法传入 sessionId
+                .numberOfQueries(3)
+                .build();
+
+        RetrievalAugmentationAdvisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+                .queryExpander(multiQueryExpander)
+                .documentRetriever(VectorStoreDocumentRetriever.builder()
+                        .similarityThreshold(0.50)
+                        .vectorStore(vectorStore)
+                        .build())
+                .build();
+
+        String content = this.chatClient.prompt("帮我查询一下李芊昊在哪所学校就读。")
+                .advisors(SessionAdvisors.session(sessionId))
+                .advisors(retrievalAugmentationAdvisor)
+                .call()
+                .content();
+
+        log.info(content);
+    }
+
+    /**
+     * [Retrieval Augmented Generation](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FRetrieval%20Augmented%20Generation.md&block=cr7tun)
+     */
+    @Test
+    void retrievedDocumentsInTheResponse() {
+        String sessionId = UUID.randomUUID().toString();
+
+        RetrievalAugmentationAdvisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+                .documentRetriever(VectorStoreDocumentRetriever.builder()
+                        .similarityThreshold(0.50)
+                        .vectorStore(vectorStore)
+                        .build())
+                .build();
+
+        ChatResponse chatResponse = this.chatClient.prompt("帮我查询一下李芊昊在哪所学校就读。")
+                .advisors(SessionAdvisors.session(sessionId))
+                .advisors(retrievalAugmentationAdvisor)
+                .call()
+                .chatResponse();
+
+        log.info(JSONObject.toJSONString(chatResponse.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT)));
     }
 
 }

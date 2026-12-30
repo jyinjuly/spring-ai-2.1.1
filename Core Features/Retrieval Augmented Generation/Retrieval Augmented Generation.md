@@ -291,6 +291,8 @@ String answer = chatClient.prompt()
 
 ##### 高级 RAG（Advanced RAG）
 
+[advancedRAGQueryTransformation](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.advancedRAGQueryTransformation)  ^lf7qex
+
 ```java
 Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
         .queryTransformers(RewriteQueryTransformer.builder()
@@ -313,6 +315,8 @@ String answer = chatClient.prompt()
 
 > [!quote]- 英文原文
 > A `QueryExpander` turns the query into several queries. The advisor retrieves the documents for each of them in parallel on its `TaskExecutor`, and a `DocumentJoiner` merges the results into a single list:
+
+[advancedRAGQueryExpansion](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.advancedRAGQueryExpansion)  ^5j1ust
 
 ```java
 Advisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
@@ -378,6 +382,8 @@ var qaAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
 > | --- | --- | --- |
 > | `QuestionAnswerAdvisor` | `QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS` (`"qa_retrieved_documents"`) | The `List<Document>` returned by the vector store search. |
 > | `RetrievalAugmentationAdvisor` | `RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT` (`"rag_document_context"`) | The `List<Document>` after joining and post-processing, as passed to the query augmenter. |
+
+[retrievedDocumentsInTheResponse](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.RetrievalAugmentedGenerationTest.retrievedDocumentsInTheResponse)  ^cr7tun
 
 ```java
 ChatResponse response = chatClient.prompt()
