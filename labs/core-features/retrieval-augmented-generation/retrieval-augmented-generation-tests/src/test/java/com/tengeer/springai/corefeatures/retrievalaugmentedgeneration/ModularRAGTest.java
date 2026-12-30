@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.decision.DecisionModel;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
 import org.springframework.ai.rag.preretrieval.query.expansion.MultiQueryExpander;
@@ -44,6 +45,9 @@ class ModularRAGTest {
 
     @Autowired
     private VectorStore vectorStore;
+
+    @Autowired
+    private DecisionModel decisionModel;
 
     private final ChatClient chatClient;
 

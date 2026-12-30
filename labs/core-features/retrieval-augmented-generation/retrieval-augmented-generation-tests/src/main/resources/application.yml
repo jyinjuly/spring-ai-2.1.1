@@ -11,6 +11,7 @@ spring:
   ai:
     model:
       chat: deepseek
+      decision: systemone
     deepseek:
       api-key: ${DEEPSEEK_API_KEY}
       chat:
@@ -21,6 +22,11 @@ spring:
       embedding:
         model: embedding-3
         dimensions: 1536
+    systemone:
+      base-url: https://api.typesafe.ai
+      api-key: ${SYSTEM_ONE_API_KEY}
+      decision:
+        model: jev-latest
     session:
       repository:
         jdbc:

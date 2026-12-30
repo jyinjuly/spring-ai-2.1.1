@@ -3,3 +3,9 @@ server:
 spring:
   application:
     name: model-providers-tests
+  ai:
+    systemone:
+      base-url: https://api.typesafe.ai
+      api-key: ${SYSTEM_ONE_API_KEY}
+      decision:
+        model: jev-latest

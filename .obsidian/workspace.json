@@ -13,15 +13,15 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
-                "mode": "source",
+                "file": "Integrations/Model Providers/System One.md",
+                "mode": "preview",
                 "source": false,
                 "backlinks": null,
                 "propertiesDisplay": null,
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Embeddings"
+              "title": "System One"
             }
           }
         ]
@@ -58,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "file:Chat.md",
+                "query": "DecisionDocumentReranker",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -86,7 +86,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 438.8333435058594
+    "width": 438.8333435058594,
+    "collapsed": true
   },
   "right": {
     "id": "0648ce5638e9e091",
@@ -163,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
+                "file": "Integrations/Model Providers/System One.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -230,11 +231,11 @@
             }
           }
         ],
-        "currentTab": 6
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
-    "width": 684.1666259765625
+    "width": 450.2999267578125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -253,6 +254,23 @@
   },
   "active": "151a1677a0025b27",
   "lastOpenFiles": [
+    "Model APIs/Decision Models.md",
+    "Integrations/Model Providers/System One.md",
+    "Core Features/Retrieval Augmented Generation/Modular RAG.md",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/SemanticCachingTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RAGTestsApplication.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
+    "Integrations/Model Providers/Ollama/Ollama Decision.md",
+    "Integrations/Model Providers/Model Providers.md",
+    "Get Started/Project Setup.md",
+    "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Quixotic AI Jinfer (Community) Embeddings.md",
     "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Quixotic AI Embeddings.md",
     "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
     "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Quixotic AI Jinfer (Community).md",
@@ -270,24 +288,6 @@
     "Integrations/Model Providers/OpenAI/Embeddings.md",
     "Integrations/Model Providers/OpenAI/Decision.md",
     "Integrations/Model Providers/OpenAI/Chat.md",
-    "Integrations/Model Providers/Ollama/Embeddings.md",
-    "Integrations/Model Providers/Ollama/Decision.md",
-    "Integrations/Model Providers/Google GenAI/Image Generation.md",
-    "Integrations/Model Providers/Google GenAI/Decision.md",
-    "Integrations/Model Providers/Google GenAI/Chat.md",
-    "Integrations/Model Providers/Anthropic/Chat.md",
-    "Integrations/Model Providers/OpenAI/OpenAI Transcription.md",
-    "Integrations/Model Providers/OpenAI/OpenAI Embeddings.md",
-    "Integrations/Model Providers/OpenAI/OpenAI Decision.md",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.java~",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/main/resources/application.yml~",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.java~",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/SemanticCachingTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer"
+    "Integrations/Model Providers/Ollama/Embeddings.md"
   ]
 }

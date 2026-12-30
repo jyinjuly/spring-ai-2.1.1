@@ -84,6 +84,8 @@ dependencies {
 > [!quote]- 英文原文
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
+[triage](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.integrations.modelproviders.SystemOneTest.triage)  ^1b61b0
+
 自动配置会创建一个 `SystemOneClient`，并在其上创建一个 `SystemOneDecisionModel`。两者都是普通 bean：注入该客户端即可调用 `listModels()`，而定义其中任意一种类型的自定义 bean，即可替换自动配置的 bean。
 
 > [!quote]- 英文原文

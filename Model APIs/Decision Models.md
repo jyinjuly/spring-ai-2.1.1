@@ -82,6 +82,8 @@ Spring AI 也可以在启动时为你拉取模型，只需设置 `spring.ai.olla
 > [!quote]- 英文原文
 > The starter creates a `DecisionModel` bean. Inject it, and ask it questions:
 
+[triage](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.modelapis.DecisionModelsTest.triage)   ^zuupd8
+
 ```java
 @Service
 class SupportTriage {
