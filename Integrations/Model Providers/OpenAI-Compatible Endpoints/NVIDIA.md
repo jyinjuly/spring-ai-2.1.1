@@ -13,11 +13,11 @@ translated_at: 2026-12-20
 
 > 阅读约定：正文以中文为主；每段之后的折叠块「英文原文」为对应英文原文，点击展开即可核对；表格、列表按整块折叠；代码保持原样。
 
-[NVIDIA LLM API](https://docs.api.nvidia.com/nim/reference/llm-apis) 通过 OpenAI 兼容 API 提供来自众多提供方的模型。Spring AI 通过 [[Chat|OpenAI 聊天模型]] 使用它：将 OpenAI 模块指向 NVIDIA 的端点并选择一个模型即可。
+[NVIDIA LLM API](https://docs.api.nvidia.com/nim/reference/llm-apis) 通过 OpenAI 兼容 API 提供来自众多提供方的模型。Spring AI 通过 [[OpenAI Chat|OpenAI 聊天模型]] 使用它：将 OpenAI 模块指向 NVIDIA 的端点并选择一个模型即可。
 
 > [!quote]- 英文原文
 > The [NVIDIA LLM API](https://docs.api.nvidia.com/nim/reference/llm-apis) offers models from many providers through an OpenAI-compatible API.
-> Spring AI uses it through the [[Chat|OpenAI chat model]]: you point the OpenAI module at NVIDIA’s endpoint and choose a model.
+> Spring AI uses it through the [[OpenAI Chat|OpenAI chat model]]: you point the OpenAI module at NVIDIA’s endpoint and choose a model.
 
 ## 配置（Configuration）
 
@@ -57,10 +57,10 @@ OpenAI 模块会将 base URL 原样传给 OpenAI SDK，因此它必须包含 `/v
 > [!quote]- 英文原文
 > The OpenAI module passes the base URL to the OpenAI SDK as it is, so it must include the `/v1` path.
 
-其他所有属性和选项都沿用 OpenAI 聊天模型，请参阅 [[Chat|OpenAI 聊天]]。
+其他所有属性和选项都沿用 OpenAI 聊天模型，请参阅 [[OpenAI Chat|OpenAI 聊天]]。
 
 > [!quote]- 英文原文
-> All other properties and options are those of the OpenAI chat model, see [[Chat|OpenAI Chat]].
+> All other properties and options are those of the OpenAI chat model, see [[OpenAI Chat|OpenAI Chat]].
 
 ## 与 OpenAI 的差异（Differences from OpenAI）
 

@@ -33,19 +33,19 @@ translated_at: 2026-12-20
 
 | 模型类型 | 涵盖内容 |
 | --- | --- |
-| [[Chat]] | 支持图像、音频和视频输入的聊天、语音回复、工具调用、语法约束的结构化输出、推理、提示词缓存以及推测解码。从这里开始：本页还介绍了前提条件、模型参考，以及其他页面共享的设置。 |
-| [[Embeddings]] | 文本与媒体嵌入，自动为你应用查询提示词和文档提示词，并支持针对 RAG 管道的重排序。 |
-| [[Text to Speech]] | 使用 Inflect 和 Kokoro 进行语音合成，输出 WAV 文件或流式 PCM。 |
-| [[Transcription]] | 使用 NVIDIA Parakeet 进行语音识别，提供词级时间信息和置信度。 |
-| [[Decision]] | 使用 Liquid AI d1 和 vLLM Semantic Router d3 进行决策：给出是或否、选项和评分答案及其概率，而无需生成文本。 |
+| [[Quixotic AI Jinfer (Community) Chat]] | 支持图像、音频和视频输入的聊天、语音回复、工具调用、语法约束的结构化输出、推理、提示词缓存以及推测解码。从这里开始：本页还介绍了前提条件、模型参考，以及其他页面共享的设置。 |
+| [[Quixotic AI Jinfer (Community) Embeddings]] | 文本与媒体嵌入，自动为你应用查询提示词和文档提示词，并支持针对 RAG 管道的重排序。 |
+| [[Quixotic AI Jinfer (Community) Text to Speech]] | 使用 Inflect 和 Kokoro 进行语音合成，输出 WAV 文件或流式 PCM。 |
+| [[Quixotic AI Jinfer (Community) Transcription]] | 使用 NVIDIA Parakeet 进行语音识别，提供词级时间信息和置信度。 |
+| [[Quixotic AI Jinfer (Community) Decision]] | 使用 Liquid AI d1 和 vLLM Semantic Router d3 进行决策：给出是或否、选项和评分答案及其概率，而无需生成文本。 |
 
 > [!quote]- 英文原文
 > | Model type | What it covers |
 > | --- | --- |
-> | [[Chat]] | Chat with image, audio and video input, spoken replies, tool calling, grammar-constrained structured output, reasoning, prompt caching and speculative decoding. Start here: this page also covers the prerequisites, the model references and the setup that the other pages share. |
-> | [[Embeddings]] | Text and media embeddings, with query and document prompts applied for you, and reranking for RAG pipelines. |
-> | [[Text to Speech]] | Speech synthesis with Inflect and Kokoro, as WAV files or streamed PCM. |
-> | [[Transcription]] | Speech recognition with NVIDIA Parakeet, with word timings and confidences. |
-> | [[Decision]] | Decisions with Liquid AI d1 and vLLM Semantic Router d3: yes or no, choice and score answers with their probabilities, without generating text. |
+> | [[Quixotic AI Jinfer (Community) Chat]] | Chat with image, audio and video input, spoken replies, tool calling, grammar-constrained structured output, reasoning, prompt caching and speculative decoding. Start here: this page also covers the prerequisites, the model references and the setup that the other pages share. |
+> | [[Quixotic AI Jinfer (Community) Embeddings]] | Text and media embeddings, with query and document prompts applied for you, and reranking for RAG pipelines. |
+> | [[Quixotic AI Jinfer (Community) Text to Speech]] | Speech synthesis with Inflect and Kokoro, as WAV files or streamed PCM. |
+> | [[Quixotic AI Jinfer (Community) Transcription]] | Speech recognition with NVIDIA Parakeet, with word timings and confidences. |
+> | [[Quixotic AI Jinfer (Community) Decision]] | Decisions with Liquid AI d1 and vLLM Semantic Router d3: yes or no, choice and score answers with their probabilities, without generating text. |
 
 **来源**：[Quixotic AI Jinfer](https://docs.spring.io/spring-ai/reference/integrations/models/jinfer/index.html) · Spring AI 2.1.1 · 译于 2026-12-20

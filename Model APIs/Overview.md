@@ -27,8 +27,8 @@ Spring AI 为每种 AI 模型定义了一个可移植接口。每个提供方集
 | [[Chat Models]] | `ChatModel` | 为由消息组成的提示词生成响应。 |
 | [[Embedding Models]] | `EmbeddingModel` | 将文本转换为向量，用于相似度搜索。 |
 | [[Image Models]] | `ImageModel` | 根据文本生成图像。 |
-| [[Transcription]] | `TranscriptionModel` | 将语音转换为文本。 |
-| [[Text to Speech]] | `TextToSpeechModel` | 将文本转换为语音。 |
+| [[Audio Models Transcription]] | `TranscriptionModel` | 将语音转换为文本。 |
+| [[Audio Models Text to Speech]] | `TextToSpeechModel` | 将文本转换为语音。 |
 | [[Moderation Models]] | `ModerationModel` | 检查文本中可能有害的内容。 |
 | [[Decision Models]] | `DecisionModel` | 回答是/否问题、选择题和评分问题。 |
 
@@ -38,8 +38,8 @@ Spring AI 为每种 AI 模型定义了一个可移植接口。每个提供方集
 > | [[Chat Models]] | `ChatModel` | Generates a response to a prompt made of messages. |
 > | [[Embedding Models]] | `EmbeddingModel` | Turns text into vectors for similarity search. |
 > | [[Image Models]] | `ImageModel` | Generates images from text. |
-> | [[Transcription]] | `TranscriptionModel` | Converts speech to text. |
-> | [[Text to Speech]] | `TextToSpeechModel` | Converts text to speech. |
+> | [[Audio Models Transcription]] | `TranscriptionModel` | Converts speech to text. |
+> | [[Audio Models Text to Speech]] | `TextToSpeechModel` | Converts text to speech. |
 > | [[Moderation Models]] | `ModerationModel` | Checks text for potentially harmful content. |
 > | [[Decision Models]] | `DecisionModel` | Answers yes/no, choice and score questions. |
 

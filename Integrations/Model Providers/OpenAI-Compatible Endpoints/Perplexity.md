@@ -13,11 +13,11 @@ translated_at: 2026-12-20
 
 > 阅读约定：正文以中文为主；每段之后的折叠块「英文原文」为对应英文原文，点击展开即可核对；表格、列表按整块折叠；代码保持原样。
 
-[Perplexity](https://perplexity.ai/) 将其语言模型与实时网络搜索相结合，并通过 OpenAI 兼容 API 提供这些能力。Spring AI 通过 [[Chat|OpenAI 聊天模型]] 使用 Perplexity：将 OpenAI 模块指向 Perplexity 的端点并选择一个 Perplexity 模型即可。
+[Perplexity](https://perplexity.ai/) 将其语言模型与实时网络搜索相结合，并通过 OpenAI 兼容 API 提供这些能力。Spring AI 通过 [[OpenAI Chat|OpenAI 聊天模型]] 使用 Perplexity：将 OpenAI 模块指向 Perplexity 的端点并选择一个 Perplexity 模型即可。
 
 > [!quote]- 英文原文
 > [Perplexity](https://perplexity.ai/) combines its language models with real-time web search, and offers them through an OpenAI-compatible API.
-> Spring AI uses Perplexity through the [[Chat|OpenAI chat model]]: you point the OpenAI module at Perplexity’s endpoint and choose a Perplexity model.
+> Spring AI uses Perplexity through the [[OpenAI Chat|OpenAI chat model]]: you point the OpenAI module at Perplexity’s endpoint and choose a Perplexity model.
 
 ## 配置（Configuration）
 
@@ -49,10 +49,10 @@ spring.ai.openai.chat.model=sonar
 > [!quote]- 英文原文
 > Unlike the other services, Perplexity’s API has no version path, so the base URL ends at the host name.
 
-其他所有属性和选项都沿用 OpenAI 聊天模型，请参阅 [[Chat|OpenAI 聊天]]。
+其他所有属性和选项都沿用 OpenAI 聊天模型，请参阅 [[OpenAI Chat|OpenAI 聊天]]。
 
 > [!quote]- 英文原文
-> All other properties and options are those of the OpenAI chat model, see [[Chat|OpenAI Chat]].
+> All other properties and options are those of the OpenAI chat model, see [[OpenAI Chat|OpenAI Chat]].
 
 ## 与 OpenAI 的差异（Differences from OpenAI）
 

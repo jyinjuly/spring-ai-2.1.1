@@ -275,10 +275,10 @@ API 密钥是必需的。基础 URL 默认为 [`api.typesafe.ai`](https://api.ty
 > | llmman 0.1.497+ | `baseUrl` [`127.0.0.1:17434`](http://127.0.0.1:17434) (the default of `llmman serve`), and one of its `LLMMAN_API_KEYS` when set, or else any API key that is not empty, such as `llmman` | A local GGUF model, such as `gemma4`.<br>llmman has no `jev-latest`, so set `defaultModel(…​)`. | No request id.<br>Output tokens are always `0`. |
 
 > [!tip] 提示
-> 对于 Ollama，[[Decision|`OllamaDecisionModel`]] 使用同一协议，并额外提供 Spring Boot 自动配置和模型拉取功能。
+> 对于 Ollama，[[Ollama Decision|`OllamaDecisionModel`]] 使用同一协议，并额外提供 Spring Boot 自动配置和模型拉取功能。
 
 > [!quote]- 英文原文
-> For Ollama, the [[Decision|`OllamaDecisionModel`]] uses the same protocol, and adds Spring Boot auto-configuration and the pulling of models.
+> For Ollama, the [[Ollama Decision|`OllamaDecisionModel`]] uses the same protocol, and adds Spring Boot auto-configuration and the pulling of models.
 
 各后端使用不同的模型，因此答案也会不同。从一个后端切换到另一个后端时，请重新检查你的阈值。
 

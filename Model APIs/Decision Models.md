@@ -72,10 +72,10 @@ dependencies {
 ollama pull d1-omni:600m
 ```
 
-Spring AI 也可以在启动时为你拉取模型，只需设置 `spring.ai.ollama.init.pull-model-strategy=when_missing`。详情请参阅[[Decision#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
+Spring AI 也可以在启动时为你拉取模型，只需设置 `spring.ai.ollama.init.pull-model-strategy=when_missing`。详情请参阅[[Ollama Decision#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
 
 > [!quote]- 英文原文
-> Spring AI can also pull the model for you at startup, with `spring.ai.ollama.init.pull-model-strategy=when_missing`. See [[Decision#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]] for the details.
+> Spring AI can also pull the model for you at startup, with `spring.ai.ollama.init.pull-model-strategy=when_missing`. See [[Ollama Decision#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]] for the details.
 
 该 starter 会创建一个 `DecisionModel` bean。注入它，然后向它提问即可：
 
@@ -401,24 +401,24 @@ satisfaction.getRoundedLevel();  // 1, neutral, which has no probability at all
 
 ## 可用实现（Available Implementations）
 
-- [[Decision|Google GenAI 决策模型]]
+- [[Google GenAI Decision|Google GenAI 决策模型]]
 
-- [[Decision|Ollama 决策模型]]
+- [[Ollama Decision|Ollama 决策模型]]
 
-- [[Decision|OpenAI 决策模型]]
+- [[OpenAI Decision|OpenAI 决策模型]]
 
-- [[Decision|Quixotic AI 决策模型]]，用于本地、JVM 内推理
+- [[Quixotic AI Jinfer (Community) Decision|Quixotic AI 决策模型]]，用于本地、JVM 内推理
 
 - [[System One|System One 决策模型]]，适用于 TypeSafe、Laya、llmman 和 Ollama
 
 > [!quote]- 英文原文
-> - [[Decision|Google GenAI Decision Models]]
+> - [[Google GenAI Decision|Google GenAI Decision Models]]
 >
-> - [[Decision|Ollama Decision Models]]
+> - [[Ollama Decision|Ollama Decision Models]]
 >
-> - [[Decision|OpenAI Decision Models]]
+> - [[OpenAI Decision|OpenAI Decision Models]]
 >
-> - [[Decision|Quixotic AI Decision Models]], for local, in-JVM inference
+> - [[Quixotic AI Jinfer (Community) Decision|Quixotic AI Decision Models]], for local, in-JVM inference
 >
 > - [[System One|System One Decision Models]], for TypeSafe, Laya, llmman, and Ollama
 

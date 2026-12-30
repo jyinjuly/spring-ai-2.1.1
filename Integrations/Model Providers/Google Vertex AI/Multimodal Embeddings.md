@@ -41,10 +41,10 @@ Vertex AI 支持两种类型的嵌入模型：文本嵌入和多模态嵌入。�
 > The VertexAI Multimodal API imposes the [following limits](https://cloud.google.com/vertex-ai/generative-ai/docs/embeddings/get-multimodal-embeddings#api-limits).
 
 > [!tip] 提示
-> 对于仅文本的嵌入用例，我们建议改用 [[Text Embeddings|Vertex AI 文本嵌入模型]]。
+> 对于仅文本的嵌入用例，我们建议改用 [[Google Vertex AI Text Embeddings|Vertex AI 文本嵌入模型]]。
 
 > [!quote]- 英文原文
-> For text-only embedding use cases, we recommend using the [[Text Embeddings|Vertex AI text-embeddings model]] instead.
+> For text-only embedding use cases, we recommend using the [[Google Vertex AI Text Embeddings|Vertex AI text-embeddings model]] instead.
 
 ## 前置条件（Prerequisites）
 

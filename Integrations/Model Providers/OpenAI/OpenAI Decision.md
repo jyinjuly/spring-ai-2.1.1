@@ -27,12 +27,12 @@ Spring AI 通过[[Decision Models|决策模型]] API 支持 [OpenAI Decisions AP
 
 1. 创建一个 OpenAI 账户并获取 API 密钥。你可以在 [OpenAI 注册页面](https://platform.openai.com/signup) 注册，并在 [API 密钥页面](https://platform.openai.com/account/api-keys) 创建 API 密钥。
 
-2. 按[[Decision#自动配置（Auto-configuration）|自动配置]]中所述，将 Spring AI OpenAI starter 添加到你的项目中。
+2. 按[[OpenAI Decision#自动配置（Auto-configuration）|自动配置]]中所述，将 Spring AI OpenAI starter 添加到你的项目中。
 
 > [!quote]- 英文原文
 > 1. Create an OpenAI account and get an API key. You can sign up on the [OpenAI signup page](https://platform.openai.com/signup) and create an API key on the [API Keys page](https://platform.openai.com/account/api-keys).
 >
-> 2. Add the Spring AI OpenAI starter to your project, as described in [[Decision#自动配置（Auto-configuration）|Auto-configuration]].
+> 2. Add the Spring AI OpenAI starter to your project, as described in [[OpenAI Decision#自动配置（Auto-configuration）|Auto-configuration]].
 
 ## 自动配置（Auto-configuration）
 
@@ -64,10 +64,10 @@ dependencies {
 > [!quote]- 英文原文
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
-如果你的应用不使用决策模型，请设置 `spring.ai.model.decision=none` 关闭其自动配置，详见[[Decision#决策属性（Decision Properties）|决策属性]]。
+如果你的应用不使用决策模型，请设置 `spring.ai.model.decision=none` 关闭其自动配置，详见[[OpenAI Decision#决策属性（Decision Properties）|决策属性]]。
 
 > [!quote]- 英文原文
-> If your application doesn’t use the decision model, turn off its auto-configuration with `spring.ai.model.decision=none`, as described in [[Decision#决策属性（Decision Properties）|Decision Properties]].
+> If your application doesn’t use the decision model, turn off its auto-configuration with `spring.ai.model.decision=none`, as described in [[OpenAI Decision#决策属性（Decision Properties）|Decision Properties]].
 
 ### 连接属性（Connection Properties）
 
@@ -146,10 +146,10 @@ dependencies {
 > The `spring.ai.openai.decision.base-url`, `spring.ai.openai.decision.api-key` and `spring.ai.openai.decision.organization-id` properties, when set, take precedence over the common `spring.ai.openai` ones. This is useful when you use different OpenAI accounts for different models.
 
 > [!tip] 提示
-> 你可以通过 `DecisionPrompt` 的[[Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.openai.decision.model` 和 `spring.ai.openai.decision.safety-identifier` 属性。
+> 你可以通过 `DecisionPrompt` 的[[OpenAI Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.openai.decision.model` 和 `spring.ai.openai.decision.safety-identifier` 属性。
 
 > [!quote]- 英文原文
-> You can change the `spring.ai.openai.decision.model` and `spring.ai.openai.decision.safety-identifier` properties for one call, with the [[Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
+> You can change the `spring.ai.openai.decision.model` and `spring.ai.openai.decision.safety-identifier` properties for one call, with the [[OpenAI Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
 
 ## 运行时选项（Runtime Options）
 
@@ -206,7 +206,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 | 特性 | 是否支持 | 备注 |
 | --- | --- | --- |
 | 文本输入 | 是 | |
-| 带图像的文本 | 是 | 仅支持图像，且仅支持以内联数据形式提供，不支持托管 URL。请参阅[[Decision#请求映射（Request Mapping）\|请求映射]]。 |
+| 带图像的文本 | 是 | 仅支持图像，且仅支持以内联数据形式提供，不支持托管 URL。请参阅[[OpenAI Decision#请求映射（Request Mapping）\|请求映射]]。 |
 | 字段输入 | 是 | |
 | 对话输入 | 是 | 工具调用和工具结果以文本形式发送，推理内容不发送。 |
 | 概率 | 是 | 适用于全部三种问题。 |
@@ -218,7 +218,7 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 > | Feature | Supported | Notes |
 > | --- | --- | --- |
 > | Text input | Yes | |
-> | Text with images | Yes | Only images, and only as inline data, not as hosted URLs. See [[Decision#请求映射（Request Mapping）\|Request Mapping]]. |
+> | Text with images | Yes | Only images, and only as inline data, not as hosted URLs. See [[OpenAI Decision#请求映射（Request Mapping）\|Request Mapping]]. |
 > | Fields input | Yes | |
 > | Conversation input | Yes | Tool calls and tool results are sent as text, reasoning is not. |
 > | Probabilities | Yes | For all three kinds of questions. |

@@ -33,12 +33,12 @@ Spring AI 通过[[Decision Models|决策模型]] API 支持 [Gemini Decisions AP
 
 1. 在 [Google AI Studio API 密钥页面](https://aistudio.google.com/app/apikey)创建 API 密钥。
 
-2. 按照[[Decision#自动配置（Auto-configuration）|自动配置]]中的说明，将 Spring AI Google GenAI 决策 starter 添加到你的项目中。
+2. 按照[[Google GenAI Decision#自动配置（Auto-configuration）|自动配置]]中的说明，将 Spring AI Google GenAI 决策 starter 添加到你的项目中。
 
 > [!quote]- 英文原文
 > 1. Create an API key on the [Google AI Studio API Keys page](https://aistudio.google.com/app/apikey).
 >
-> 2. Add the Spring AI Google GenAI decision starter to your project, as described in [[Decision#自动配置（Auto-configuration）|Auto-configuration]].
+> 2. Add the Spring AI Google GenAI decision starter to your project, as described in [[Google GenAI Decision#自动配置（Auto-configuration）|Auto-configuration]].
 
 ## 自动配置（Auto-configuration）
 
@@ -113,10 +113,10 @@ dependencies {
 > The decision model has its own connection. It doesn’t use the `spring.ai.google.genai.api-key` property of the chat model.
 
 > [!tip] 提示
-> 你可以通过 `DecisionPrompt` 的[[Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.google.genai.decision.model` 属性。
+> 你可以通过 `DecisionPrompt` 的[[Google GenAI Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.google.genai.decision.model` 属性。
 
 > [!quote]- 英文原文
-> You can change the `spring.ai.google.genai.decision.model` property for one call, with the [[Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
+> You can change the `spring.ai.google.genai.decision.model` property for one call, with the [[Google GenAI Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
 
 ## 运行时选项（Runtime Options）
 
@@ -161,24 +161,24 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 | 特性 | 是否支持 | 备注 |
 | --- | --- | --- |
 | 文本输入 | 是 |  |
-| 带媒体的文本 | 是 | 图像、音频、视频和 PDF 文档，可以内联数据或 URL 的形式提供。请参阅[[Decision#请求映射（Request Mapping）\|请求映射]]。 |
+| 带媒体的文本 | 是 | 图像、音频、视频和 PDF 文档，可以内联数据或 URL 的形式提供。请参阅[[Google GenAI Decision#请求映射（Request Mapping）\|请求映射]]。 |
 | 字段输入 | 是 | 以文本形式发送。 |
 | 对话输入 | 是 | 以文本形式发送。工具调用和工具结果以文本形式发送，推理内容不发送。 |
 | 概率 | 是 | 适用于全部三种问题。 |
 | 置信度 | 是 | 适用于选择和评分答案。 |
-| 拒绝 | 是 | 针对整个请求，而不是单个问题。请参阅[[Decision#被阻止的请求（Blocked Requests）\|被阻止的请求]]。 |
+| 拒绝 | 是 | 针对整个请求，而不是单个问题。请参阅[[Google GenAI Decision#被阻止的请求（Blocked Requests）\|被阻止的请求]]。 |
 | 响应 id | 否 | API 不返回响应 id。 |
 
 > [!quote]- 英文原文
 > | Feature | Supported | Notes |
 > | --- | --- | --- |
 > | Text input | Yes |  |
-> | Text with media | Yes | Images, audio, video and PDF documents, as inline data or as a URL. See [[Decision#请求映射（Request Mapping）\|Request Mapping]]. |
+> | Text with media | Yes | Images, audio, video and PDF documents, as inline data or as a URL. See [[Google GenAI Decision#请求映射（Request Mapping）\|Request Mapping]]. |
 > | Fields input | Yes | Sent as text. |
 > | Conversation input | Yes | Sent as text. Tool calls and tool results are sent as text, reasoning is not. |
 > | Probabilities | Yes | For all three kinds of questions. |
 > | Confidence | Yes | For choice and score answers. |
-> | Refusals | Yes | For the whole request, not for one question. See [[Decision#被阻止的请求（Blocked Requests）\|Blocked Requests]]. |
+> | Refusals | Yes | For the whole request, not for one question. See [[Google GenAI Decision#被阻止的请求（Blocked Requests）\|Blocked Requests]]. |
 > | Response id | No | The API returns none. |
 
 ## 请求映射（Request Mapping）
@@ -284,10 +284,10 @@ if (response.isRefused("defect")) {
 > [!quote]- 英文原文
 > Each attempt of a request has a timeout of 120 seconds by default. You can change it with the `spring.ai.google.genai.decision.timeout` property, or with the `timeout` of the connection details. An attempt that gets no answer in that time fails, and is not tried again.
 
-`GoogleGenAiDecisionModel` 自身不会重试。对于该 API 以超时、速率限制或服务器错误应答的请求，Google GenAI SDK 的客户端会重试，默认最多尝试五次。要更改这一行为，请按照[[Decision#手动配置（Manual Configuration）|手动配置]]中的说明自行构建客户端，并设置其 `HttpOptions` 的 `retryOptions`。
+`GoogleGenAiDecisionModel` 自身不会重试。对于该 API 以超时、速率限制或服务器错误应答的请求，Google GenAI SDK 的客户端会重试，默认最多尝试五次。要更改这一行为，请按照[[Google GenAI Decision#手动配置（Manual Configuration）|手动配置]]中的说明自行构建客户端，并设置其 `HttpOptions` 的 `retryOptions`。
 
 > [!quote]- 英文原文
-> `GoogleGenAiDecisionModel` doesn’t retry by itself. The client of the Google GenAI SDK retries the requests that the API answered with a timeout, a rate limit or a server error, with up to five attempts by default. To change this, build the client yourself, as described in [[Decision#手动配置（Manual Configuration）|Manual Configuration]], and set the `retryOptions` of its `HttpOptions`.
+> `GoogleGenAiDecisionModel` doesn’t retry by itself. The client of the Google GenAI SDK retries the requests that the API answered with a timeout, a rate limit or a server error, with up to five attempts by default. To change this, build the client yourself, as described in [[Google GenAI Decision#手动配置（Manual Configuration）|Manual Configuration]], and set the `retryOptions` of its `HttpOptions`.
 
 ## 可观测性（Observability）
 

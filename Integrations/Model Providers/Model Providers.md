@@ -20,40 +20,40 @@ translated_at: 2026-12-20
 
 | 提供方 | 聊天 | 嵌入 | 图像 | 文本转语音 | 转录 | 审核 | 决策 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [[OpenAI]] | [[Chat]] | [[Embeddings]] | [[Image Generation]] | [[Text to Speech]] | [[Transcription]] | [[Moderation]] | [[Decision]] |
-| [[Anthropic]] | [[Chat]] |  |  |  |  |  |  |
-| [[Google GenAI]] | [[Chat]] | [[Text Embeddings]] | [[Image Generation]] | [[Text to Speech]] | [[Transcription]] |  | [[Decision]] |
-| [[Google Vertex AI]] |  | [[Text Embeddings]] |  |  |  |  |  |
+| [[OpenAI]] | [[OpenAI Chat]] | [[OpenAI Embeddings]] | [[OpenAI Image Generation]] | [[OpenAI Text to Speech]] | [[OpenAI Transcription]] | [[OpenAI Moderation]] | [[OpenAI Decision]] |
+| [[Anthropic]] | [[Anthropic Chat]] |  |  |  |  |  |  |
+| [[Google GenAI]] | [[Google GenAI Chat]] | [[Google GenAI Text Embeddings]] | [[Google GenAI Image Generation]] | [[Google GenAI Text to Speech]] | [[Google GenAI Transcription]] |  | [[Google GenAI Decision]] |
+| [[Google Vertex AI]] |  | [[Google Vertex AI Text Embeddings]] |  |  |  |  |  |
 | [[Amazon Bedrock]] | [[Converse (Chat)]] | [[Cohere Embeddings]]、[[Titan Embeddings]] |  |  |  |  |  |
-| [[Mistral AI]] | [[Chat]] | [[Embeddings]] |  |  |  | [[Moderation]] |  |
-| [[Ollama]] | [[Chat]] | [[Embeddings]] |  |  |  |  | [[Decision]] |
+| [[Mistral AI]] | [[Mistral AI Chat]] | [[Mistral AI Embeddings]] |  |  |  | [[Mistral AI Moderation]] |  |
+| [[Ollama]] | [[Ollama Chat]] | [[Ollama Embeddings]] |  |  |  |  | [[Ollama Decision]] |
 | [[DeepSeek]] | [[DeepSeek]] |  |  |  |  |  |  |
 | [[ElevenLabs]] |  |  |  | [[ElevenLabs]] |  |  |  |
 | [[Stability AI]] |  |  | [[Stability AI]] |  |  |  |  |
 | [[System One]] |  |  |  |  |  |  | [[System One]] |
 | [[Transformers (ONNX)]] |  | [[Transformers (ONNX)]] |  |  |  |  |  |
 | [[PostgresML]] |  | [[PostgresML]] |  |  |  |  |  |
-| [[Quixotic AI Jinfer (Community)]]（社区） | [[Chat]] | [[Embeddings]] |  | [[Text to Speech]] | [[Transcription]] |  | [[Decision]] |
-| [[jitLLM (Community)]]（社区） | [[Chat]] |  |  |  |  |  |  |
+| [[Quixotic AI Jinfer (Community)]]（社区） | [[Quixotic AI Jinfer (Community) Chat]] | [[Quixotic AI Jinfer (Community) Embeddings]] |  | [[Quixotic AI Jinfer (Community) Text to Speech]] | [[Quixotic AI Jinfer (Community) Transcription]] |  | [[Quixotic AI Jinfer (Community) Decision]] |
+| [[jitLLM (Community)]]（社区） | [[jitLLM (Community) Chat]] |  |  |  |  |  |  |
 
 > [!quote]- 英文原文
 > | Provider | Chat | Embedding | Image | Text to speech | Transcription | Moderation | Decision |
 > | --- | --- | --- | --- | --- | --- | --- | --- |
-> | [[OpenAI]] | [[Chat]] | [[Embeddings]] | [[Image Generation]] | [[Text to Speech]] | [[Transcription]] | [[Moderation]] | [[Decision]] |
-> | [[Anthropic]] | [[Chat]] |  |  |  |  |  |  |
-> | [[Google GenAI]] | [[Chat]] | [[Text Embeddings]] | [[Image Generation]] | [[Text to Speech]] | [[Transcription]] |  | [[Decision]] |
-> | [[Google Vertex AI]] |  | [[Text Embeddings]] |  |  |  |  |  |
+> | [[OpenAI]] | [[OpenAI Chat]] | [[OpenAI Embeddings]] | [[OpenAI Image Generation]] | [[OpenAI Text to Speech]] | [[OpenAI Transcription]] | [[OpenAI Moderation]] | [[OpenAI Decision]] |
+> | [[Anthropic]] | [[Anthropic Chat]] |  |  |  |  |  |  |
+> | [[Google GenAI]] | [[Google GenAI Chat]] | [[Google GenAI Text Embeddings]] | [[Google GenAI Image Generation]] | [[Google GenAI Text to Speech]] | [[Google GenAI Transcription]] |  | [[Google GenAI Decision]] |
+> | [[Google Vertex AI]] |  | [[Google Vertex AI Text Embeddings]] |  |  |  |  |  |
 > | [[Amazon Bedrock]] | [[Converse (Chat)]] | [[Cohere Embeddings]], [[Titan Embeddings]] |  |  |  |  |  |
-> | [[Mistral AI]] | [[Chat]] | [[Embeddings]] |  |  |  | [[Moderation]] |  |
-> | [[Ollama]] | [[Chat]] | [[Embeddings]] |  |  |  |  | [[Decision]] |
+> | [[Mistral AI]] | [[Mistral AI Chat]] | [[Mistral AI Embeddings]] |  |  |  | [[Mistral AI Moderation]] |  |
+> | [[Ollama]] | [[Ollama Chat]] | [[Ollama Embeddings]] |  |  |  |  | [[Ollama Decision]] |
 > | [[DeepSeek]] | [[DeepSeek]] |  |  |  |  |  |  |
 > | [[ElevenLabs]] |  |  |  | [[ElevenLabs]] |  |  |  |
 > | [[Stability AI]] |  |  | [[Stability AI]] |  |  |  |  |
 > | [[System One]] |  |  |  |  |  |  | [[System One]] |
 > | [[Transformers (ONNX)]] |  | [[Transformers (ONNX)]] |  |  |  |  |  |
 > | [[PostgresML]] |  | [[PostgresML]] |  |  |  |  |  |
-> | [[Quixotic AI Jinfer (Community)]] (Community) | [[Chat]] | [[Embeddings]] |  | [[Text to Speech]] | [[Transcription]] |  | [[Decision]] |
-> | [[jitLLM (Community)]] (Community) | [[Chat]] |  |  |  |  |  |  |
+> | [[Quixotic AI Jinfer (Community)]] (Community) | [[Quixotic AI Jinfer (Community) Chat]] | [[Quixotic AI Jinfer (Community) Embeddings]] |  | [[Quixotic AI Jinfer (Community) Text to Speech]] | [[Quixotic AI Jinfer (Community) Transcription]] |  | [[Quixotic AI Jinfer (Community) Decision]] |
+> | [[jitLLM (Community)]] (Community) | [[jitLLM (Community) Chat]] |  |  |  |  |  |  |
 
 要逐项比较各聊天模型的功能，请参阅[[Chat Model Comparison|聊天模型对比]]。
 

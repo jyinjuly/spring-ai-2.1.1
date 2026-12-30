@@ -18,18 +18,18 @@ translated_at: 2026-12-20
 > [!quote]- 英文原文
 > The `spring-ai-ollama` module integrates [Ollama](https://ollama.com), which runs models on your own machine and serves them over a local HTTP API. Add the `spring-ai-starter-model-ollama` starter to auto-configure it. No API key is needed.
 
-- [[Chat|对话]]
+- [[Ollama Chat|对话]]
 
-- [[Embeddings|嵌入]]
+- [[Ollama Embeddings|嵌入]]
 
-- [[Decision|决策]]
+- [[Ollama Decision|决策]]
 
 > [!quote]- 英文原文
-> - [[Chat]]
+> - [[Ollama Chat]]
 >
-> - [[Embeddings]]
+> - [[Ollama Embeddings]]
 >
-> - [[Decision]]
+> - [[Ollama Decision]]
 
 要在测试或开发时启动 Ollama 容器，请参阅 [[Testcontainers]] 和 [[Docker Compose Dev Services]]。
 

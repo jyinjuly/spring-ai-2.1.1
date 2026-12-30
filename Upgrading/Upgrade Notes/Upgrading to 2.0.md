@@ -672,10 +672,10 @@ OpenAiChatOptions options = OpenAiChatOptions.builder()
 
 ##### 迁移（Migration）
 
-请把所有发出的数据块拼接起来，而不是只取第一个元素。完整示例参见[[Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|桥接流式响应]]。
+请把所有发出的数据块拼接起来，而不是只取第一个元素。完整示例参见[[Audio Models Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|桥接流式响应]]。
 
 > [!quote]- 英文原文
-> Concatenate every emitted chunk instead of taking the first element. See [[Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|Bridging a Streaming Response]] for a complete example.
+> Concatenate every emitted chunk instead of taking the first element. See [[Audio Models Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|Bridging a Streaming Response]] for a complete example.
 
 ### TranscriptionModel 现在继承 StreamingTranscriptionModel（TranscriptionModel Now Extends StreamingTranscriptionModel）
 
@@ -2676,10 +2676,10 @@ AnthropicChatOptions.builder()
 
 #### 新增的聊天 Options（New Chat Options）
 
-`spring-ai-anthropic` 还新增了四个聊天选项。每一项的完整参考见 [[Chat|Anthropic Chat]]；以下是重点：
+`spring-ai-anthropic` 还新增了四个聊天选项。每一项的完整参考见 [[Anthropic Chat|Anthropic Chat]]；以下是重点：
 
 > [!quote]- 英文原文
-> `spring-ai-anthropic` also gains four new chat options. The full reference for each is in [[Chat|Anthropic Chat]]; the highlights:
+> `spring-ai-anthropic` also gains four new chat options. The full reference for each is in [[Anthropic Chat|Anthropic Chat]]; the highlights:
 
 | 选项 | 新增内容 |
 | --- | --- |

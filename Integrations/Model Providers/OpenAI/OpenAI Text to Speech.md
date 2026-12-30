@@ -308,10 +308,10 @@ Flux<byte[]> audioByteStream = openAiAudioSpeechModel.stream("Hello, world!");
 > Each element of the stream carries at most 8 KB of audio, the internal read-buffer size `OpenAiAudioSpeechModel` uses when pulling bytes from the underlying HTTP response; chunks can be smaller than that, depending on how much data has arrived from OpenAI at the time of each read.
 
 > [!tip] 提示
-> 如果你需要将这个流交给只接受阻塞式 `java.io.InputStream` 的 API，请参阅[[Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|将流作为阻塞式 InputStream 消费]]，了解重要的实践和经过测试的参考实现。
+> 如果你需要将这个流交给只接受阻塞式 `java.io.InputStream` 的 API，请参阅[[Audio Models Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|将流作为阻塞式 InputStream 消费]]，了解重要的实践和经过测试的参考实现。
 
 > [!quote]- 英文原文
-> If you need to hand this stream to an API that only accepts a blocking `java.io.InputStream`, see [[Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|Consuming the Stream as a Blocking InputStream]] for the practices that matter and a tested reference implementation.
+> If you need to hand this stream to an API that only accepts a blocking `java.io.InputStream`, see [[Audio Models Text to Speech#以阻塞式 `InputStream` 消费流（Consuming the Stream as a Blocking InputStream）|Consuming the Stream as a Blocking InputStream]] for the practices that matter and a tested reference implementation.
 
 每个打开的流在整个响应期间都会占用一个线程，因此 `OpenAiAudioSpeechModel` 在专用的有界弹性调度器（bounded-elastic scheduler）上运行流式传输，而不是使用 Reactor 共享的 `Schedulers.boundedElastic()`，从而避免繁重的语音流式负载让应用中其他无关的阻塞工作得不到资源。可以通过 `OpenAiAudioSpeechModel.builder().streamScheduler(customScheduler)` 覆盖这一调度器，以在多个组件间共享调度器，或根据预期的并发流负载调整线程池大小。
 

@@ -50,7 +50,7 @@ translated_at: 2026-12-20
 
 4. **编写测试**：所有新增的类都应配有全面的测试。现有测试可以作为组织和实现测试的有用参考。
 
-5. **为你的贡献编写文档**：确保你的文档遵循现有格式，关于建议的结构和格式示例，请参阅 [[Chat|OpenAI Chat 文档]]。
+5. **为你的贡献编写文档**：确保你的文档遵循现有格式，关于建议的结构和格式示例，请参阅 [[OpenAI Chat|OpenAI Chat 文档]]。
 
 > [!quote]- 英文原文
 > To contribute a new model, adhere to the following steps:
@@ -63,7 +63,7 @@ translated_at: 2026-12-20
 >
 > 4. **Write Tests**: All new classes should be accompanied by comprehensive tests. Existing tests can serve as a useful reference for structuring and implementing your tests.
 >
-> 5. **Document Your Contribution**: Ensure your documentation follows the existing format, For an example of the suggested structure and formatting, refer to the [[Chat|Open AI Chat documentation]].
+> 5. **Document Your Contribution**: Ensure your documentation follows the existing format, For an example of the suggested structure and formatting, refer to the [[OpenAI Chat|Open AI Chat documentation]].
 
 遵循这些指南，我们就能在遵循统一的实现和文档模式的同时，大幅扩展框架所支持的模型范围。
 

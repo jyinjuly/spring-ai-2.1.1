@@ -245,10 +245,10 @@ dependencies {
 > You can override the common `spring.ai.mistralai.base-url` and `spring.ai.mistralai.api-key` for the `ChatModel` and `EmbeddingModel` implementations. The `spring.ai.mistralai.embedding.base-url` and `spring.ai.mistralai.embedding.api-key` properties if set take precedence over the common properties. Similarly, the `spring.ai.mistralai.chat.base-url` and `spring.ai.mistralai.chat.api-key` properties if set take precedence over the common properties. This is useful if you want to use different MistralAI accounts for different models and different model endpoints.
 
 > [!tip] 提示
-> 所有以 `spring.ai.mistralai.embedding` 为前缀的属性，都可以在运行时通过在 `EmbeddingRequest` 调用中添加请求特定的[[Embeddings#运行时选项（Runtime Options）|运行时选项]]来覆盖。
+> 所有以 `spring.ai.mistralai.embedding` 为前缀的属性，都可以在运行时通过在 `EmbeddingRequest` 调用中添加请求特定的[[Mistral AI Embeddings#运行时选项（Runtime Options）|运行时选项]]来覆盖。
 
 > [!quote]- 英文原文
-> All properties prefixed with `spring.ai.mistralai.embedding` can be overridden at runtime by adding a request specific [[Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
+> All properties prefixed with `spring.ai.mistralai.embedding` can be overridden at runtime by adding a request specific [[Mistral AI Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
 
 ## 运行时选项（Runtime Options）
 
@@ -351,10 +351,10 @@ dependencies {
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
 > [!note] 说明
-> `spring-ai-mistral-ai` 依赖还提供了对 `MistralAiChatModel` 的访问。有关 `MistralAiChatModel` 的更多信息，请参阅 [[Chat|MistralAI Chat Client]] 一节。
+> `spring-ai-mistral-ai` 依赖还提供了对 `MistralAiChatModel` 的访问。有关 `MistralAiChatModel` 的更多信息，请参阅 [[Mistral AI Chat|MistralAI Chat Client]] 一节。
 
 > [!quote]- 英文原文
-> The `spring-ai-mistral-ai` dependency provides access also to the `MistralAiChatModel`. For more information about the `MistralAiChatModel` refer to the [[Chat|MistralAI Chat Client]] section.
+> The `spring-ai-mistral-ai` dependency provides access also to the `MistralAiChatModel`. For more information about the `MistralAiChatModel` refer to the [[Mistral AI Chat|MistralAI Chat Client]] section.
 
 接下来，创建一个 `MistralAiEmbeddingModel` 实例，并用它计算两段输入文本之间的相似度：
 

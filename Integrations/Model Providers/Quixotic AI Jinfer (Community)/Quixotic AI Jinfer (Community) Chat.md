@@ -298,7 +298,7 @@ dependencies {
 | `spring.ai.jinfer.chat.companions.<capability>` | 某项能力的辅助文件，以路径或模型引用给出。使用 `media` 指定多模态投影器（`mmproj`），使用 `speculation` 指定草稿头。 | - |
 | `spring.ai.jinfer.chat.context-capacity` | 对话上下文的上限，以 token 计。`0` 选择默认值，`-1` 选择模型的最大上下文长度。高于模型最大值的取值会在启动时失败。 | `0`（4096，若模型最大值更小则取该最大值） |
 | `spring.ai.jinfer.chat.retained-sessions` | 保留在内存中的已完成对话状态数量。扩展其中某个状态的后续请求会复用其状态，而不必重新处理整个历史记录。`0` 表示不保留任何状态。 | `1` |
-| `spring.ai.jinfer.chat.prompt-cache` | 启动时以只读方式加载的缓存提示词文件（`.jkv`）的路径。请参阅[[Chat#提示词缓存（Prompt Caching）\|提示词缓存]]。 | - |
+| `spring.ai.jinfer.chat.prompt-cache` | 启动时以只读方式加载的缓存提示词文件（`.jkv`）的路径。请参阅[[Quixotic AI Jinfer (Community) Chat#提示词缓存（Prompt Caching）\|提示词缓存]]。 | - |
 | `spring.ai.jinfer.chat.temperature` | 采样温度。`0` 表示贪心解码。 | 模型的推荐值，否则为 `0.8` |
 | `spring.ai.jinfer.chat.top-p` | 核采样（nucleus sampling）的概率质量，取值范围为 `(0, 1]`。 | 模型的推荐值，否则为 `0.95` |
 | `spring.ai.jinfer.chat.top-k` | top-k 截断值。`0` 表示禁用。 | 模型的推荐值，否则为 `40` |
@@ -309,7 +309,7 @@ dependencies {
 | `spring.ai.jinfer.chat.max-reasoning-tokens` | 用于推理的最大 token 数量。`-1` 取消限制。 | 模型系列自身的策略 |
 | `spring.ai.jinfer.chat.reasoning-cutoff-message` | 达到推理限制时插入的文本，以模型自身口吻表述。 | 一个段落分隔 |
 | `spring.ai.jinfer.chat.timeout` | 单次生成的挂钟时间上限，例如 `30s`。 | - |
-| `spring.ai.jinfer.chat.output-modalities` | 回复的组成形式。`text,audio` 让具有语音能力的模型以语音作答并附带文字转录；`audio` 则让它只说话，不附带转录。允许 `audio` 会关闭推理。请参阅[[Chat#语音回复（Spoken Replies）\|语音回复]]。 | 仅文本 |
+| `spring.ai.jinfer.chat.output-modalities` | 回复的组成形式。`text,audio` 让具有语音能力的模型以语音作答并附带文字转录；`audio` 则让它只说话，不附带转录。允许 `audio` 会关闭推理。请参阅[[Quixotic AI Jinfer (Community) Chat#语音回复（Spoken Replies）\|语音回复]]。 | 仅文本 |
 | `spring.ai.jinfer.chat.speculation-depth` | 推测解码中每个验证步骤的草稿 token 数量，取值为 `0` 到 `8`。`0` 表示禁用。它只对带有草稿头的模型生效：配有 `speculation` 伴随组件的 Gemma 4，或内嵌 MTP 头的 Qwen 3.5 GGUF。 | `0` |
 
 > [!quote]- 英文原文
@@ -320,7 +320,7 @@ dependencies {
 > | spring.ai.jinfer.chat.companions.<capability> | An auxiliary file for a capability, given as a path or a model reference. Use `media` for a multimodal projector (`mmproj`) and `speculation` for a draft head. | - |
 > | spring.ai.jinfer.chat.context-capacity | The upper bound of the conversation context, in tokens. `0` selects the default, and `-1` selects the model’s maximum context length. A value above the model’s maximum fails at startup. | `0` (4096, or the model maximum when smaller) |
 > | spring.ai.jinfer.chat.retained-sessions | The number of finished conversation states kept in memory. A follow-up request that extends one of them reuses its state instead of processing the whole history again. `0` keeps none. | `1` |
-> | spring.ai.jinfer.chat.prompt-cache | The path of a cached-prompt file (`.jkv`) to load read-only at startup. See [[Chat#提示词缓存（Prompt Caching）\|Prompt Caching]]. | - |
+> | spring.ai.jinfer.chat.prompt-cache | The path of a cached-prompt file (`.jkv`) to load read-only at startup. See [[Quixotic AI Jinfer (Community) Chat#提示词缓存（Prompt Caching）\|Prompt Caching]]. | - |
 > | spring.ai.jinfer.chat.temperature | The sampling temperature. `0` gives greedy decoding. | The model’s recommendation, otherwise `0.8` |
 > | spring.ai.jinfer.chat.top-p | The nucleus sampling probability mass, in `(0, 1]`. | The model’s recommendation, otherwise `0.95` |
 > | spring.ai.jinfer.chat.top-k | The top-k cutoff. `0` disables it. | The model’s recommendation, otherwise `40` |
@@ -331,14 +331,14 @@ dependencies {
 > | spring.ai.jinfer.chat.max-reasoning-tokens | The maximum number of tokens spent on reasoning. `-1` removes the limit. | The model family’s policy |
 > | spring.ai.jinfer.chat.reasoning-cutoff-message | The text inserted when the reasoning limit is reached, phrased as the model’s own words. | A paragraph break |
 > | spring.ai.jinfer.chat.timeout | The wall-clock time limit for one generation, for example `30s`. | - |
-> | spring.ai.jinfer.chat.output-modalities | What a reply is made of. `text,audio` makes a model with a voice answer in speech with its transcript, and `audio` makes it speak without one. Allowing `audio` turns reasoning off. See [[Chat#语音回复（Spoken Replies）\|Spoken Replies]]. | Text only |
+> | spring.ai.jinfer.chat.output-modalities | What a reply is made of. `text,audio` makes a model with a voice answer in speech with its transcript, and `audio` makes it speak without one. Allowing `audio` turns reasoning off. See [[Quixotic AI Jinfer (Community) Chat#语音回复（Spoken Replies）\|Spoken Replies]]. | Text only |
 > | spring.ai.jinfer.chat.speculation-depth | The number of draft tokens per verification step for speculative decoding, from `0` to `8`. `0` disables it. It has an effect only on a model with a draft head: Gemma 4 with a `speculation` companion, or a Qwen 3.5 GGUF that embeds an MTP head. | `0` |
 
 > [!tip] 提示
-> 所有以 `spring.ai.jinfer.chat` 为前缀的生成属性（例如采样属性、`max-tokens`、`thinking`、`timeout` 和 `output-modalities`），都可以在运行时通过为 `Prompt` 调用添加请求专属的[[Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
+> 所有以 `spring.ai.jinfer.chat` 为前缀的生成属性（例如采样属性、`max-tokens`、`thinking`、`timeout` 和 `output-modalities`），都可以在运行时通过为 `Prompt` 调用添加请求专属的[[Quixotic AI Jinfer (Community) Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
 
 > [!quote]- 英文原文
-> All generation properties prefixed with `spring.ai.jinfer.chat`, such as the sampling properties, `max-tokens`, `thinking`, `timeout` and `output-modalities`, can be overridden at runtime by adding request-specific [[Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
+> All generation properties prefixed with `spring.ai.jinfer.chat`, such as the sampling properties, `max-tokens`, `thinking`, `timeout` and `output-modalities`, can be overridden at runtime by adding request-specific [[Quixotic AI Jinfer (Community) Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
 
 最小配置如下所示：
 
@@ -379,9 +379,9 @@ Spring 会创建 `JinferChatModel` bean，并在应用程序关闭时将其关�
 | `maxReasoningTokens` | 推理 token 的最大数量。`-1` 取消限制。 |
 | `reasoningCutoffMessage` | 达到推理限制时插入的文本。 |
 | `timeout` | 生成的时间上限。 |
-| `outputSchema` | 回复必须符合的 JSON schema。jinfer 在采样 token 时会强制执行该约束。请参阅[[Chat#结构化输出（Structured Output）\|结构化输出]]。 |
+| `outputSchema` | 回复必须符合的 JSON schema。jinfer 在采样 token 时会强制执行该约束。请参阅[[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）\|结构化输出]]。 |
 | `grammar` | 回复必须符合的原始 [GBNF 语法](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)。它不能与 `outputSchema` 同时使用。 |
-| `outputModalities` | 回复可以包含的模态，由 `Modality.TEXT` 和 `Modality.AUDIO` 指定。请参阅[[Chat#语音回复（Spoken Replies）\|语音回复]]。 |
+| `outputModalities` | 回复可以包含的模态，由 `Modality.TEXT` 和 `Modality.AUDIO` 指定。请参阅[[Quixotic AI Jinfer (Community) Chat#语音回复（Spoken Replies）\|语音回复]]。 |
 
 > [!quote]- 英文原文
 > | Option | Description |
@@ -394,9 +394,9 @@ Spring 会创建 `JinferChatModel` bean，并在应用程序关闭时将其关�
 > | `maxReasoningTokens` | The maximum number of reasoning tokens. `-1` removes the limit. |
 > | `reasoningCutoffMessage` | The text inserted when the reasoning limit is reached. |
 > | `timeout` | The generation time limit. |
-> | `outputSchema` | A JSON schema the reply must conform to. jinfer enforces it while sampling tokens. See [[Chat#结构化输出（Structured Output）\|Structured Output]]. |
+> | `outputSchema` | A JSON schema the reply must conform to. jinfer enforces it while sampling tokens. See [[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）\|Structured Output]]. |
 > | `grammar` | A raw [GBNF grammar](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md) the reply must conform to. It cannot be combined with `outputSchema`. |
-> | `outputModalities` | What the reply may be made of, as `Modality.TEXT` and `Modality.AUDIO`. See [[Chat#语音回复（Spoken Replies）\|Spoken Replies]]. |
+> | `outputModalities` | What the reply may be made of, as `Modality.TEXT` and `Modality.AUDIO`. See [[Quixotic AI Jinfer (Community) Chat#语音回复（Spoken Replies）\|Spoken Replies]]. |
 
 ```java
 ChatResponse response = chatModel.call(
@@ -515,7 +515,7 @@ String answer = ChatClient.create(chatModel)
 
 - 在流式输出中，推理会以 `ReasoningPart` 数据块的形式到达，并与文本数据块分开，因此 `ChatClient` 和 `MessageAggregator` 会将其排除在内容之外。
 
-- 原生用量信息会报告有多少补全 token 花在了推理上。请参阅[[Chat#用量与响应元数据（Usage and Response Metadata）|用量与响应元数据]]。
+- 原生用量信息会报告有多少补全 token 花在了推理上。请参阅[[Quixotic AI Jinfer (Community) Chat#用量与响应元数据（Usage and Response Metadata）|用量与响应元数据]]。
 
 > [!quote]- 英文原文
 > For models that reason before answering, such as Qwen 3.5, gpt-oss and Nemotron-H, jinfer keeps the reasoning separate from the answer:
@@ -524,7 +524,7 @@ String answer = ChatClient.create(chatModel)
 >
 > - In a stream, the reasoning arrives as `ReasoningPart` chunks, separate from the text chunks, so `ChatClient` and `MessageAggregator` keep it out of the content.
 >
-> - The native usage reports how many completion tokens were spent on reasoning. See [[Chat#用量与响应元数据（Usage and Response Metadata）|Usage and Response Metadata]].
+> - The native usage reports how many completion tokens were spent on reasoning. See [[Quixotic AI Jinfer (Community) Chat#用量与响应元数据（Usage and Response Metadata）|Usage and Response Metadata]].
 
 ```java
 ChatResponse response = chatModel.call(new Prompt("How many r's are in strawberry?",
@@ -784,10 +784,10 @@ spring:
 
 ## 示例控制器（Sample Controller）
 
-[创建](https://start.spring.io/)一个使用 Java 25 和 Spring Boot 4.2 的新 Spring Boot 项目，添加[[Chat#自动配置（Auto-configuration）|自动配置]]中所述的依赖，传入 [[Chat#JVM 选项（JVM Options）|JVM 选项]]中所述的标志，并按照[[Chat#聊天属性（Chat Properties）|聊天属性]]的说明在 `application.yaml` 中配置模型。
+[创建](https://start.spring.io/)一个使用 Java 25 和 Spring Boot 4.2 的新 Spring Boot 项目，添加[[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|自动配置]]中所述的依赖，传入 [[Quixotic AI Jinfer (Community) Chat#JVM 选项（JVM Options）|JVM 选项]]中所述的标志，并按照[[Quixotic AI Jinfer (Community) Chat#聊天属性（Chat Properties）|聊天属性]]的说明在 `application.yaml` 中配置模型。
 
 > [!quote]- 英文原文
-> [Create](https://start.spring.io/) a new Spring Boot project with Java 25 and Spring Boot 4.2, add the dependencies described in [[Chat#自动配置（Auto-configuration）|Auto-configuration]], pass the flags described in [[Chat#JVM 选项（JVM Options）|JVM Options]], and configure the model in `application.yaml` as shown in [[Chat#聊天属性（Chat Properties）|Chat Properties]].
+> [Create](https://start.spring.io/) a new Spring Boot project with Java 25 and Spring Boot 4.2, add the dependencies described in [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Auto-configuration]], pass the flags described in [[Quixotic AI Jinfer (Community) Chat#JVM 选项（JVM Options）|JVM Options]], and configure the model in `application.yaml` as shown in [[Quixotic AI Jinfer (Community) Chat#聊天属性（Chat Properties）|Chat Properties]].
 
 ```java
 @RestController
@@ -840,10 +840,10 @@ dependencies {
 }
 ```
 
-保留[[Chat#自动配置（Auto-configuration）|自动配置]]中所述的各个 BOM 和模型系列依赖。
+保留[[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|自动配置]]中所述的各个 BOM 和模型系列依赖。
 
 > [!quote]- 英文原文
-> Keep the BOMs and the model family dependencies described in [[Chat#自动配置（Auto-configuration）|Auto-configuration]].
+> Keep the BOMs and the model family dependencies described in [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Auto-configuration]].
 
 ```java
 try (var chatModel = JinferChatModel.builder()
@@ -868,13 +868,13 @@ try (var chatModel = JinferChatModel.builder()
 
 ## 相关页面（Related Pages）
 
-- [[Embeddings|Quixotic AI 嵌入与重排序]]
+- [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI 嵌入与重排序]]
 
-- [[Decision|Quixotic AI 决策模型]]
+- [[Quixotic AI Jinfer (Community) Decision|Quixotic AI 决策模型]]
 
-- [[Text to Speech|Quixotic AI 文本转语音]]
+- [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI 文本转语音]]
 
-- [[Transcription|Quixotic AI 转录]]
+- [[Quixotic AI Jinfer (Community) Transcription|Quixotic AI 转录]]
 
 - [[Chat Models|聊天模型 API]]
 
@@ -883,13 +883,13 @@ try (var chatModel = JinferChatModel.builder()
 - [示例：自优化 advisor 中受语法约束的本地评审器](https://github.com/qxoticai/qxotic/tree/main/jinfer/jinfer-example-judge-advisor)
 
 > [!quote]- 英文原文
-> - [[Embeddings|Quixotic AI Embeddings and Reranking]]
+> - [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI Embeddings and Reranking]]
 >
-> - [[Decision|Quixotic AI Decision Models]]
+> - [[Quixotic AI Jinfer (Community) Decision|Quixotic AI Decision Models]]
 >
-> - [[Text to Speech|Quixotic AI Text-to-Speech]]
+> - [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI Text-to-Speech]]
 >
-> - [[Transcription|Quixotic AI Transcriptions]]
+> - [[Quixotic AI Jinfer (Community) Transcription|Quixotic AI Transcriptions]]
 >
 > - [[Chat Models|Chat Model API]]
 >

@@ -153,35 +153,35 @@ String response = ChatClient.create(chatModel).prompt()
 
 Spring AI 为以下聊天模型提供多模态支持：
 
-- [[Chat#多模态支持（Multi-Modal Support）|Anthropic Claude]]
+- [[Anthropic Chat#多模态支持（Multi-Modal Support）|Anthropic Claude]]
 
 - [[Converse (Chat)#多模态（Multimodal）|AWS Bedrock Converse]]
 
-- [[Chat#多模态（Multimodal）|Mistral AI（例如 Mistral Pixtral 模型）]]
+- [[Mistral AI Chat#多模态（Multimodal）|Mistral AI（例如 Mistral Pixtral 模型）]]
 
-- [[Chat#多模态（Multimodal）|Ollama（例如 LLaVA、BakLLaVA、Llama 模型）]]
+- [[Ollama Chat#多模态（Multimodal）|Ollama（例如 LLaVA、BakLLaVA、Llama 模型）]]
 
-- [[Chat#多模态（Multimodal）|OpenAI（例如 GPT 模型）]]
+- [[OpenAI Chat#多模态（Multimodal）|OpenAI（例如 GPT 模型）]]
 
-- [[Chat#多模态（Multimodal）|Google Gemini]]
+- [[Google GenAI Chat#多模态（Multimodal）|Google Gemini]]
 
-- [[Chat#多模态（Multimodal）|Quixotic AI Jinfer（例如 Gemma 4、LFM2.5-VL、LFM3-Omni、Qwen 3.5 模型）]]
+- [[Quixotic AI Jinfer (Community) Chat#多模态（Multimodal）|Quixotic AI Jinfer（例如 Gemma 4、LFM2.5-VL、LFM3-Omni、Qwen 3.5 模型）]]
 
 > [!quote]- 英文原文
 > Spring AI provides multimodal support for the following chat models:
 >
-> - [[Chat#多模态支持（Multi-Modal Support）|Anthropic Claude]]
+> - [[Anthropic Chat#多模态支持（Multi-Modal Support）|Anthropic Claude]]
 >
 > - [[Converse (Chat)#多模态（Multimodal）|AWS Bedrock Converse]]
 >
-> - [[Chat#多模态（Multimodal）|Mistral AI (e.g. Mistral Pixtral models)]]
+> - [[Mistral AI Chat#多模态（Multimodal）|Mistral AI (e.g. Mistral Pixtral models)]]
 >
-> - [[Chat#多模态（Multimodal）|Ollama (e.g. LLaVA, BakLLaVA, Llama models)]]
+> - [[Ollama Chat#多模态（Multimodal）|Ollama (e.g. LLaVA, BakLLaVA, Llama models)]]
 >
-> - [[Chat#多模态（Multimodal）|OpenAI (e.g. GPT models)]]
+> - [[OpenAI Chat#多模态（Multimodal）|OpenAI (e.g. GPT models)]]
 >
-> - [[Chat#多模态（Multimodal）|Google Gemini]]
+> - [[Google GenAI Chat#多模态（Multimodal）|Google Gemini]]
 >
-> - [[Chat#多模态（Multimodal）|Quixotic AI Jinfer (e.g. Gemma 4, LFM2.5-VL, LFM3-Omni, Qwen 3.5 models)]]
+> - [[Quixotic AI Jinfer (Community) Chat#多模态（Multimodal）|Quixotic AI Jinfer (e.g. Gemma 4, LFM2.5-VL, LFM3-Omni, Qwen 3.5 models)]]
 
 **来源**：[Multimodality API](https://docs.spring.io/spring-ai/reference/multimodality.html) · Spring AI 2.1.1 · 译于 2026-12-20

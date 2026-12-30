@@ -32,7 +32,7 @@ Spring AI 的重试支持由 Spring Framework 的 `RetryTemplate`（`org.springf
 
 - [[Ollama]] 聊天。
 
-- [[Text Embeddings|Google Vertex AI]] 文本嵌入。
+- [[Google Vertex AI Text Embeddings|Google Vertex AI]] 文本嵌入。
 
 > [!quote]- 英文原文
 > The retry support of Spring AI is a Spring Framework `RetryTemplate` (`org.springframework.core.retry.RetryTemplate`) together with a `ResponseErrorHandler` that turns HTTP error responses into exceptions. The following integrations use it, and the `spring.ai.retry` properties apply to them:
@@ -47,7 +47,7 @@ Spring AI 的重试支持由 Spring Framework 的 `RetryTemplate`（`org.springf
 >
 > - [[Ollama]] chat.
 >
-> - [[Text Embeddings|Google Vertex AI]] text embeddings.
+> - [[Google Vertex AI Text Embeddings|Google Vertex AI]] text embeddings.
 
 Google GenAI 和 Google Vertex AI 集成通过 Google SDK 调用提供方，因此它们只使用 `RetryTemplate`，不使用 `ResponseErrorHandler`。`RetryTemplate` 只重试[[Retry#异常（Exceptions）|异常]]下列出的异常，而这些集成不会把 Google SDK 的错误转换成这些异常，所以 `RetryTemplate` 不会重试失败的 Google SDK 调用。下面关于 HTTP 状态码的属性只适用于通过 Spring 的 `RestClient` 或 `WebClient` 调用提供方的集成：DeepSeek、ElevenLabs、Mistral AI 和 Ollama。
 

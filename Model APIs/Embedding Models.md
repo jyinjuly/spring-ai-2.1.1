@@ -243,9 +243,9 @@ public class Embedding implements ModelResult<float[]> {
 
 ## 可用的实现（Available Implementations）
 
-[[Model Providers|模型提供方]] 页面列出了实现了嵌入模型的提供方。其中一些无需托管服务即可运行：[[Transformers (ONNX)]] 和社区维护的 [[Embeddings|Quixotic AI Jinfer]] 在 JVM 内部计算嵌入，而 [[Embeddings|Ollama]] 则可在你自己的机器上运行。
+[[Model Providers|模型提供方]] 页面列出了实现了嵌入模型的提供方。其中一些无需托管服务即可运行：[[Transformers (ONNX)]] 和社区维护的 [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI Jinfer]] 在 JVM 内部计算嵌入，而 [[Ollama Embeddings|Ollama]] 则可在你自己的机器上运行。
 
 > [!quote]- 英文原文
-> The [[Model Providers]] page lists the providers that implement an embedding model. Some of them run without a hosted service: [[Transformers (ONNX)]] and the community-maintained [[Embeddings|Quixotic AI Jinfer]] compute embeddings inside the JVM, and [[Embeddings|Ollama]] on your own machine.
+> The [[Model Providers]] page lists the providers that implement an embedding model. Some of them run without a hosted service: [[Transformers (ONNX)]] and the community-maintained [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI Jinfer]] compute embeddings inside the JVM, and [[Ollama Embeddings|Ollama]] on your own machine.
 
 **来源**：[Embeddings Model API](https://docs.spring.io/spring-ai/reference/models/embeddings.html) · Spring AI 2.1.1 · 译于 2026-12-20

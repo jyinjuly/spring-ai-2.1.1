@@ -19,10 +19,10 @@ translated_at: 2026-12-20
 > With [Ollama](https://ollama.ai/) you can run various Large Language Models (LLMs) locally and generate text from them. Spring AI supports the Ollama chat completion capabilities with the `OllamaChatModel` API.
 
 > [!tip] 提示
-> Ollama 也提供兼容 OpenAI API 的端点。[[Chat#OpenAI API 兼容性（OpenAI API Compatibility）|OpenAI API 兼容性]] 一节介绍了如何使用 [[Chat|Spring AI OpenAI]] 连接 Ollama 服务器。
+> Ollama 也提供兼容 OpenAI API 的端点。[[Ollama Chat#OpenAI API 兼容性（OpenAI API Compatibility）|OpenAI API 兼容性]] 一节介绍了如何使用 [[OpenAI Chat|Spring AI OpenAI]] 连接 Ollama 服务器。
 
 > [!quote]- 英文原文
-> Ollama offers an OpenAI API compatible endpoint as well. The [[Chat#OpenAI API 兼容性（OpenAI API Compatibility）|OpenAI API compatibility]] section explains how to use the [[Chat|Spring AI OpenAI]] to connect to an Ollama server.
+> Ollama offers an OpenAI API compatible endpoint as well. The [[Ollama Chat#OpenAI API 兼容性（OpenAI API Compatibility）|OpenAI API compatibility]] section explains how to use the [[OpenAI Chat|Spring AI OpenAI]] to connect to an Ollama server.
 
 ## 先决条件（Prerequisites）
 
@@ -57,10 +57,10 @@ ollama pull <model-name>
 ollama pull hf.co/<username>/<model-repository>
 ```
 
-或者，你可以启用自动下载任意所需模型的选项：[[Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
+或者，你可以启用自动下载任意所需模型的选项：[[Ollama Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
 
 > [!quote]- 英文原文
-> Alternatively, you can enable the option to download automatically any needed model: [[Chat#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
+> Alternatively, you can enable the option to download automatically any needed model: [[Ollama Chat#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
 
 ## 自动配置（Auto-configuration）
 
@@ -108,7 +108,7 @@ dependencies {
 > | --- | --- | --- |
 > | spring.ai.ollama.base-url | Base URL where Ollama API server is running. | `http://localhost:11434` |
 
-以下是用于初始化 Ollama 集成和[[Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]的属性。
+以下是用于初始化 Ollama 集成和[[Ollama Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]的属性。
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
@@ -119,7 +119,7 @@ dependencies {
 | spring.ai.ollama.init.chat.additional-models | 除通过默认属性配置的模型之外，还要初始化的其他模型。 | `[]` |
 
 > [!quote]- 英文原文
-> Here are the properties for initializing the Ollama integration and [[Chat#自动拉取模型（Auto-pulling Models）|auto-pulling models]].
+> Here are the properties for initializing the Ollama integration and [[Ollama Chat#自动拉取模型（Auto-pulling Models）|auto-pulling models]].
 >
 > | Property | Description | Default |
 > | --- | --- | --- |
@@ -160,7 +160,7 @@ dependencies {
 | --- | --- | --- |
 | spring.ai.model.chat | 启用 Ollama 聊天模型。 | ollama |
 | spring.ai.ollama.chat.model | 要使用的[受支持模型](https://github.com/ollama/ollama?tab=readme-ov-file#model-library)的名称。 | mistral |
-| spring.ai.ollama.chat.format | 返回响应的格式。接受 `"json"`（任意 JSON 结构）或 JSON Schema 对象（强制结构）。详情请参阅[[Chat#结构化输出（Structured Outputs）\|结构化输出]]。 | - |
+| spring.ai.ollama.chat.format | 返回响应的格式。接受 `"json"`（任意 JSON 结构）或 JSON Schema 对象（强制结构）。详情请参阅[[Ollama Chat#结构化输出（Structured Outputs）\|结构化输出]]。 | - |
 | spring.ai.ollama.chat.keep_alive | 控制请求结束后模型在内存中保持加载状态的时长 | 5m |
 | spring.ai.ollama.chat.think | 控制模型是否在给出最终答案之前输出其推理过程。 | - |
 
@@ -171,7 +171,7 @@ dependencies {
 > | --- | --- | --- |
 > | spring.ai.model.chat | Enable Ollama chat model. | ollama |
 > | spring.ai.ollama.chat.model | The name of the [supported model](https://github.com/ollama/ollama?tab=readme-ov-file#model-library) to use. | mistral |
-> | spring.ai.ollama.chat.format | The format to return a response in. Accepts either `"json"` (any JSON structure) or a JSON Schema object (enforced structure). See [[Chat#结构化输出（Structured Outputs）\|Structured Outputs]] for details. | - |
+> | spring.ai.ollama.chat.format | The format to return a response in. Accepts either `"json"` (any JSON structure) or a JSON Schema object (enforced structure). See [[Ollama Chat#结构化输出（Structured Outputs）\|Structured Outputs]] for details. | - |
 > | spring.ai.ollama.chat.keep_alive | Controls how long the model will stay loaded into memory following the request | 5m |
 > | spring.ai.ollama.chat.think | Controls whether models emit their reasoning trace before the final answer. | - |
 
@@ -248,10 +248,10 @@ dependencies {
 > | spring.ai.ollama.chat.stop | Sets the stop sequences to use. When this pattern is encountered the LLM will stop generating text and return. Multiple stop patterns may be set by specifying multiple separate stop parameters in a modelfile. | - |
 
 > [!tip] 提示
-> 所有以 `spring.ai.ollama.chat` 为前缀的属性，都可以在运行时通过向 `Prompt` 调用添加请求特定的[[Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
+> 所有以 `spring.ai.ollama.chat` 为前缀的属性，都可以在运行时通过向 `Prompt` 调用添加请求特定的[[Ollama Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
 
 > [!quote]- 英文原文
-> All properties prefixed with `spring.ai.ollama.chat` can be overridden at runtime by adding request-specific [[Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
+> All properties prefixed with `spring.ai.ollama.chat` can be overridden at runtime by adding request-specific [[Ollama Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
 
 ## 运行时选项（Runtime Options）
 
@@ -860,10 +860,10 @@ Spring AI 提供两种配置结构化输出的方法：
 
 ## OpenAI API 兼容性（OpenAI API Compatibility）
 
-Ollama 兼容 OpenAI API，你可以使用 [[Chat|Spring AI OpenAI]] 客户端与 Ollama 通信并使用工具。为此，你需要将 OpenAI 的基础 URL 配置为你的 Ollama 实例：`spring.ai.openai.chat.base-url=http://localhost:11434/v1`，并选择所提供的某个 Ollama 模型：`spring.ai.openai.chat.model=mistral`。
+Ollama 兼容 OpenAI API，你可以使用 [[OpenAI Chat|Spring AI OpenAI]] 客户端与 Ollama 通信并使用工具。为此，你需要将 OpenAI 的基础 URL 配置为你的 Ollama 实例：`spring.ai.openai.chat.base-url=http://localhost:11434/v1`，并选择所提供的某个 Ollama 模型：`spring.ai.openai.chat.model=mistral`。
 
 > [!quote]- 英文原文
-> Ollama is OpenAI API-compatible and you can use the [[Chat|Spring AI OpenAI]] client to talk to Ollama and use tools. For this, you need to configure the OpenAI base URL to your Ollama instance: `spring.ai.openai.chat.base-url=http://localhost:11434/v1` and select one of the provided Ollama models: `spring.ai.openai.chat.model=mistral`.
+> Ollama is OpenAI API-compatible and you can use the [[OpenAI Chat|Spring AI OpenAI]] client to talk to Ollama and use tools. For this, you need to configure the OpenAI base URL to your Ollama instance: `spring.ai.openai.chat.base-url=http://localhost:11434/v1` and select one of the provided Ollama models: `spring.ai.openai.chat.model=mistral`.
 
 > [!tip] 提示
 > 在将 OpenAI 客户端与 Ollama 一起使用时，你可以通过 [[OpenAI-Compatible Endpoints|`extraBody` 选项]] 传递 Ollama 特有的参数（例如 `top_k`、`repeat_penalty`、`num_predict`）。这样，你在使用 OpenAI 客户端的同时也能充分利用 Ollama 的全部能力。
@@ -883,10 +883,10 @@ Ollama 的 OpenAI 兼容端点支持为具备思考能力的模型（例如 `qwe
 > Ollama’s OpenAI-compatible endpoint supports the `reasoning_content` field for thinking-capable models (such as `qwen3:*-thinking`, `deepseek-r1`, `deepseek-v3.1`). When using the Spring AI OpenAI client with Ollama, the model’s reasoning process is automatically captured as the `ReasoningPart`s of the assistant message, `getOutput().getReasoning()`.
 
 > [!note] 说明
-> 这是使用 Ollama 原生思考模式 API 的一种替代方案（记录于上文[[Chat#思考模式（推理）（Thinking Mode (Reasoning)）|思考模式（推理）]]）。两种方式都适用于 Ollama 的思考模型，但 OpenAI 兼容端点使用的字段名是 `reasoning_content`，而不是 `thinking`。
+> 这是使用 Ollama 原生思考模式 API 的一种替代方案（记录于上文[[Ollama Chat#思考模式（推理）（Thinking Mode (Reasoning)）|思考模式（推理）]]）。两种方式都适用于 Ollama 的思考模型，但 OpenAI 兼容端点使用的字段名是 `reasoning_content`，而不是 `thinking`。
 
 > [!quote]- 英文原文
-> This is an alternative to using Ollama’s native thinking mode API (documented in [[Chat#思考模式（推理）（Thinking Mode (Reasoning)）|Thinking Mode (Reasoning)]] above). Both approaches work with Ollama’s thinking models, but the OpenAI-compatible endpoint uses the `reasoning_content` field name instead of `thinking`.
+> This is an alternative to using Ollama’s native thinking mode API (documented in [[Ollama Chat#思考模式（推理）（Thinking Mode (Reasoning)）|Thinking Mode (Reasoning)]] above). Both approaches work with Ollama’s thinking models, but the OpenAI-compatible endpoint uses the `reasoning_content` field name instead of `thinking`.
 
 下面是一个通过 OpenAI 客户端访问 Ollama 推理内容的示例：
 
@@ -941,10 +941,10 @@ System.out.println("Answer: " + answer);
 
 ## HuggingFace 模型（HuggingFace Models）
 
-Ollama 开箱即可访问所有 [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) 聊天模型。你可以按名称拉取其中任意一个模型：`ollama pull hf.co/<username>/<model-repository>`，或配置自动拉取策略：[[Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]：
+Ollama 开箱即可访问所有 [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) 聊天模型。你可以按名称拉取其中任意一个模型：`ollama pull hf.co/<username>/<model-repository>`，或配置自动拉取策略：[[Ollama Chat#自动拉取模型（Auto-pulling Models）|自动拉取模型]]：
 
 > [!quote]- 英文原文
-> Ollama can access, out of the box, all [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) Chat Models. You can pull any of these models by name: `ollama pull hf.co/<username>/<model-repository>` or configure the auto-pulling strategy: [[Chat#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]]:
+> Ollama can access, out of the box, all [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) Chat Models. You can pull any of these models by name: `ollama pull hf.co/<username>/<model-repository>` or configure the auto-pulling strategy: [[Ollama Chat#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]]:
 
 ```none
 spring.ai.ollama.chat.model=hf.co/bartowski/gemma-2-2b-it-GGUF
@@ -1020,10 +1020,10 @@ public class ChatController {
 
 ## 手动配置（Manual Configuration）
 
-如果你不想使用 Spring Boot 自动配置，可以在应用中手动配置 `OllamaChatModel`。[OllamaChatModel](https://github.com/spring-projects/spring-ai/blob/main/models/spring-ai-ollama/src/main/java/org/springframework/ai/ollama/OllamaChatModel.java) 实现了 `ChatModel` 和 `StreamingChatModel`，并使用[[Chat#底层 OllamaApi 客户端（Low-level OllamaApi Client）|底层 OllamaApi 客户端]]连接 Ollama 服务。
+如果你不想使用 Spring Boot 自动配置，可以在应用中手动配置 `OllamaChatModel`。[OllamaChatModel](https://github.com/spring-projects/spring-ai/blob/main/models/spring-ai-ollama/src/main/java/org/springframework/ai/ollama/OllamaChatModel.java) 实现了 `ChatModel` 和 `StreamingChatModel`，并使用[[Ollama Chat#底层 OllamaApi 客户端（Low-level OllamaApi Client）|底层 OllamaApi 客户端]]连接 Ollama 服务。
 
 > [!quote]- 英文原文
-> If you don’t want to use the Spring Boot auto-configuration, you can manually configure the `OllamaChatModel` in your application. The [OllamaChatModel](https://github.com/spring-projects/spring-ai/blob/main/models/spring-ai-ollama/src/main/java/org/springframework/ai/ollama/OllamaChatModel.java) implements the `ChatModel` and `StreamingChatModel` and uses the [[Chat#底层 OllamaApi 客户端（Low-level OllamaApi Client）|Low-level OllamaApi Client]] to connect to the Ollama service.
+> If you don’t want to use the Spring Boot auto-configuration, you can manually configure the `OllamaChatModel` in your application. The [OllamaChatModel](https://github.com/spring-projects/spring-ai/blob/main/models/spring-ai-ollama/src/main/java/org/springframework/ai/ollama/OllamaChatModel.java) implements the `ChatModel` and `StreamingChatModel` and uses the [[Ollama Chat#底层 OllamaApi 客户端（Low-level OllamaApi Client）|Low-level OllamaApi Client]] to connect to the Ollama service.
 
 要使用它，请将 `spring-ai-ollama` 依赖添加到项目的 Maven `pom.xml` 或 Gradle `build.gradle` 构建文件中：
 
@@ -1054,10 +1054,10 @@ dependencies {
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
 > [!tip] 提示
-> `spring-ai-ollama` 依赖还提供了对 `OllamaEmbeddingModel` 的访问。有关 `OllamaEmbeddingModel` 的更多信息，请参阅 [[Embeddings|Ollama 嵌入模型]] 一节。
+> `spring-ai-ollama` 依赖还提供了对 `OllamaEmbeddingModel` 的访问。有关 `OllamaEmbeddingModel` 的更多信息，请参阅 [[Ollama Embeddings|Ollama 嵌入模型]] 一节。
 
 > [!quote]- 英文原文
-> The `spring-ai-ollama` dependency provides access also to the `OllamaEmbeddingModel`. For more information about the `OllamaEmbeddingModel` refer to the [[Embeddings|Ollama Embedding Model]] section.
+> The `spring-ai-ollama` dependency provides access also to the `OllamaEmbeddingModel`. For more information about the `OllamaEmbeddingModel` refer to the [[Ollama Embeddings|Ollama Embedding Model]] section.
 
 接下来，创建一个 `OllamaChatModel` 实例，并用它发送文本生成请求：
 

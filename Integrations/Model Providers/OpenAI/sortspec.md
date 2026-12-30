@@ -1,12 +1,12 @@
 ---
 sorting-spec: |-
-  Chat
+  OpenAI Chat
   Responses API
-  Embeddings
-  Image Generation
-  Text to Speech
-  Transcription
-  Moderation
-  Decision
+  OpenAI Embeddings
+  OpenAI Image Generation
+  OpenAI Text to Speech
+  OpenAI Transcription
+  OpenAI Moderation
+  OpenAI Decision
   Azure and Microsoft Foundry
 ---

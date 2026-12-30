@@ -33,11 +33,11 @@ translated_at: 2026-12-20
 
 | 模型类型 | 涵盖内容 |
 | --- | --- |
-| [[Chat]] | 在 CPU 或 GPU 上进行聊天和流式输出、工具调用、推理（思考）控制、从 Hugging Face 下载模型，以及设备内存预检。 |
+| [[jitLLM (Community) Chat]] | 在 CPU 或 GPU 上进行聊天和流式输出、工具调用、推理（思考）控制、从 Hugging Face 下载模型，以及设备内存预检。 |
 
 > [!quote]- 英文原文
 > | Model type | What it covers |
 > | --- | --- |
-> | [[Chat]] | Chat and streaming on the CPU or a GPU, tool calling, reasoning (thinking) control, model download from Hugging Face, and a device memory preflight. |
+> | [[jitLLM (Community) Chat]] | Chat and streaming on the CPU or a GPU, tool calling, reasoning (thinking) control, model download from Hugging Face, and a device memory preflight. |
 
 **来源**：[jitLLM](https://docs.spring.io/spring-ai/reference/integrations/models/jitllm/index.html) · Spring AI 2.1.1 · 译于 2026-12-20

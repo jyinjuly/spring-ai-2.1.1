@@ -27,12 +27,12 @@ translated_at: 2026-12-20
 
 ## 先决条件（Prerequisites）
 
-- 与 [[Chat#前置条件（Prerequisites）|Quixotic AI 聊天]] 具有相同的 Java 25、JVM 标志和 Spring Boot 要求。
+- 与 [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI 聊天]] 具有相同的 Java 25、JVM 标志和 Spring Boot 要求。
 
 - classpath 中要有一种转写模型系列。[NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) 模型由 `jinfer-parakeet` 提供。
 
 > [!quote]- 英文原文
-> - The same Java 25, JVM flags and Spring Boot requirements as [[Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
+> - The same Java 25, JVM flags and Spring Boot requirements as [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
 >
 > - A transcription model family on the classpath. [NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) models are provided by `jinfer-parakeet`.
 
@@ -43,10 +43,10 @@ translated_at: 2026-12-20
 
 ## 自动配置（Auto-configuration）
 
-添加 jinfer 的 Spring Boot starter 和 Parakeet 模型系列。请按 [[Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]] 中所示导入两个 BOM。
+添加 jinfer 的 Spring Boot starter 和 Parakeet 模型系列。请按 [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]] 中所示导入两个 BOM。
 
 > [!quote]- 英文原文
-> Add the jinfer Spring Boot starter and the Parakeet model family. Import both BOMs as shown in [[Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
+> Add the jinfer Spring Boot starter and the Parakeet model family. Import both BOMs as shown in [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
 
 **Maven**
 
@@ -79,12 +79,12 @@ dependencies {
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
-| `spring.ai.jinfer.transcription.model` | 本地 GGUF 路径，或用于转写模型的[[Chat#模型引用（Model References）\|模型引用]]。设置该属性即会创建 bean。 | - |
+| `spring.ai.jinfer.transcription.model` | 本地 GGUF 路径，或用于转写模型的[[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）\|模型引用]]。设置该属性即会创建 bean。 | - |
 
 > [!quote]- 英文原文
 > | Property | Description | Default |
 > | --- | --- | --- |
-> | `spring.ai.jinfer.transcription.model` | A local GGUF path or a [[Chat#模型引用（Model References）\|Model References]] for a transcription model. Setting it creates the bean. | - |
+> | `spring.ai.jinfer.transcription.model` | A local GGUF path or a [[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）\|Model References]] for a transcription model. Setting it creates the bean. | - |
 
 ```yaml
 spring:
@@ -161,17 +161,17 @@ try (var transcriber = JinferTranscriptionModel.builder()
 
 ## 相关页面（Related Pages）
 
-- [[Chat|Quixotic AI 聊天]]
+- [[Quixotic AI Jinfer (Community) Chat|Quixotic AI 聊天]]
 
-- [[Text to Speech|Quixotic AI 文本转语音]]
+- [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI 文本转语音]]
 
-- [[Transcription|转写 API]]
+- [[Audio Models Transcription|转写 API]]
 
 > [!quote]- 英文原文
-> - [[Chat|Quixotic AI Chat]]
+> - [[Quixotic AI Jinfer (Community) Chat|Quixotic AI Chat]]
 >
-> - [[Text to Speech|Quixotic AI Text-to-Speech]]
+> - [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI Text-to-Speech]]
 >
-> - [[Transcription|Transcription API]]
+> - [[Audio Models Transcription|Transcription API]]
 
 **来源**：[Quixotic AI Transcriptions](https://docs.spring.io/spring-ai/reference/integrations/models/jinfer/transcription.html) · Spring AI 2.1.1 · 译于 2026-12-20

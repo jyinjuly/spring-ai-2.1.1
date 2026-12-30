@@ -20,24 +20,24 @@ translated_at: 2026-12-20
 
 请根据所需的模型类型，使用相应的 OpenAI 页面：
 
-- [[Chat|OpenAI 聊天]]
+- [[OpenAI Chat|OpenAI 聊天]]
 
-- [[Embeddings|OpenAI 嵌入]]
+- [[OpenAI Embeddings|OpenAI 嵌入]]
 
-- [[Image Generation|OpenAI 图像生成]]
+- [[OpenAI Image Generation|OpenAI 图像生成]]
 
-- [[Transcription|OpenAI 转写]]
+- [[OpenAI Transcription|OpenAI 转写]]
 
 > [!quote]- 英文原文
 > Use the OpenAI page for the model type you need:
 >
-> - [[Chat|OpenAI Chat]]
+> - [[OpenAI Chat|OpenAI Chat]]
 >
-> - [[Embeddings|OpenAI Embeddings]]
+> - [[OpenAI Embeddings|OpenAI Embeddings]]
 >
-> - [[Image Generation|OpenAI Image Generation]]
+> - [[OpenAI Image Generation|OpenAI Image Generation]]
 >
-> - [[Transcription|OpenAI Transcription]]
+> - [[OpenAI Transcription|OpenAI Transcription]]
 
 ## 自定义 Microsoft Entra 凭据（Custom Microsoft Entra Credentials）
 

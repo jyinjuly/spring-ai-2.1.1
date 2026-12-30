@@ -224,19 +224,19 @@ public class ImageGeneration implements ModelResult<Image> {
 
 `ImageModel` 实现由以下模型提供方提供：
 
-- [[Image Generation|OpenAI 图像生成]]
+- [[OpenAI Image Generation|OpenAI 图像生成]]
 
 - [[Stability AI|StabilityAI 图像生成]]
 
-- [[Image Generation|Google GenAI 图像生成]]
+- [[Google GenAI Image Generation|Google GenAI 图像生成]]
 
 > [!quote]- 英文原文
 > `ImageModel` implementations are provided for the following Model providers:
 >
-> - [[Image Generation|OpenAI Image Generation]]
+> - [[OpenAI Image Generation|OpenAI Image Generation]]
 >
 > - [[Stability AI|StabilityAI Image Generation]]
 >
-> - [[Image Generation|Google GenAI Image Generation]]
+> - [[Google GenAI Image Generation|Google GenAI Image Generation]]
 
 **来源**：[Image Model API](https://docs.spring.io/spring-ai/reference/models/image.html) · Spring AI 2.1.1 · 译于 2026-12-20

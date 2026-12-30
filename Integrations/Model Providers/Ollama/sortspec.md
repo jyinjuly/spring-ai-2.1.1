@@ -1,6 +1,6 @@
 ---
 sorting-spec: |-
-  Chat
-  Embeddings
-  Decision
+  Ollama Chat
+  Ollama Embeddings
+  Ollama Decision
 ---

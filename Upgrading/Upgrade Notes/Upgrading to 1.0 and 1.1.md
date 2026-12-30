@@ -137,14 +137,14 @@ OpenAI 的文本转语音实现已从特定于提供方的类迁移到共享接�
 
 - [[Text-to-Speech API Changes|OpenAI TTS 迁移指南]]
 
-- [[Text to Speech#编写与提供方无关的代码（Writing Provider-Agnostic Code）|编写与提供方无关的 TTS 代码]]
+- [[Audio Models Text to Speech#编写与提供方无关的代码（Writing Provider-Agnostic Code）|编写与提供方无关的 TTS 代码]]
 
 > [!quote]- 英文原文
 > For a comprehensive migration guide with detailed code examples, see:
 >
 > - [[Text-to-Speech API Changes|OpenAI TTS Migration Guide]]
 >
-> - [[Text to Speech#编写与提供方无关的代码（Writing Provider-Agnostic Code）|Writing Provider-Agnostic TTS Code]]
+> - [[Audio Models Text to Speech#编写与提供方无关的代码（Writing Provider-Agnostic Code）|Writing Provider-Agnostic TTS Code]]
 
 ## 升级到 1.0.0-SNAPSHOT（Upgrading to 1.0.0-SNAPSHOT）
 

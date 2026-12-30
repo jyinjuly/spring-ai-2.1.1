@@ -18,31 +18,31 @@ translated_at: 2026-12-20
 > [!quote]- 英文原文
 > The `spring-ai-openai` module integrates the OpenAI platform. Add the `spring-ai-starter-model-openai` starter to auto-configure it.
 
-所有 OpenAI 模型类型共享相同的连接属性：`spring.ai.openai.api-key` 和 `spring.ai.openai.base-url`。[[Chat|OpenAI Chat]] 介绍了如何获取 API 密钥以及如何管理它。
+所有 OpenAI 模型类型共享相同的连接属性：`spring.ai.openai.api-key` 和 `spring.ai.openai.base-url`。[[OpenAI Chat|OpenAI Chat]] 介绍了如何获取 API 密钥以及如何管理它。
 
 > [!quote]- 英文原文
-> All OpenAI model types share the same connection properties, `spring.ai.openai.api-key` and `spring.ai.openai.base-url`. [[Chat|OpenAI Chat]] describes how to obtain an API key and how to manage it.
+> All OpenAI model types share the same connection properties, `spring.ai.openai.api-key` and `spring.ai.openai.base-url`. [[OpenAI Chat|OpenAI Chat]] describes how to obtain an API key and how to manage it.
 
 | 模型类型 | 页面 |
 | --- | --- |
-| 聊天 | [[Chat]]，或 [[Responses API]] |
-| 嵌入 | [[Embeddings]] |
-| 图像 | [[Image Generation]] |
-| 文本转语音 | [[Text to Speech]] |
-| 转录 | [[Transcription]] |
-| 审核 | [[Moderation]] |
-| 决策 | [[Decision]] |
+| 聊天 | [[OpenAI Chat]]，或 [[Responses API]] |
+| 嵌入 | [[OpenAI Embeddings]] |
+| 图像 | [[OpenAI Image Generation]] |
+| 文本转语音 | [[OpenAI Text to Speech]] |
+| 转录 | [[OpenAI Transcription]] |
+| 审核 | [[OpenAI Moderation]] |
+| 决策 | [[OpenAI Decision]] |
 
 > [!quote]- 英文原文
 > | Model type | Page |
 > | --- | --- |
-> | Chat | [[Chat]], or the [[Responses API]] |
-> | Embedding | [[Embeddings]] |
-> | Image | [[Image Generation]] |
-> | Text to speech | [[Text to Speech]] |
-> | Transcription | [[Transcription]] |
-> | Moderation | [[Moderation]] |
-> | Decision | [[Decision]] |
+> | Chat | [[OpenAI Chat]], or the [[Responses API]] |
+> | Embedding | [[OpenAI Embeddings]] |
+> | Image | [[OpenAI Image Generation]] |
+> | Text to speech | [[OpenAI Text to Speech]] |
+> | Transcription | [[OpenAI Transcription]] |
+> | Moderation | [[OpenAI Moderation]] |
+> | Decision | [[OpenAI Decision]] |
 
 同一模块还可以连接：
 

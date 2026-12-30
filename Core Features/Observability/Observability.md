@@ -218,14 +218,14 @@ Spring AI 支持记录提示词和补全数据的日志，以帮助调试和排�
 >
 > 对于同步调用以及 Anthropic 的流式调用，`okhttp.requests` 跨度会正确地嵌套在 `gen_ai.client.operation` 跨度下。对于 OpenAI 的流式调用，HTTP 跨度会被记录，但**不会**以 Chat 模型跨度为父跨度——SDK 的异步流式路径在调用 Spring AI 的 HTTP 客户端之前会跳到 `ForkJoinPool.commonPool()` 上，从而在该边界丢失调用线程的观测上下文。
 >
-> 详情请参阅 [[Chat#可观测性（Observability）|OpenAI Chat 文档]] 和 [[Chat#可观测性（Observability）|Anthropic Chat 文档]]。
+> 详情请参阅 [[OpenAI Chat#可观测性（Observability）|OpenAI Chat 文档]] 和 [[Anthropic Chat#可观测性（Observability）|Anthropic Chat 文档]]。
 
 > [!quote]- 英文原文
 > Both the OpenAI and Anthropic chat models **do** emit HTTP-layer observations (chat-model layer + HTTP layer), with one limitation specific to OpenAI streaming calls. The HTTP-layer observation carries HTTP method, URI, status code, and propagates `traceparent` on the wire to downstream services (AI gateways, proxies, OpenAI-compatible inference servers).
 >
 > For synchronous calls, and for Anthropic streaming calls, the `okhttp.requests` span is correctly nested under the `gen_ai.client.operation` span. For OpenAI streaming calls, the HTTP span is recorded but is **not** parented under the chat-model span — the SDK’s async streaming path hops onto `ForkJoinPool.commonPool()` before invoking Spring AI’s HTTP client, dropping the calling thread’s observation context at that boundary.
 >
-> See the [[Chat#可观测性（Observability）|OpenAI chat docs]] and [[Chat#可观测性（Observability）|Anthropic chat docs]] for details.
+> See the [[OpenAI Chat#可观测性（Observability）|OpenAI chat docs]] and [[Anthropic Chat#可观测性（Observability）|Anthropic chat docs]] for details.
 
 `gen_ai.client.operation` 观测在调用 ChatModel 的 `call` 或 `stream` 方法时记录。它们衡量方法完成所花费的时间，并传播相关的追踪信息。
 

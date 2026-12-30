@@ -1,5 +1,5 @@
 ---
 sorting-spec: |-
-  Text Embeddings
+  Google Vertex AI Text Embeddings
   Multimodal Embeddings
 ---

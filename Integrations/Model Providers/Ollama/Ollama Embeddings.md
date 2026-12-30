@@ -56,10 +56,10 @@ ollama pull <model-name>
 ollama pull hf.co/<username>/<model-repository>
 ```
 
-或者，你可以启用自动下载任意所需模型的选项：[[Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
+或者，你可以启用自动下载任意所需模型的选项：[[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]。
 
 > [!quote]- 英文原文
-> Alternatively, you can enable the option to download automatically any needed model: [[Embeddings#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
+> Alternatively, you can enable the option to download automatically any needed model: [[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
 
 ## 自动配置（Auto-configuration）
 
@@ -107,7 +107,7 @@ dependencies {
 > | --- | --- | --- |
 > | spring.ai.ollama.base-url | Base URL where Ollama API server is running. | `http://localhost:11434` |
 
-以下是用于初始化 Ollama 集成以及[[Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]的属性：
+以下是用于初始化 Ollama 集成以及[[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]的属性：
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ dependencies {
 | spring.ai.ollama.init.embedding.additional-models | 除通过默认属性配置的模型外，还要初始化的其他模型。 | `[]` |
 
 > [!quote]- 英文原文
-> Here are the properties for initializing the Ollama integration and [[Embeddings#自动拉取模型（Auto-pulling Models）|auto-pulling models]].
+> Here are the properties for initializing the Ollama integration and [[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|auto-pulling models]].
 >
 > | Property | Description | Default |
 > | --- | --- | --- |
@@ -173,10 +173,10 @@ dependencies {
 > | spring.ai.ollama.embedding.truncate | Truncates the end of each input to fit within context length. Returns error if false and context length is exceeded. | true |
 
 > [!tip] 提示
-> 所有以 `spring.ai.ollama.embedding` 为前缀的属性，都可以在运行时通过为 `EmbeddingRequest` 调用添加特定于请求的[[Embeddings#运行时选项（Runtime Options）|运行时选项]]来覆盖。
+> 所有以 `spring.ai.ollama.embedding` 为前缀的属性，都可以在运行时通过为 `EmbeddingRequest` 调用添加特定于请求的[[Ollama Embeddings#运行时选项（Runtime Options）|运行时选项]]来覆盖。
 
 > [!quote]- 英文原文
-> All properties prefixed with `spring.ai.ollama.embedding` can be overridden at runtime by adding a request specific [[Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
+> All properties prefixed with `spring.ai.ollama.embedding` can be overridden at runtime by adding a request specific [[Ollama Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
 
 ## 运行时选项（Runtime Options）
 
@@ -311,10 +311,10 @@ spring:
 
 ## HuggingFace 模型（HuggingFace Models）
 
-Ollama 开箱即用地支持所有 [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) 嵌入模型。你可以按名称拉取其中任意模型：`ollama pull hf.co/<username>/<model-repository>`，或者配置自动拉取策略：[[Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]：
+Ollama 开箱即用地支持所有 [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) 嵌入模型。你可以按名称拉取其中任意模型：`ollama pull hf.co/<username>/<model-repository>`，或者配置自动拉取策略：[[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|自动拉取模型]]：
 
 > [!quote]- 英文原文
-> Ollama can access, out of the box, all [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) Embedding models. You can pull any of these models by name: `ollama pull hf.co/<username>/<model-repository>` or configure the auto-pulling strategy: [[Embeddings#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]]:
+> Ollama can access, out of the box, all [GGUF Hugging Face](https://huggingface.co/models?library=gguf&sort=trending) Embedding models. You can pull any of these models by name: `ollama pull hf.co/<username>/<model-repository>` or configure the auto-pulling strategy: [[Ollama Embeddings#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]]:
 
 ```none
 spring.ai.ollama.embedding.model=hf.co/mixedbread-ai/mxbai-embed-large-v1
@@ -387,10 +387,10 @@ dependencies {
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
 > [!note] 说明
-> `spring-ai-ollama` 依赖还提供了对 `OllamaChatModel` 的访问。有关 `OllamaChatModel` 的更多信息，请参阅 [[Chat|Ollama 聊天客户端]]一节。
+> `spring-ai-ollama` 依赖还提供了对 `OllamaChatModel` 的访问。有关 `OllamaChatModel` 的更多信息，请参阅 [[Ollama Chat|Ollama 聊天客户端]]一节。
 
 > [!quote]- 英文原文
-> The `spring-ai-ollama` dependency provides access also to the `OllamaChatModel`. For more information about the `OllamaChatModel` refer to the [[Chat|Ollama Chat Client]] section.
+> The `spring-ai-ollama` dependency provides access also to the `OllamaChatModel`. For more information about the `OllamaChatModel` refer to the [[Ollama Chat|Ollama Chat Client]] section.
 
 接下来，创建一个 `OllamaEmbeddingModel` 实例，并使用专门的 `chroma/all-minilm-l6-v2-f32` 嵌入模型计算两个输入文本的嵌入：
 

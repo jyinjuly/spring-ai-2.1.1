@@ -22,14 +22,14 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 
 - `JinferEmbeddingModel` 实现 Spring AI 的 `EmbeddingModel`。
 
-- `JinferDocumentPostProcessor` 实现 RAG 的 `DocumentPostProcessor`，并使用本地重排序模型对检索到的文档进行重排序。参见[[Embeddings#重排序（Reranking）|重排序]]。
+- `JinferDocumentPostProcessor` 实现 RAG 的 `DocumentPostProcessor`，并使用本地重排序模型对检索到的文档进行重排序。参见[[Quixotic AI Jinfer (Community) Embeddings#重排序（Reranking）|重排序]]。
 
 > [!quote]- 英文原文
 > Spring AI applications use jinfer through two classes:
 >
 > - `JinferEmbeddingModel` implements Spring AI’s `EmbeddingModel`.
 >
-> - `JinferDocumentPostProcessor` implements the RAG `DocumentPostProcessor` and reranks retrieved documents with a local reranker model. See [[Embeddings#重排序（Reranking）|Reranking]].
+> - `JinferDocumentPostProcessor` implements the RAG `DocumentPostProcessor` and reranks retrieved documents with a local reranker model. See [[Quixotic AI Jinfer (Community) Embeddings#重排序（Reranking）|Reranking]].
 
 > [!note] 说明
 > jinfer Spring AI 集成是由 Quixotic AI 项目维护的外部模块，不属于 Spring AI 仓库。其构件以 `com.qxotic` 组名发布到 Maven Central。
@@ -39,25 +39,25 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 
 ## 前置条件（Prerequisites）
 
-- 需要与 [[Chat#前置条件（Prerequisites）|Quixotic AI 聊天]]相同的 Java 25、JVM 参数和 Spring Boot 版本要求。
+- 需要与 [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI 聊天]]相同的 Java 25、JVM 参数和 Spring Boot 版本要求。
 
-- 类路径上需要一个嵌入或重排序模型系列，如[[Embeddings#受支持的模型（Supported Models）|受支持的模型]]中所列。
+- 类路径上需要一个嵌入或重排序模型系列，如[[Quixotic AI Jinfer (Community) Embeddings#受支持的模型（Supported Models）|受支持的模型]]中所列。
 
 > [!quote]- 英文原文
-> - The same Java 25, JVM flags and Spring Boot requirements as [[Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
+> - The same Java 25, JVM flags and Spring Boot requirements as [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
 >
-> - An embedding or reranking model family on the classpath, as listed in [[Embeddings#受支持的模型（Supported Models）|Supported Models]].
+> - An embedding or reranking model family on the classpath, as listed in [[Quixotic AI Jinfer (Community) Embeddings#受支持的模型（Supported Models）|Supported Models]].
 
-模型既可以配置为本地 `.gguf` 路径，也可以配置为[[Chat#模型引用（Model References）|模型引用]]，例如 `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`。模型引用会在应用程序启动时，或在你自行构建模型时下载，随后被缓存。
+模型既可以配置为本地 `.gguf` 路径，也可以配置为[[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）|模型引用]]，例如 `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`。模型引用会在应用程序启动时，或在你自行构建模型时下载，随后被缓存。
 
 > [!quote]- 英文原文
-> Models are configured as a local `.gguf` path or as a [[Chat#模型引用（Model References）|model reference]], such as `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`. A model reference is downloaded when the application starts, or when you build the model yourself, and then cached.
+> Models are configured as a local `.gguf` path or as a [[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）|model reference]], such as `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`. A model reference is downloaded when the application starts, or when you build the model yourself, and then cached.
 
 ### 受支持的模型（Supported Models）
 
 | 模型 | 构件 | 说明 |
 | --- | --- | --- |
-| [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | 文本，以及通过其 `media` 投影器处理的图像、音频和视频。参见[[Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。768 维，采用 Matryoshka 训练，可降至 128 维。 |
+| [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | 文本，以及通过其 `media` 投影器处理的图像、音频和视频。参见[[Quixotic AI Jinfer (Community) Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。768 维，采用 Matryoshka 训练，可降至 128 维。 |
 | [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF)（0.6B、4B、8B） | `jinfer-qwen3` | 采用 Matryoshka 训练：可针对每次请求减小输出维度。 |
 | [LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF) | `jinfer-lfm2` | 固定输出维度。 |
 | [Qwen3-Reranker](https://huggingface.co/mradermacher/Qwen3-Reranker-0.6B-GGUF) | `jinfer-qwen3` | 重排序器。分数是 `[0, 1]` 内的概率。 |
@@ -66,7 +66,7 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 > [!quote]- 英文原文
 > | Model | Artifact | Notes |
 > | --- | --- | --- |
-> | [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | Text, plus images, audio and video with its `media` projector. See [[Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. 768 dimensions, Matryoshka-trained down to 128. |
+> | [EmbeddingGemma 2](https://huggingface.co/unsloth/embeddinggemma-2-GGUF) | `jinfer-gemma-embedding2` | Text, plus images, audio and video with its `media` projector. See [[Quixotic AI Jinfer (Community) Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. 768 dimensions, Matryoshka-trained down to 128. |
 > | [Qwen3-Embedding](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF) (0.6B, 4B, 8B) | `jinfer-qwen3` | Matryoshka-trained: the output dimension can be reduced per request. |
 > | [LFM2.5-Embedding-350M](https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M-GGUF) | `jinfer-lfm2` | Fixed output dimension. |
 > | [Qwen3-Reranker](https://huggingface.co/mradermacher/Qwen3-Reranker-0.6B-GGUF) | `jinfer-qwen3` | Reranker. Scores are probabilities in `[0, 1]`. |
@@ -79,10 +79,10 @@ Spring AI 应用程序通过两个类来使用 jinfer：
 
 ## 自动配置（Auto-configuration）
 
-添加 jinfer Spring Boot starter 以及所需的模型系列。如 [[Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]]所示，导入两个 BOM。
+添加 jinfer Spring Boot starter 以及所需的模型系列。如 [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]]所示，导入两个 BOM。
 
 > [!quote]- 英文原文
-> Add the jinfer Spring Boot starter and the model families you need. Import both BOMs as shown in [[Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
+> Add the jinfer Spring Boot starter and the model families you need. Import both BOMs as shown in [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
 
 **Maven**
 
@@ -106,10 +106,10 @@ dependencies {
 }
 ```
 
-可选的 `jam-native` 和 `jam-vector` 运行时依赖可加速推理。参见[[Chat#可选的矩阵乘法后端（Optional Matrix-Multiplication Backends）|可选的矩阵乘法后端]]。
+可选的 `jam-native` 和 `jam-vector` 运行时依赖可加速推理。参见[[Quixotic AI Jinfer (Community) Chat#可选的矩阵乘法后端（Optional Matrix-Multiplication Backends）|可选的矩阵乘法后端]]。
 
 > [!quote]- 英文原文
-> The optional `jam-native` and `jam-vector` runtime dependencies speed up inference. See [[Chat#可选的矩阵乘法后端（Optional Matrix-Multiplication Backends）|Optional Matrix-Multiplication Backends]].
+> The optional `jam-native` and `jam-vector` runtime dependencies speed up inference. See [[Quixotic AI Jinfer (Community) Chat#可选的矩阵乘法后端（Optional Matrix-Multiplication Backends）|Optional Matrix-Multiplication Backends]].
 
 ### 嵌入属性（Embedding Properties）
 
@@ -128,7 +128,7 @@ dependencies {
 | --- | --- | --- |
 | `spring.ai.model.embedding` | 选择嵌入提供方。将其设置为 `jinfer`。 | - |
 | `spring.ai.jinfer.embedding.model` | **必需。** 本地 GGUF 路径或模型引用，例如 `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`。 | - |
-| `spring.ai.jinfer.embedding.companions.media` | 多模态嵌入器（例如 EmbeddingGemma 2）的多模态投影器（`mmproj`），以本地路径或模型引用指定。它启用[[Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。 | - |
+| `spring.ai.jinfer.embedding.companions.media` | 多模态嵌入器（例如 EmbeddingGemma 2）的多模态投影器（`mmproj`），以本地路径或模型引用指定。它启用[[Quixotic AI Jinfer (Community) Embeddings#媒体嵌入（Media Embeddings）\|媒体嵌入]]。 | - |
 | `spring.ai.jinfer.embedding.context-capacity` | 批处理窗口，也是每个被嵌入文本的最大长度（以 token 计）。图像、音频和视频输入也会计入其位置。较大的值可在一次前向传播中容纳更多文本并接受更长的文本，但会占用更多内存。`0` 使用 4096 个 token，若模型的最大上下文长度更小则使用该长度。`-1` 使用模型的最大上下文长度。 | `0` |
 | `spring.ai.jinfer.embedding.dimensions` | 用于每个未显式设置宽度的调用的嵌入宽度，同时也是 `dimensions()` 向向量存储报告的宽度。`0` 使用模型的原生宽度。Matryoshka 模型接受其范围内的任意宽度（EmbeddingGemma 2：128 到 768，Qwen3-Embedding：32 到其原生宽度）。固定宽度模型仅接受其原生宽度。其他任何值都会在启动时失败。 | `0` |
 
@@ -137,7 +137,7 @@ dependencies {
 > | --- | --- | --- |
 > | `spring.ai.model.embedding` | Selects the embedding provider. Set it to `jinfer`. | - |
 > | `spring.ai.jinfer.embedding.model` | **Required.** A local GGUF path or a model reference, for example `Qwen/Qwen3-Embedding-0.6B-GGUF:Q8_0`. | - |
-> | `spring.ai.jinfer.embedding.companions.media` | The multimodal projector (`mmproj`) of a multimodal embedder, such as EmbeddingGemma 2, given as a local path or a model reference. It enables [[Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. | - |
+> | `spring.ai.jinfer.embedding.companions.media` | The multimodal projector (`mmproj`) of a multimodal embedder, such as EmbeddingGemma 2, given as a local path or a model reference. It enables [[Quixotic AI Jinfer (Community) Embeddings#媒体嵌入（Media Embeddings）\|Media Embeddings]]. | - |
 > | `spring.ai.jinfer.embedding.context-capacity` | The batching window, and the maximum length of each embedded text, in tokens. Image, audio and video inputs count their positions too. A larger value fits more texts into one forward pass and accepts longer texts, but uses more memory. `0` uses 4096 tokens, or the model’s maximum context length when that is smaller. `-1` uses the model’s maximum context length. | `0` |
 > | `spring.ai.jinfer.embedding.dimensions` | The embedding width for every call that does not set one, and the width that `dimensions()` reports to vector stores. `0` uses the model’s native width. A Matryoshka model accepts any width in its range (EmbeddingGemma 2: 128 to 768, Qwen3-Embedding: 32 to its native width). A fixed-width model accepts only its native width. Any other value fails at startup. | `0` |
 
@@ -364,9 +364,9 @@ try (var embeddingModel = JinferEmbeddingModel.builder()
 
 ## 相关页面（Related Pages）
 
-- [[Chat|Quixotic AI 聊天]]
+- [[Quixotic AI Jinfer (Community) Chat|Quixotic AI 聊天]]
 
-- [[Decision|Quixotic AI 决策模型]]
+- [[Quixotic AI Jinfer (Community) Decision|Quixotic AI 决策模型]]
 
 - [[Embedding Models|嵌入模型 API]]
 
@@ -375,9 +375,9 @@ try (var embeddingModel = JinferEmbeddingModel.builder()
 - [示例：单个 JVM 中的本地 RAG](https://github.com/qxoticai/qxotic/tree/main/jinfer/jinfer-example-local-rag)
 
 > [!quote]- 英文原文
-> - [[Chat|Quixotic AI Chat]]
+> - [[Quixotic AI Jinfer (Community) Chat|Quixotic AI Chat]]
 >
-> - [[Decision|Quixotic AI Decision Models]]
+> - [[Quixotic AI Jinfer (Community) Decision|Quixotic AI Decision Models]]
 >
 > - [[Embedding Models|Embeddings Model API]]
 >

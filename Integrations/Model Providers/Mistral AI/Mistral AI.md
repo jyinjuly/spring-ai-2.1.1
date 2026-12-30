@@ -18,21 +18,21 @@ translated_at: 2026-12-20
 > [!quote]- 英文原文
 > The `spring-ai-mistral-ai` module integrates the Mistral AI platform. Add the `spring-ai-starter-model-mistral-ai` starter to auto-configure it.
 
-- [[Chat|聊天]]
+- [[Mistral AI Chat|聊天]]
 
-- [[Embeddings|嵌入]]
+- [[Mistral AI Embeddings|嵌入]]
 
-- [[Moderation|审核]]
+- [[Mistral AI Moderation|审核]]
 
-- [[Chat#Mistral AI 光学字符识别（Mistral AI OCR）|OCR]]，通过底层的 `MistralOcrApi` 客户端
+- [[Mistral AI Chat#Mistral AI 光学字符识别（Mistral AI OCR）|OCR]]，通过底层的 `MistralOcrApi` 客户端
 
 > [!quote]- 英文原文
-> - [[Chat]]
+> - [[Mistral AI Chat]]
 >
-> - [[Embeddings]]
+> - [[Mistral AI Embeddings]]
 >
-> - [[Moderation]]
+> - [[Mistral AI Moderation]]
 >
-> - [[Chat#Mistral AI 光学字符识别（Mistral AI OCR）|OCR]], through the low-level `MistralOcrApi` client
+> - [[Mistral AI Chat#Mistral AI 光学字符识别（Mistral AI OCR）|OCR]], through the low-level `MistralOcrApi` client
 
 **来源**：[Mistral AI](https://docs.spring.io/spring-ai/reference/integrations/models/mistral-ai/index.html) · Spring AI 2.1.1 · 译于 2026-12-20

@@ -20,14 +20,14 @@ Spring AI 有两种音频模型类型：转写将语音转换为文本，文本�
 
 | 模型类型 | 接口与主要方法 | 实现 |
 | --- | --- | --- |
-| [[Transcription]] | `TranscriptionModel`：`transcribe(Resource)` 返回 `String`；`streamTranscribe(Resource)` 返回 `Flux<String>`。 | [[Transcription]]、[[Transcription]]、[[Transcription]]（Community） |
-| [[Text to Speech]] | `TextToSpeechModel`：`call(String)` 以 `byte[]` 形式返回音频；`stream(String)` 返回 `Flux<byte[]>`。 | [[Text to Speech]]、[[ElevenLabs]]、[[Text to Speech]]、[[Text to Speech]]（Community） |
+| [[Audio Models Transcription]] | `TranscriptionModel`：`transcribe(Resource)` 返回 `String`；`streamTranscribe(Resource)` 返回 `Flux<String>`。 | [[OpenAI Transcription]]、[[Google GenAI Transcription]]、[[Quixotic AI Jinfer (Community) Transcription]]（Community） |
+| [[Audio Models Text to Speech]] | `TextToSpeechModel`：`call(String)` 以 `byte[]` 形式返回音频；`stream(String)` 返回 `Flux<byte[]>`。 | [[OpenAI Text to Speech]]、[[ElevenLabs]]、[[Google GenAI Text to Speech]]、[[Quixotic AI Jinfer (Community) Text to Speech]]（Community） |
 
 > [!quote]- 英文原文
 > | Model type | Interface and main methods | Implementations |
 > | --- | --- | --- |
-> | [[Transcription]] | `TranscriptionModel`: `transcribe(Resource)` returns a `String`; `streamTranscribe(Resource)` returns a `Flux<String>`. | [[Transcription]], [[Transcription]], [[Transcription]] (Community) |
-> | [[Text to Speech]] | `TextToSpeechModel`: `call(String)` returns the audio as a `byte[]`; `stream(String)` returns a `Flux<byte[]>`. | [[Text to Speech]], [[ElevenLabs]], [[Text to Speech]], [[Text to Speech]] (Community) |
+> | [[Audio Models Transcription]] | `TranscriptionModel`: `transcribe(Resource)` returns a `String`; `streamTranscribe(Resource)` returns a `Flux<String>`. | [[OpenAI Transcription]], [[Google GenAI Transcription]], [[Quixotic AI Jinfer (Community) Transcription]] (Community) |
+> | [[Audio Models Text to Speech]] | `TextToSpeechModel`: `call(String)` returns the audio as a `byte[]`; `stream(String)` returns a `Flux<byte[]>`. | [[OpenAI Text to Speech]], [[ElevenLabs]], [[Google GenAI Text to Speech]], [[Quixotic AI Jinfer (Community) Text to Speech]] (Community) |
 
 每种模型还都有一个方法，接收带选项的提示词并返回带元数据的响应：`call(AudioTranscriptionPrompt)` 和 `call(TextToSpeechPrompt)`。这两种模型类型的页面会介绍这些方法，以及如何编写可适用于任何提供方的代码。
 

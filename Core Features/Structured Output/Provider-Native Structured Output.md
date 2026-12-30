@@ -92,7 +92,7 @@ Spring AI 通过检查模型的聊天选项是否实现了 `StructuredOutputChat
 
 - **Ollama**：支持 JSON Schema 的模型（视模型而定；参见[[Provider-Native Structured Output#已知限制（Known Limitations）|已知限制]]）。
 
-- **Quixotic AI Jinfer**：所有聊天模型。schema 会被编译为文法，并在 token 采样过程中强制执行（参见 [[Chat#结构化输出（Structured Output）|jinfer 结构化输出]]）。
+- **Quixotic AI Jinfer**：所有聊天模型。schema 会被编译为文法，并在 token 采样过程中强制执行（参见 [[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）|jinfer 结构化输出]]）。
 
 > [!quote]- 英文原文
 > The following providers support native structured output as of Spring AI 2.1. The same `.useProviderStructuredOutput()` call works regardless of which is wired in:
@@ -109,7 +109,7 @@ Spring AI 通过检查模型的聊天选项是否实现了 `StructuredOutputChat
 >
 > - **Ollama**: models with JSON Schema support (model-specific; see [[Provider-Native Structured Output#已知限制（Known Limitations）|Known Limitations]]).
 >
-> - **Quixotic AI Jinfer**: all chat models. The schema is compiled to a grammar and enforced during token sampling (see [[Chat#结构化输出（Structured Output）|jinfer Structured Output]]).
+> - **Quixotic AI Jinfer**: all chat models. The schema is compiled to a grammar and enforced during token sampling (see [[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）|jinfer Structured Output]]).
 
 ## 为什么默认关闭（Why It’s Off by Default）
 
@@ -227,23 +227,23 @@ ChatClient chatClient(ChatClient.Builder builder) {
 
 与 `useProviderStructuredOutput()` 无关，一些 AI 模型提供了专门的配置选项，可直接生成结构化（通常是 JSON）输出：
 
-- [[Chat#结构化输出（Structured Outputs）|OpenAI Structured Outputs]] 可以确保模型生成的响应严格符合你提供的 JSON Schema。可以在 `JSON_OBJECT`（有效 JSON）与附带所提供 schema 的 `JSON_SCHEMA` 之间选择（`spring.ai.openai.chat.response-format` 选项）。
+- [[OpenAI Chat#结构化输出（Structured Outputs）|OpenAI Structured Outputs]] 可以确保模型生成的响应严格符合你提供的 JSON Schema。可以在 `JSON_OBJECT`（有效 JSON）与附带所提供 schema 的 `JSON_SCHEMA` 之间选择（`spring.ai.openai.chat.response-format` 选项）。
 
-- [[Chat|Ollama]] 提供 `spring.ai.ollama.chat.format` 选项来指定响应格式：`json` 表示任意 JSON 结构，也可以是一个响应必须遵循的 JSON schema。
+- [[Ollama Chat|Ollama]] 提供 `spring.ai.ollama.chat.format` 选项来指定响应格式：`json` 表示任意 JSON 结构，也可以是一个响应必须遵循的 JSON schema。
 
-- [[Chat#结构化输出（Structured Output）|Quixotic AI Jinfer]] 提供 `JinferChatOptions.grammar(…)` 选项，可将回复约束为任意的 [GBNF 文法](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)。
+- [[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）|Quixotic AI Jinfer]] 提供 `JinferChatOptions.grammar(…)` 选项，可将回复约束为任意的 [GBNF 文法](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md)。
 
-- [[Chat|Mistral AI]] 提供 `spring.ai.mistralai.chat.response-format` 选项。将其设为 `{ "type": "json_object" }` 可启用 JSON 模式；将其设为 `{ "type": "json_schema" }` 并提供 schema，可启用与你的 schema 匹配的原生结构化输出。
+- [[Mistral AI Chat|Mistral AI]] 提供 `spring.ai.mistralai.chat.response-format` 选项。将其设为 `{ "type": "json_object" }` 可启用 JSON 模式；将其设为 `{ "type": "json_schema" }` 并提供 schema，可启用与你的 schema 匹配的原生结构化输出。
 
 > [!quote]- 英文原文
 > Independently of `useProviderStructuredOutput()`, some AI models expose dedicated configuration options to generate structured (usually JSON) output directly:
 >
-> - [[Chat#结构化输出（Structured Outputs）|OpenAI Structured Outputs]] can ensure the model generates responses conforming strictly to your provided JSON Schema. Choose between `JSON_OBJECT` (valid JSON) or `JSON_SCHEMA` with a supplied schema (`spring.ai.openai.chat.response-format` option).
+> - [[OpenAI Chat#结构化输出（Structured Outputs）|OpenAI Structured Outputs]] can ensure the model generates responses conforming strictly to your provided JSON Schema. Choose between `JSON_OBJECT` (valid JSON) or `JSON_SCHEMA` with a supplied schema (`spring.ai.openai.chat.response-format` option).
 >
-> - [[Chat|Ollama]] provides a `spring.ai.ollama.chat.format` option to specify the response format: `json` for any JSON structure, or a JSON schema that the response must follow.
+> - [[Ollama Chat|Ollama]] provides a `spring.ai.ollama.chat.format` option to specify the response format: `json` for any JSON structure, or a JSON schema that the response must follow.
 >
-> - [[Chat#结构化输出（Structured Output）|Quixotic AI Jinfer]] provides a `JinferChatOptions.grammar(…)` option that constrains the reply to an arbitrary [GBNF grammar](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md).
+> - [[Quixotic AI Jinfer (Community) Chat#结构化输出（Structured Output）|Quixotic AI Jinfer]] provides a `JinferChatOptions.grammar(…)` option that constrains the reply to an arbitrary [GBNF grammar](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md).
 >
-> - [[Chat|Mistral AI]] provides a `spring.ai.mistralai.chat.response-format` option. Setting it to `{ "type": "json_object" }` enables JSON mode; setting it to `{ "type": "json_schema" }` with a supplied schema enables native structured output that matches your schema.
+> - [[Mistral AI Chat|Mistral AI]] provides a `spring.ai.mistralai.chat.response-format` option. Setting it to `{ "type": "json_object" }` enables JSON mode; setting it to `{ "type": "json_schema" }` with a supplied schema enables native structured output that matches your schema.
 
 **来源**：[Provider-Native Structured Output](https://docs.spring.io/spring-ai/reference/structured-output/native.html) · Spring AI 2.1.1 · 译于 2026-12-20

@@ -223,10 +223,10 @@ OpenAI 模块不使用 `spring.ai.retry` 属性。OpenAI Java SDK 会自行重�
 > You can override the common `spring.ai.openai.base-url` and `spring.ai.openai.api-key` for the `ChatModel` and `EmbeddingModel` implementations. The `spring.ai.openai.embedding.base-url` and `spring.ai.openai.embedding.api-key` properties if set take precedence over the common properties. Similarly, the `spring.ai.openai.chat.base-url` and `spring.ai.openai.chat.api-key` properties if set take precedence over the common properties. This is useful if you want to use different OpenAI accounts for different models and different model endpoints.
 
 > [!tip] 提示
-> 所有以 `spring.ai.openai.embedding` 为前缀的属性都可以在运行时覆盖：只需在 `EmbeddingRequest` 调用中添加请求特定的[[Embeddings#运行时选项（Runtime Options）|运行时选项]]。
+> 所有以 `spring.ai.openai.embedding` 为前缀的属性都可以在运行时覆盖：只需在 `EmbeddingRequest` 调用中添加请求特定的[[OpenAI Embeddings#运行时选项（Runtime Options）|运行时选项]]。
 
 > [!quote]- 英文原文
-> All properties prefixed with `spring.ai.openai.embedding` can be overridden at runtime by adding a request specific [[Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
+> All properties prefixed with `spring.ai.openai.embedding` can be overridden at runtime by adding a request specific [[OpenAI Embeddings#运行时选项（Runtime Options）|Runtime Options]] to the `EmbeddingRequest` call.
 
 ## 运行时选项（Runtime Options）
 
@@ -321,10 +321,10 @@ dependencies {
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
 > [!note] 说明
-> `spring-ai-openai` 依赖还提供对 `OpenAiChatModel` 的访问。有关 `OpenAiChatModel` 的更多信息，请参阅 [[Chat|OpenAI 聊天客户端]] 一节。
+> `spring-ai-openai` 依赖还提供对 `OpenAiChatModel` 的访问。有关 `OpenAiChatModel` 的更多信息，请参阅 [[OpenAI Chat|OpenAI 聊天客户端]] 一节。
 
 > [!quote]- 英文原文
-> The `spring-ai-openai` dependency provides access also to the `OpenAiChatModel`. For more information about the `OpenAiChatModel` refer to the [[Chat|OpenAI Chat Client]] section.
+> The `spring-ai-openai` dependency provides access also to the `OpenAiChatModel`. For more information about the `OpenAiChatModel` refer to the [[OpenAI Chat|OpenAI Chat Client]] section.
 
 接下来，创建一个 `OpenAiEmbeddingModel` 实例，并用它计算两段输入文本之间的相似度：
 

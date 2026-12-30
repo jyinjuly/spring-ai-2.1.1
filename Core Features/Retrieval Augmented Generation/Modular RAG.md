@@ -279,10 +279,10 @@ List<Document> documents = documentJoiner.join(documentsForQuery);
 > [!quote]- 英文原文
 > For example, it could rank documents based on their relevance to the query, remove irrelevant or redundant documents, or compress the content of each document to reduce noise and redundancy.
 
-例如，[[Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] 集成提供了 `JinferDocumentPostProcessor`，它使用本地重排模型对检索到的文档进行重排。
+例如，[[Quixotic AI Jinfer (Community) Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] 集成提供了 `JinferDocumentPostProcessor`，它使用本地重排模型对检索到的文档进行重排。
 
 > [!quote]- 英文原文
-> For example, the [[Quixotic AI Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] integration provides `JinferDocumentPostProcessor`, which reranks the retrieved documents with a local reranker model.
+> For example, the [[Quixotic AI Jinfer (Community) Embeddings#重排序（Reranking）|Quixotic AI Jinfer]] integration provides `JinferDocumentPostProcessor`, which reranks the retrieved documents with a local reranker model.
 
 #### 决策文档重排器（DecisionDocumentReranker）
 

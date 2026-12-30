@@ -348,10 +348,10 @@ spring.ai.openai.chat.model=deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
 
 ### 在多轮对话中重放推理内容（Replaying Reasoning Content in Multi-Turn Conversations）
 
-当携带推理内容的助手消息被包含在后续请求中时，Spring AI 会将该推理内容作为下一个请求的 `reasoning_content` 属性重放（有关哪些推理 parts 会被重放，请参阅 [[Chat#消息部分（Message Parts）|Message Parts]]）。某些 OpenAI 兼容的推理端点——例如 DeepSeek 的思考模式——要求这样做，如果缺少该属性就会返回 HTTP 400。其他端点（如 Groq）则会直接拒绝该属性。
+当携带推理内容的助手消息被包含在后续请求中时，Spring AI 会将该推理内容作为下一个请求的 `reasoning_content` 属性重放（有关哪些推理 parts 会被重放，请参阅 [[OpenAI Chat#消息部分（Message Parts）|Message Parts]]）。某些 OpenAI 兼容的推理端点——例如 DeepSeek 的思考模式——要求这样做，如果缺少该属性就会返回 HTTP 400。其他端点（如 Groq）则会直接拒绝该属性。
 
 > [!quote]- 英文原文
-> When an assistant message that carries reasoning is included in a subsequent request, Spring AI replays that reasoning as the `reasoning_content` property of the next request (see [[Chat#消息部分（Message Parts）|Message Parts]] for which reasoning parts are replayed).
+> When an assistant message that carries reasoning is included in a subsequent request, Spring AI replays that reasoning as the `reasoning_content` property of the next request (see [[OpenAI Chat#消息部分（Message Parts）|Message Parts]] for which reasoning parts are replayed).
 > Some OpenAI-compatible reasoning endpoints — such as DeepSeek’s thinking mode — require this and return HTTP 400 if the property is absent.
 > Other endpoints, such as Groq, reject the property outright.
 

@@ -1,6 +1,6 @@
 ---
 sorting-spec: |-
-  Chat
+  Anthropic Chat
   Prompt Caching
   Citations
   Skills and Web Search

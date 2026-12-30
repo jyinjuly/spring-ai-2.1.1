@@ -454,10 +454,10 @@ Anthropic API 要求单个请求中每个带引用配置的 `DocumentBlockParam`
 
 ## 新能力（New Capabilities）
 
-此次迁移还启用了多项 Anthropic 功能。完整说明请参阅 [[Chat|Anthropic Chat]]。
+此次迁移还启用了多项 Anthropic 功能。完整说明请参阅 [[Anthropic Chat|Anthropic Chat]]。
 
 > [!quote]- 英文原文
-> The migration also enables several Anthropic features. See [[Chat|Anthropic Chat]] for the full reference.
+> The migration also enables several Anthropic features. See [[Anthropic Chat|Anthropic Chat]] for the full reference.
 
 - 原生 skills（`AnthropicSkill`、`AnthropicSkillContainer`）。
 

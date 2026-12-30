@@ -1,6 +1,6 @@
 ---
 sorting-spec: |-
-  Chat
-  Embeddings
-  Moderation
+  Mistral AI Chat
+  Mistral AI Embeddings
+  Mistral AI Moderation
 ---

@@ -18,7 +18,7 @@ translated_at: 2026-12-20
 > [!quote]- 英文原文
 > The `spring-ai-anthropic` module integrates the Anthropic Claude models. Add the `spring-ai-starter-model-anthropic` starter to auto-configure it.
 
-- [[Chat|聊天]] 涵盖设置、身份验证、聊天选项、工具调用、流式传输、扩展思考、多模态输入和结构化输出。
+- [[Anthropic Chat|聊天]] 涵盖设置、身份验证、聊天选项、工具调用、流式传输、扩展思考、多模态输入和结构化输出。
 
 - [[Prompt Caching|提示词缓存]] 涵盖缓存策略和缓存 token 使用量。
 
@@ -27,7 +27,7 @@ translated_at: 2026-12-20
 - [[Skills and Web Search|技能与网络搜索]] 涵盖 Anthropic 技能和网络搜索工具。
 
 > [!quote]- 英文原文
-> - [[Chat]] covers setup, authentication, chat options, tool calling, streaming, extended thinking, multimodal input and structured output.
+> - [[Anthropic Chat]] covers setup, authentication, chat options, tool calling, streaming, extended thinking, multimodal input and structured output.
 >
 > - [[Prompt Caching]] covers caching strategies and cache token usage.
 >

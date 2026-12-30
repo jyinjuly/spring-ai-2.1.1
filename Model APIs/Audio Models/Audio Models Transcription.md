@@ -20,18 +20,18 @@ Spring AI 通过 `TranscriptionModel` 接口提供统一的语音转文本（Spe
 
 ## 支持的提供方（Supported Providers）
 
-- [[Transcription|OpenAI 的 Whisper API]]
+- [[OpenAI Transcription|OpenAI 的 Whisper API]]
 
-- [[Transcription|Google GenAI 转写 API]]
+- [[Google GenAI Transcription|Google GenAI 转写 API]]
 
-- [[Transcription|Quixotic AI 转写（本地、JVM 内）]]
+- [[Quixotic AI Jinfer (Community) Transcription|Quixotic AI 转写（本地、JVM 内）]]
 
 > [!quote]- 英文原文
-> - [[Transcription|OpenAI’s Whisper API]]
+> - [[OpenAI Transcription|OpenAI’s Whisper API]]
 >
-> - [[Transcription|Google GenAI Transcription API]]
+> - [[Google GenAI Transcription|Google GenAI Transcription API]]
 >
-> - [[Transcription|Quixotic AI Transcriptions (local, in-JVM)]]
+> - [[Quixotic AI Jinfer (Community) Transcription|Quixotic AI Transcriptions (local, in-JVM)]]
 
 ## 通用接口（Common Interface）
 

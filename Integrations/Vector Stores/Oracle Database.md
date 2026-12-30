@@ -65,10 +65,10 @@ dependencies {
 > [!quote]- 英文原文
 > The Vector Store, also requires an `EmbeddingModel` instance to calculate embeddings for the documents. You can pick one of the available [[Embedding Models#可用的实现（Available Implementations）|EmbeddingModel Implementations]].
 
-例如，要使用 [[Embeddings|OpenAI EmbeddingModel]]，请将以下依赖添加到项目中：
+例如，要使用 [[OpenAI Embeddings|OpenAI EmbeddingModel]]，请将以下依赖添加到项目中：
 
 > [!quote]- 英文原文
-> For example to use the [[Embeddings|OpenAI EmbeddingModel]] add the following dependency to your project:
+> For example to use the [[OpenAI Embeddings|OpenAI EmbeddingModel]] add the following dependency to your project:
 
 ```xml
 <dependency>

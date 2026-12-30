@@ -17,24 +17,24 @@ Spring AI 通过每种模型类型对应一个模块的方式来集成 Google Ge
 
 | 模型类型 | Starter | 页面 |
 | --- | --- | --- |
-| 聊天 | `spring-ai-starter-model-google-genai` | [[Chat]] |
-| 嵌入 | `spring-ai-starter-model-google-genai-embedding` | [[Text Embeddings]] |
-| 图像 | `spring-ai-starter-model-google-genai-image` | [[Image Generation]] |
-| 文本转语音 | `spring-ai-starter-model-google-genai-tts` | [[Text to Speech]] |
-| 转录 | `spring-ai-starter-model-google-genai-transcription` | [[Transcription]] |
-| 决策 | `spring-ai-starter-model-google-genai-decision` | [[Decision]] |
+| 聊天 | `spring-ai-starter-model-google-genai` | [[Google GenAI Chat]] |
+| 嵌入 | `spring-ai-starter-model-google-genai-embedding` | [[Google GenAI Text Embeddings]] |
+| 图像 | `spring-ai-starter-model-google-genai-image` | [[Google GenAI Image Generation]] |
+| 文本转语音 | `spring-ai-starter-model-google-genai-tts` | [[Google GenAI Text to Speech]] |
+| 转录 | `spring-ai-starter-model-google-genai-transcription` | [[Google GenAI Transcription]] |
+| 决策 | `spring-ai-starter-model-google-genai-decision` | [[Google GenAI Decision]] |
 
 > [!quote]- 英文原文
 > Spring AI integrates the Google GenAI models through one module per model type.
 >
 > | Model type | Starter | Page |
 > | --- | --- | --- |
-> | Chat | `spring-ai-starter-model-google-genai` | [[Chat]] |
-> | Embedding | `spring-ai-starter-model-google-genai-embedding` | [[Text Embeddings]] |
-> | Image | `spring-ai-starter-model-google-genai-image` | [[Image Generation]] |
-> | Text to speech | `spring-ai-starter-model-google-genai-tts` | [[Text to Speech]] |
-> | Transcription | `spring-ai-starter-model-google-genai-transcription` | [[Transcription]] |
-> | Decision | `spring-ai-starter-model-google-genai-decision` | [[Decision]] |
+> | Chat | `spring-ai-starter-model-google-genai` | [[Google GenAI Chat]] |
+> | Embedding | `spring-ai-starter-model-google-genai-embedding` | [[Google GenAI Text Embeddings]] |
+> | Image | `spring-ai-starter-model-google-genai-image` | [[Google GenAI Image Generation]] |
+> | Text to speech | `spring-ai-starter-model-google-genai-tts` | [[Google GenAI Text to Speech]] |
+> | Transcription | `spring-ai-starter-model-google-genai-transcription` | [[Google GenAI Transcription]] |
+> | Decision | `spring-ai-starter-model-google-genai-decision` | [[Google GenAI Decision]] |
 
 有关通过 Vertex AI 进行嵌入的信息，请参阅 [[Google Vertex AI]]。
 

@@ -138,11 +138,11 @@ curl 'http://localhost:8080/ai?message=Why+is+the+sky+blue'
 spring.ai.ollama.chat.model=<a model you have pulled>
 ```
 
-Java 代码保持不变。详情请参阅 [[Chat|Ollama 聊天]]。
+Java 代码保持不变。详情请参阅 [[Ollama Chat|Ollama 聊天]]。
 
 > [!quote]- 英文原文
 > The Java code stays the same.
-> See [[Chat|Ollama Chat]] for the details.
+> See [[Ollama Chat|Ollama Chat]] for the details.
 
 ## 后续步骤（Next Steps）
 

@@ -357,10 +357,10 @@ Spring AI 会自动在所有发往 OpenAI 的请求中发送 `User-Agent: spring
 > This is useful if you want to use different OpenAI accounts for different models and different model endpoints.
 
 > [!tip] 提示
-> 所有以 `spring.ai.openai.chat` 为前缀的属性，都可以在运行时通过在 `Prompt` 调用中添加针对具体请求的[[Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
+> 所有以 `spring.ai.openai.chat` 为前缀的属性，都可以在运行时通过在 `Prompt` 调用中添加针对具体请求的[[OpenAI Chat#运行时选项（Runtime Options）|运行时选项]]来覆盖。
 
 > [!quote]- 英文原文
-> All properties prefixed with `spring.ai.openai.chat` can be overridden at runtime by adding request-specific [[Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
+> All properties prefixed with `spring.ai.openai.chat` can be overridden at runtime by adding request-specific [[OpenAI Chat#运行时选项（Runtime Options）|Runtime Options]] to the `Prompt` call.
 
 ### Token 限制参数：各模型的具体用法（Token Limit Parameters: Model-Specific Usage）
 

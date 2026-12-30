@@ -90,10 +90,10 @@ dependencies {
 > [!quote]- 英文原文
 > Additionally, you will need a configured `EmbeddingModel` bean. Refer to the [[Embedding Models#可用的实现（Available Implementations）|EmbeddingModel]] section for more information.
 
-例如，要使用 [[Embeddings|OpenAI EmbeddingModel]]，请添加以下依赖：
+例如，要使用 [[OpenAI Embeddings|OpenAI EmbeddingModel]]，请添加以下依赖：
 
 > [!quote]- 英文原文
-> For example, to use the [[Embeddings|OpenAI EmbeddingModel]], add the following dependency:
+> For example, to use the [[OpenAI Embeddings|OpenAI EmbeddingModel]], add the following dependency:
 
 ```xml
 <dependency>

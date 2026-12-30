@@ -20,22 +20,22 @@ Spring AI 通过 `TextToSpeechModel` 和 `StreamingTextToSpeechModel` 接口，�
 
 ## 支持的提供方（Supported Providers）
 
-- [[Text to Speech|OpenAI 的语音 API]]
+- [[OpenAI Text to Speech|OpenAI 的语音 API]]
 
 - [[ElevenLabs|Eleven Labs 文本转语音 API]]
 
-- [[Text to Speech|Google GenAI 文本转语音 API]]
+- [[Google GenAI Text to Speech|Google GenAI 文本转语音 API]]
 
-- [[Text to Speech|Quixotic AI 文本转语音（本地、JVM 内）]]
+- [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI 文本转语音（本地、JVM 内）]]
 
 > [!quote]- 英文原文
-> - [[Text to Speech|OpenAI’s Speech API]]
+> - [[OpenAI Text to Speech|OpenAI’s Speech API]]
 >
 > - [[ElevenLabs|Eleven Labs Text-To-Speech API]]
 >
-> - [[Text to Speech|Google GenAI Text-To-Speech API]]
+> - [[Google GenAI Text to Speech|Google GenAI Text-To-Speech API]]
 >
-> - [[Text to Speech|Quixotic AI Text-To-Speech (local, in-JVM)]]
+> - [[Quixotic AI Jinfer (Community) Text to Speech|Quixotic AI Text-To-Speech (local, in-JVM)]]
 
 ## 通用接口（Common Interface）
 

@@ -183,18 +183,18 @@ Spring AI 2.1 基于 Spring Boot 4.2 构建，Spring AI 2.0 基于 Spring Boot 4
 
 新的 `DecisionModel` API 位于 `org.springframework.ai.decision`，它从一组已知结果（例如是或否、若干类别之一、或某个刻度上的级别）中做出选择，并报告每种结果的可能性。它沿用其他模型 API 的形态：输入 `DecisionPrompt`，输出 `DecisionResponse`，并由 `DecisionOptions` 调整调用。目前有三种实现：
 
-- `OpenAiDecisionModel`：由 OpenAI Decisions API 提供支持，并由 OpenAI starter 在 `spring.ai.openai.decision` 下自动配置。参见 [[Decision|OpenAI 决策模型]]；
+- `OpenAiDecisionModel`：由 OpenAI Decisions API 提供支持，并由 OpenAI starter 在 `spring.ai.openai.decision` 下自动配置。参见 [[OpenAI Decision|OpenAI 决策模型]]；
 
-- `OllamaDecisionModel`：通过 `spring-ai-systemone` 的 `SystemOneClient` 访问 Ollama 的 `/v1/systemone` 端点，并由 Ollama starter 在 `spring.ai.ollama.decision` 下自动配置；默认模型为 `d1-omni:600m`，可使用 `spring.ai.ollama.init.decision` 在启动时拉取决策模型。参见 [[Decision|Ollama 决策模型]]；
+- `OllamaDecisionModel`：通过 `spring-ai-systemone` 的 `SystemOneClient` 访问 Ollama 的 `/v1/systemone` 端点，并由 Ollama starter 在 `spring.ai.ollama.decision` 下自动配置；默认模型为 `d1-omni:600m`，可使用 `spring.ai.ollama.init.decision` 在启动时拉取决策模型。参见 [[Ollama Decision|Ollama 决策模型]]；
 
 - `SystemOneDecisionModel`：专为 `/v1/systemone` 端点设计，使用 `spring-ai-systemone` 模块中该协议的 `SystemOneClient`，可用于 TypeSafe、Laya、llmman、Ollama 以及其他兼容的推理服务；由 `spring-ai-starter-model-systemone` starter 在 `spring.ai.systemone` 下自动配置。参见 [[System One|System One 决策模型]]。
 
 > [!quote]- 英文原文
 > A new `DecisionModel` API, in `org.springframework.ai.decision`, picks among a known set of outcomes, such as yes or no, one of several categories or a level on a scale, and reports how likely each outcome is. It follows the shape of the other model APIs: a `DecisionPrompt` goes in, a `DecisionResponse` comes out, and `DecisionOptions` tune the call. Three implementations are available:
 >
-> - `OpenAiDecisionModel`, backed by the OpenAI Decisions API and auto-configured by the OpenAI starter under `spring.ai.openai.decision`. See [[Decision|OpenAI Decision Models]];
+> - `OpenAiDecisionModel`, backed by the OpenAI Decisions API and auto-configured by the OpenAI starter under `spring.ai.openai.decision`. See [[OpenAI Decision|OpenAI Decision Models]];
 >
-> - `OllamaDecisionModel`, backed by the Ollama `/v1/systemone` endpoint through the `SystemOneClient` of `spring-ai-systemone` and auto-configured by the Ollama starter under `spring.ai.ollama.decision`, with `d1-omni:600m` as the default model and `spring.ai.ollama.init.decision` to pull decision models at startup. See [[Decision|Ollama Decision Models]];
+> - `OllamaDecisionModel`, backed by the Ollama `/v1/systemone` endpoint through the `SystemOneClient` of `spring-ai-systemone` and auto-configured by the Ollama starter under `spring.ai.ollama.decision`, with `d1-omni:600m` as the default model and `spring.ai.ollama.init.decision` to pull decision models at startup. See [[Ollama Decision|Ollama Decision Models]];
 >
 > - `SystemOneDecisionModel`, designed for the `/v1/systemone` endpoint, with the `SystemOneClient` of the protocol in the `spring-ai-systemone` module, and usable with TypeSafe, Laya, llmman, Ollama, and other compatible inference services, auto-configured by the `spring-ai-starter-model-systemone` starter under `spring.ai.systemone`. See [[System One|System One Decision Models]].
 
@@ -290,10 +290,10 @@ API 密钥现在使用 `Authorization: Bearer`，而不是 `X-Api-Key`。请更�
 
 #### 变更：思考内容作为单个 `Generation` 的 `ReasoningPart` 返回（Changed: Thinking Is Returned as `ReasoningPart`s of a Single Generation）
 
-`AnthropicChatModel` 会把响应的每个内容块按块顺序映射为一个 `MessagePart`：thinking 和 redacted thinking 变为 `ReasoningPart`，其 payload 携带签名或经过遮蔽的块数据；Spring AI 尚未建模的块（服务端工具调用、服务端工具结果、容器上传）变为 `UnknownPart`，而不是被丢弃。助手消息会按组成部分的顺序回放给 Anthropic，因此带签名的思考块仍位于它所支撑的工具调用之前；服务端工具块则按其到达时的 JSON 形式回传；由其他提供方产生的推理内容和 `UnknownPart` 不会被回放。参见[[Chat#响应结构（Response Structure）|响应结构]]。
+`AnthropicChatModel` 会把响应的每个内容块按块顺序映射为一个 `MessagePart`：thinking 和 redacted thinking 变为 `ReasoningPart`，其 payload 携带签名或经过遮蔽的块数据；Spring AI 尚未建模的块（服务端工具调用、服务端工具结果、容器上传）变为 `UnknownPart`，而不是被丢弃。助手消息会按组成部分的顺序回放给 Anthropic，因此带签名的思考块仍位于它所支撑的工具调用之前；服务端工具块则按其到达时的 JSON 形式回传；由其他提供方产生的推理内容和 `UnknownPart` 不会被回放。参见[[Anthropic Chat#响应结构（Response Structure）|响应结构]]。
 
 > [!quote]- 英文原文
-> `AnthropicChatModel` maps every content block of a response to one `MessagePart`, in block order: thinking and redacted thinking become a `ReasoningPart` whose payload carries the signature or the redacted block data, and blocks Spring AI does not model yet (server tool use, server tool results, container upload) become an `UnknownPart` instead of being dropped. An assistant message is replayed to Anthropic in part order, so the signed thinking block stays in front of the tool call it justified, and server tool blocks go back as the JSON they arrived as; reasoning and `UnknownPart`s produced by another provider are not replayed. See [[Chat#响应结构（Response Structure）|Response Structure]].
+> `AnthropicChatModel` maps every content block of a response to one `MessagePart`, in block order: thinking and redacted thinking become a `ReasoningPart` whose payload carries the signature or the redacted block data, and blocks Spring AI does not model yet (server tool use, server tool results, container upload) become an `UnknownPart` instead of being dropped. An assistant message is replayed to Anthropic in part order, so the signed thinking block stays in front of the tool call it justified, and server tool blocks go back as the JSON they arrived as; reasoning and `UnknownPart`s produced by another provider are not replayed. See [[Anthropic Chat#响应结构（Response Structure）|Response Structure]].
 
 ##### 影响（Impact）
 
@@ -325,10 +325,10 @@ API 密钥现在使用 `Authorization: Bearer`，而不是 `X-Api-Key`。请更�
 
 #### 变更：每个候选一个 `Generation`，并带有有序的消息组成部分（Changed: One `Generation` per Candidate, with Ordered Message Parts）
 
-`GoogleGenAiChatModel` 现在为每个响应候选返回一个 `Generation`，其消息按顺序保存 Gemini 的各组成部分：思考为 `ReasoningPart`，文本为 `TextPart`，函数调用为 `ToolCallPart`，内联数据为 `MediaPart`，而服务端工具调用与响应、可执行代码、代码执行结果和文件数据为 `UnknownPart`。每个思考签名都是携带它的那个组成部分的 `OpaquePayload`，并在同一个组成部分上回放。参见[[Chat#消息部分（Message Parts）|消息组成部分]]。
+`GoogleGenAiChatModel` 现在为每个响应候选返回一个 `Generation`，其消息按顺序保存 Gemini 的各组成部分：思考为 `ReasoningPart`，文本为 `TextPart`，函数调用为 `ToolCallPart`，内联数据为 `MediaPart`，而服务端工具调用与响应、可执行代码、代码执行结果和文件数据为 `UnknownPart`。每个思考签名都是携带它的那个组成部分的 `OpaquePayload`，并在同一个组成部分上回放。参见[[Google GenAI Chat#消息部分（Message Parts）|消息组成部分]]。
 
 > [!quote]- 英文原文
-> `GoogleGenAiChatModel` now returns one `Generation` per response candidate, whose message holds the Gemini parts in order: thoughts as `ReasoningPart`, text as `TextPart`, function calls as `ToolCallPart`, inline data as `MediaPart`, and server-side tool calls and responses, executable code, code execution results and file data as `UnknownPart`. Each thought signature is the `OpaquePayload` of the part that carried it, and is replayed on that same part. See [[Chat#消息部分（Message Parts）|Message Parts]].
+> `GoogleGenAiChatModel` now returns one `Generation` per response candidate, whose message holds the Gemini parts in order: thoughts as `ReasoningPart`, text as `TextPart`, function calls as `ToolCallPart`, inline data as `MediaPart`, and server-side tool calls and responses, executable code, code execution results and file data as `UnknownPart`. Each thought signature is the `OpaquePayload` of the part that carried it, and is replayed on that same part. See [[Google GenAI Chat#消息部分（Message Parts）|Message Parts]].
 
 ##### 影响（Impact）
 
@@ -387,10 +387,10 @@ List<String> thoughts = response.getResult().getOutput().getReasoning().stream()
 
 #### 变更：`OpenAiChatModel` 从消息组成部分构建消息（Changed: `OpenAiChatModel` Builds Its Messages from Message Parts）
 
-`OpenAiChatModel` 会把 Chat Completions 响应的每个 choice 映射为有序的消息组成部分：OpenAI 兼容服务器的 `reasoning_content`（或 `reasoning`）字段变为 `ReasoningPart`，content 变为 `TextPart`，每个函数工具调用变为 `ToolCallPart`，音频输出变为 `MediaPart`。服务器在工具调用上返回的额外字段（例如 `extra_content` 中的 Gemini 思考签名）是该 `ToolCallPart` 的 `OpaquePayload`（provider 为 `OpenAiChatModel.CHAT_COMPLETIONS_PROVIDER`，kind 为 `OpenAiChatModel.PAYLOAD_TOOL_CALL_ADDITIONAL_PROPERTIES`）。助手消息根据其组成部分回放，用户消息的组成部分按顺序发送，因此文本和媒体可以交错。参见[[Chat#消息部分（Message Parts）|消息组成部分]]。
+`OpenAiChatModel` 会把 Chat Completions 响应的每个 choice 映射为有序的消息组成部分：OpenAI 兼容服务器的 `reasoning_content`（或 `reasoning`）字段变为 `ReasoningPart`，content 变为 `TextPart`，每个函数工具调用变为 `ToolCallPart`，音频输出变为 `MediaPart`。服务器在工具调用上返回的额外字段（例如 `extra_content` 中的 Gemini 思考签名）是该 `ToolCallPart` 的 `OpaquePayload`（provider 为 `OpenAiChatModel.CHAT_COMPLETIONS_PROVIDER`，kind 为 `OpenAiChatModel.PAYLOAD_TOOL_CALL_ADDITIONAL_PROPERTIES`）。助手消息根据其组成部分回放，用户消息的组成部分按顺序发送，因此文本和媒体可以交错。参见[[OpenAI Chat#消息部分（Message Parts）|消息组成部分]]。
 
 > [!quote]- 英文原文
-> `OpenAiChatModel` maps each choice of a Chat Completions response to ordered message parts: the `reasoning_content` (or `reasoning`) field of OpenAI-compatible servers becomes a `ReasoningPart`, the content a `TextPart`, each function tool call a `ToolCallPart`, and the audio output a `MediaPart`. The extra fields a server returns on a tool call, such as the Gemini thought signature in `extra_content`, are the `OpaquePayload` of that `ToolCallPart` (provider `OpenAiChatModel.CHAT_COMPLETIONS_PROVIDER`, kind `OpenAiChatModel.PAYLOAD_TOOL_CALL_ADDITIONAL_PROPERTIES`). An assistant message is replayed from its parts, and user message parts are sent in their order, so text and media can interleave. See [[Chat#消息部分（Message Parts）|Message Parts]].
+> `OpenAiChatModel` maps each choice of a Chat Completions response to ordered message parts: the `reasoning_content` (or `reasoning`) field of OpenAI-compatible servers becomes a `ReasoningPart`, the content a `TextPart`, each function tool call a `ToolCallPart`, and the audio output a `MediaPart`. The extra fields a server returns on a tool call, such as the Gemini thought signature in `extra_content`, are the `OpaquePayload` of that `ToolCallPart` (provider `OpenAiChatModel.CHAT_COMPLETIONS_PROVIDER`, kind `OpenAiChatModel.PAYLOAD_TOOL_CALL_ADDITIONAL_PROPERTIES`). An assistant message is replayed from its parts, and user message parts are sent in their order, so text and media can interleave. See [[OpenAI Chat#消息部分（Message Parts）|Message Parts]].
 
 ##### 影响（Impact）
 
@@ -536,10 +536,10 @@ Message prefix = AssistantMessage.builder()
 
 #### 新增：`OpenAiConnectionDetails`（New: `OpenAiConnectionDetails`）
 
-OpenAI 自动配置现在通过 Spring Boot 的 `ConnectionDetails` bean（即 `OpenAiConnectionDetails`）解析基础 URL 和 API 密钥。默认情况下，该 bean 由 `spring.ai.openai.base-url` 和 `spring.ai.openai.api-key` 属性提供支持，因此现有配置继续有效。声明你自己的 `OpenAiConnectionDetails` bean 会取代这两个属性，而模型级覆盖项（例如 `spring.ai.openai.chat.base-url` 和 `spring.ai.openai.chat.api-key`）仍具有优先权。这就是将 OpenAI 模型指向运行在容器中的 OpenAI 兼容服务器的接入口，例如通过 Testcontainers 或 Docker Compose。参见[[Chat#连接详情（Connection Details）|连接详情]]。
+OpenAI 自动配置现在通过 Spring Boot 的 `ConnectionDetails` bean（即 `OpenAiConnectionDetails`）解析基础 URL 和 API 密钥。默认情况下，该 bean 由 `spring.ai.openai.base-url` 和 `spring.ai.openai.api-key` 属性提供支持，因此现有配置继续有效。声明你自己的 `OpenAiConnectionDetails` bean 会取代这两个属性，而模型级覆盖项（例如 `spring.ai.openai.chat.base-url` 和 `spring.ai.openai.chat.api-key`）仍具有优先权。这就是将 OpenAI 模型指向运行在容器中的 OpenAI 兼容服务器的接入口，例如通过 Testcontainers 或 Docker Compose。参见[[OpenAI Chat#连接详情（Connection Details）|连接详情]]。
 
 > [!quote]- 英文原文
-> The OpenAI auto-configurations now resolve the base URL and API key through a Spring Boot `ConnectionDetails` bean, `OpenAiConnectionDetails`. By default the bean is backed by the `spring.ai.openai.base-url` and `spring.ai.openai.api-key` properties, so existing configuration keeps working. Declaring your own `OpenAiConnectionDetails` bean supersedes those two properties, while the model-level overrides such as `spring.ai.openai.chat.base-url` and `spring.ai.openai.chat.api-key` still take precedence. This is the hook for pointing the OpenAI models at an OpenAI-compatible server running in a container, for example via Testcontainers or Docker Compose. See [[Chat#连接详情（Connection Details）|Connection Details]].
+> The OpenAI auto-configurations now resolve the base URL and API key through a Spring Boot `ConnectionDetails` bean, `OpenAiConnectionDetails`. By default the bean is backed by the `spring.ai.openai.base-url` and `spring.ai.openai.api-key` properties, so existing configuration keeps working. Declaring your own `OpenAiConnectionDetails` bean supersedes those two properties, while the model-level overrides such as `spring.ai.openai.chat.base-url` and `spring.ai.openai.chat.api-key` still take precedence. This is the hook for pointing the OpenAI models at an OpenAI-compatible server running in a container, for example via Testcontainers or Docker Compose. See [[OpenAI Chat#连接详情（Connection Details）|Connection Details]].
 
 ### Bedrock Converse（Bedrock Converse）
 
@@ -641,10 +641,10 @@ spring:
 
 #### 变更：`MistralAiChatModel` 从消息组成部分构建消息（Changed: `MistralAiChatModel` Builds Its Messages from Message Parts）
 
-`MistralAiChatModel` 按数据块顺序把响应的每个内容数据块映射为一个 `MessagePart`：thinking 变为 `ReasoningPart`，文本变为 `TextPart`，引用项或图像数据块变为 `UnknownPart`；工具调用随后作为 `ToolCallPart` 排列。携带 Mistral 推理或其他 Mistral 数据块的助手消息会按组成部分顺序作为内容数据块回放，因此推理模型能拿回它的思考内容，这也是 Mistral 推荐的做法。带媒体的 `UserMessage` 的组成部分按顺序发送，因此文本和图像可以交错。参见[[Chat#推理内容（Reasoning Content）|推理内容]]。
+`MistralAiChatModel` 按数据块顺序把响应的每个内容数据块映射为一个 `MessagePart`：thinking 变为 `ReasoningPart`，文本变为 `TextPart`，引用项或图像数据块变为 `UnknownPart`；工具调用随后作为 `ToolCallPart` 排列。携带 Mistral 推理或其他 Mistral 数据块的助手消息会按组成部分顺序作为内容数据块回放，因此推理模型能拿回它的思考内容，这也是 Mistral 推荐的做法。带媒体的 `UserMessage` 的组成部分按顺序发送，因此文本和图像可以交错。参见[[Mistral AI Chat#推理内容（Reasoning Content）|推理内容]]。
 
 > [!quote]- 英文原文
-> `MistralAiChatModel` maps every content chunk of a response to one `MessagePart`, in chunk order: thinking becomes a `ReasoningPart`, text a `TextPart`, and a citation reference or an image chunk an `UnknownPart`; the tool calls follow as ``ToolCallPart`s. An assistant message that carries Mistral reasoning or other Mistral chunks is replayed as content chunks in part order, so a reasoning model gets its thinking back, as Mistral recommends. The parts of a `UserMessage`` with media are sent in their order, so text and images can interleave. See [[Chat#推理内容（Reasoning Content）|Reasoning Content]].
+> `MistralAiChatModel` maps every content chunk of a response to one `MessagePart`, in chunk order: thinking becomes a `ReasoningPart`, text a `TextPart`, and a citation reference or an image chunk an `UnknownPart`; the tool calls follow as ``ToolCallPart`s. An assistant message that carries Mistral reasoning or other Mistral chunks is replayed as content chunks in part order, so a reasoning model gets its thinking back, as Mistral recommends. The parts of a `UserMessage`` with media are sent in their order, so text and images can interleave. See [[Mistral AI Chat#推理内容（Reasoning Content）|Reasoning Content]].
 
 ##### 影响（Impact）
 
@@ -684,10 +684,10 @@ spring:
 
 #### 变更：`OllamaChatModel` 从消息组成部分构建消息（Changed: `OllamaChatModel` Builds Its Messages from Message Parts）
 
-`OllamaChatModel` 把响应消息映射为有序的消息组成部分：thinking 变为 `ReasoningPart`，content 变为 `TextPart`，每个工具调用变为 `ToolCallPart`，顺序即如此。带推理组成部分的助手消息会连同其思考一起回传给 Ollama，因此思考模型能看到它先前的推理，例如在工具调用循环的各个轮次之间。较早版本不会回传思考内容。参见[[Chat#思考模式（推理）（Thinking Mode (Reasoning)）|思考模式（推理）]]。
+`OllamaChatModel` 把响应消息映射为有序的消息组成部分：thinking 变为 `ReasoningPart`，content 变为 `TextPart`，每个工具调用变为 `ToolCallPart`，顺序即如此。带推理组成部分的助手消息会连同其思考一起回传给 Ollama，因此思考模型能看到它先前的推理，例如在工具调用循环的各个轮次之间。较早版本不会回传思考内容。参见[[Ollama Chat#思考模式（推理）（Thinking Mode (Reasoning)）|思考模式（推理）]]。
 
 > [!quote]- 英文原文
-> `OllamaChatModel` maps the response message to ordered message parts: the thinking becomes a `ReasoningPart`, the content a `TextPart`, and each tool call a `ToolCallPart`, in this order. An assistant message with reasoning parts is sent back to Ollama with its thinking, so a thinking model sees its earlier reasoning, for example across the rounds of a tool calling loop. Earlier versions did not send the thinking back. See [[Chat#思考模式（推理）（Thinking Mode (Reasoning)）|Thinking Mode (Reasoning)]].
+> `OllamaChatModel` maps the response message to ordered message parts: the thinking becomes a `ReasoningPart`, the content a `TextPart`, and each tool call a `ToolCallPart`, in this order. An assistant message with reasoning parts is sent back to Ollama with its thinking, so a thinking model sees its earlier reasoning, for example across the rounds of a tool calling loop. Earlier versions did not send the thinking back. See [[Ollama Chat#思考模式（推理）（Thinking Mode (Reasoning)）|Thinking Mode (Reasoning)]].
 
 ##### 影响（Impact）
 

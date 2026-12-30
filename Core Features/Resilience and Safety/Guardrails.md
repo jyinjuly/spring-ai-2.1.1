@@ -143,13 +143,13 @@ if (response.getYesNo("injection").isYes(0.8)) {
 > [!quote]- 英文原文
 > A [[Moderation Models|moderation model]] classifies text for potentially harmful content. You can call one on user input before you send it to a chat model, or on a response before you return it.
 
-- [[Moderation|OpenAI 审核]]
+- [[OpenAI Moderation|OpenAI 审核]]
 
-- [[Moderation|Mistral AI 审核]]
+- [[Mistral AI Moderation|Mistral AI 审核]]
 
 > [!quote]- 英文原文
-> - [[Moderation|OpenAI Moderation]]
+> - [[OpenAI Moderation|OpenAI Moderation]]
 >
-> - [[Moderation|Mistral AI Moderation]]
+> - [[Mistral AI Moderation|Mistral AI Moderation]]
 
 **来源**：[Guardrails](https://docs.spring.io/spring-ai/reference/resilience/guardrails.html) · Spring AI 2.1.1 · 译于 2026-12-20

@@ -31,7 +31,7 @@ translated_at: 2026-12-20
 
 ## 前置条件（Prerequisites）
 
-- 需要与 [[Chat#前置条件（Prerequisites）|Quixotic AI 聊天]]相同的 Java 25、JVM 参数和 Spring Boot 要求。
+- 需要与 [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI 聊天]]相同的 Java 25、JVM 参数和 Spring Boot 要求。
 
 - 类路径上需要一个决策模型系列：
 
@@ -42,7 +42,7 @@ translated_at: 2026-12-20
 | [vLLM Semantic Router d3](https://huggingface.co/ggml-org/vllm-d3-mini-GGUF)（edge、lite、nano 和 mini） | 文本和图像 | `jinfer-qwen35` |
 
 > [!quote]- 英文原文
-> - The same Java 25, JVM flags and Spring Boot requirements as [[Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
+> - The same Java 25, JVM flags and Spring Boot requirements as [[Quixotic AI Jinfer (Community) Chat#前置条件（Prerequisites）|Quixotic AI Chat]].
 >
 > - A decision model family on the classpath:
 >
@@ -52,17 +52,17 @@ translated_at: 2026-12-20
 > | [Liquid AI d1-Omni](https://huggingface.co/LiquidAI/d1-Omni-2B-GGUF) | Text, images, video and audio | `jinfer-lfm3` |
 > | [vLLM Semantic Router d3](https://huggingface.co/ggml-org/vllm-d3-mini-GGUF) (edge, lite, nano and mini) | Text and images | `jinfer-qwen35` |
 
-模型既可以配置为本地 `.gguf` 路径，也可以配置为[[Chat#模型引用（Model References）|模型引用]]，例如 `LiquidAI/d1-2B-GGUF:Q8_0`。模型引用会在应用程序启动时，或在你自行构建模型时下载，随后被缓存。无需 API 密钥或外部服务。
+模型既可以配置为本地 `.gguf` 路径，也可以配置为[[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）|模型引用]]，例如 `LiquidAI/d1-2B-GGUF:Q8_0`。模型引用会在应用程序启动时，或在你自行构建模型时下载，随后被缓存。无需 API 密钥或外部服务。
 
 > [!quote]- 英文原文
-> Models are configured as a local `.gguf` path or as a [[Chat#模型引用（Model References）|model reference]], such as `LiquidAI/d1-2B-GGUF:Q8_0`. A model reference is downloaded when the application starts, or when you build the model yourself, and then cached. No API key or external service is required.
+> Models are configured as a local `.gguf` path or as a [[Quixotic AI Jinfer (Community) Chat#模型引用（Model References）|model reference]], such as `LiquidAI/d1-2B-GGUF:Q8_0`. A model reference is downloaded when the application starts, or when you build the model yourself, and then cached. No API key or external service is required.
 
 ## 自动配置（Auto-configuration）
 
-添加 jinfer Spring Boot starter 和一个决策模型系列。按照 [[Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]]中的说明导入两个 BOM。
+添加 jinfer Spring Boot starter 和一个决策模型系列。按照 [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI 聊天]]中的说明导入两个 BOM。
 
 > [!quote]- 英文原文
-> Add the jinfer Spring Boot starter and a decision model family. Import both BOMs as shown in [[Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
+> Add the jinfer Spring Boot starter and a decision model family. Import both BOMs as shown in [[Quixotic AI Jinfer (Community) Chat#自动配置（Auto-configuration）|Quixotic AI Chat]].
 
 **Maven**
 
@@ -113,7 +113,7 @@ dependencies {
 | `spring.ai.jinfer.decision.model` | **必需。** 决策模型的本地 GGUF 路径或模型引用。 | - |
 | `spring.ai.jinfer.decision.companions.media` | 模型的多模态投影器（`mmproj`），以路径或模型引用指定。使用图像、视频和音频输入时必需。 | - |
 | `spring.ai.jinfer.decision.context-capacity` | 一次输入及其所有问题的 token 数上限；媒体嵌入的每一行计为一个 token。`0` 使用 4096，若模型的最大上下文长度更小则使用该长度。`-1` 使用模型的最大上下文长度。超过模型最大值的值会导致启动失败。 | `0` |
-| `spring.ai.jinfer.decision.independent` | 将一次调用中的每个问题都当作单独提问来回答。参见[[Decision#在一次调用中提出多个问题（Several Questions in One Call）\|在一次调用中提出多个问题]]。 | `false` |
+| `spring.ai.jinfer.decision.independent` | 将一次调用中的每个问题都当作单独提问来回答。参见[[Quixotic AI Jinfer (Community) Decision#在一次调用中提出多个问题（Several Questions in One Call）\|在一次调用中提出多个问题]]。 | `false` |
 
 > [!quote]- 英文原文
 > | Property | Description | Default |
@@ -122,7 +122,7 @@ dependencies {
 > | `spring.ai.jinfer.decision.model` | **Required.** A local GGUF path or a model reference for a decision model. | - |
 > | `spring.ai.jinfer.decision.companions.media` | The model’s multimodal projector (`mmproj`), given as a path or a model reference. Required for image, video and audio input. | - |
 > | `spring.ai.jinfer.decision.context-capacity` | The upper bound of an input together with its questions, in tokens, where each row of media embeddings counts as one token. `0` uses 4096, or the model’s maximum context length when it is smaller. `-1` uses the model’s maximum context length. A value above the model’s maximum fails at startup. | `0` |
-> | `spring.ai.jinfer.decision.independent` | Answers each question of a call as if it were asked alone. See [[Decision#在一次调用中提出多个问题（Several Questions in One Call）\|Several Questions in One Call]]. | `false` |
+> | `spring.ai.jinfer.decision.independent` | Answers each question of a call as if it were asked alone. See [[Quixotic AI Jinfer (Community) Decision#在一次调用中提出多个问题（Several Questions in One Call）\|Several Questions in One Call]]. | `false` |
 
 Liquid AI 的 d1 配置如下所示，其中包含用于图像和视频输入的投影器：
 
@@ -343,16 +343,16 @@ try (var decisionModel = JinferDecisionModel.builder()
 
 ## 相关页面（Related Pages）
 
-- [[Chat|Quixotic AI 聊天]]
+- [[Quixotic AI Jinfer (Community) Chat|Quixotic AI 聊天]]
 
-- [[Embeddings|Quixotic AI 嵌入与重排序]]
+- [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI 嵌入与重排序]]
 
 - [[Decision Models|决策模型 API]]
 
 > [!quote]- 英文原文
-> - [[Chat|Quixotic AI Chat]]
+> - [[Quixotic AI Jinfer (Community) Chat|Quixotic AI Chat]]
 >
-> - [[Embeddings|Quixotic AI Embeddings and Reranking]]
+> - [[Quixotic AI Jinfer (Community) Embeddings|Quixotic AI Embeddings and Reranking]]
 >
 > - [[Decision Models|Decision Model API]]
 

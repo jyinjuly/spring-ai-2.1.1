@@ -13,10 +13,10 @@ translated_at: 2026-12-20
 
 > 阅读约定：正文以中文为主；每段之后的折叠块「英文原文」为对应英文原文，点击展开即可核对；表格、列表按整块折叠；代码保持原样。
 
-Spring AI 通过 `OpenAiResponsesChatModel` 支持 OpenAI 的 Responses API（`/v1/responses`）。它是继 [[Chat|OpenAI Chat]] 中所述的 Chat Completions 之后的第二个 OpenAI `ChatModel`。
+Spring AI 通过 `OpenAiResponsesChatModel` 支持 OpenAI 的 Responses API（`/v1/responses`）。它是继 [[OpenAI Chat|OpenAI Chat]] 中所述的 Chat Completions 之后的第二个 OpenAI `ChatModel`。
 
 > [!quote]- 英文原文
-> Spring AI supports OpenAI’s Responses API (`/v1/responses`) through `OpenAiResponsesChatModel`, a second OpenAI `ChatModel` alongside the Chat Completions one described in [[Chat|OpenAI Chat]].
+> Spring AI supports OpenAI’s Responses API (`/v1/responses`) through `OpenAiResponsesChatModel`, a second OpenAI `ChatModel` alongside the Chat Completions one described in [[OpenAI Chat|OpenAI Chat]].
 
 Responses API 是 OpenAI 新能力率先落地的端点。选择它有两个原因：
 
@@ -49,10 +49,10 @@ Responses API 是 OpenAI 新能力率先落地的端点。选择它有两个原�
 
 ## 前置条件（Prerequisites）
 
-与 [[Chat|OpenAI Chat]] 相同：通过 `spring.ai.openai.api-key` 设置 API 密钥，并在类路径上引入 `spring-ai-starter-model-openai` starter。
+与 [[OpenAI Chat|OpenAI Chat]] 相同：通过 `spring.ai.openai.api-key` 设置 API 密钥，并在类路径上引入 `spring-ai-starter-model-openai` starter。
 
 > [!quote]- 英文原文
-> The same as for [[Chat|OpenAI Chat]]: an API key set through `spring.ai.openai.api-key`, and the `spring-ai-starter-model-openai` starter on the classpath.
+> The same as for [[OpenAI Chat|OpenAI Chat]]: an API key set through `spring.ai.openai.api-key`, and the `spring-ai-starter-model-openai` starter on the classpath.
 
 ```xml
 <dependency>

@@ -18,12 +18,12 @@ translated_at: 2026-12-20
 > [!quote]- 英文原文
 > The `spring-ai-vertex-ai-embedding` module provides embedding models hosted on Google Cloud Vertex AI. Add the `spring-ai-starter-model-vertex-ai-embedding` starter to auto-configure it.
 
-- [[Text Embeddings|文本嵌入]]
+- [[Google Vertex AI Text Embeddings|文本嵌入]]
 
 - [[Multimodal Embeddings|多模态嵌入]]
 
 > [!quote]- 英文原文
-> - [[Text Embeddings]]
+> - [[Google Vertex AI Text Embeddings]]
 >
 > - [[Multimodal Embeddings]]
 

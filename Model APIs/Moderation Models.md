@@ -102,14 +102,14 @@ ModerationResponse response = moderationModel.call(new ModerationPrompt("Text to
 
 ## 可用的实现（Available Implementations）
 
-- [[Moderation|OpenAI 审核]]
+- [[OpenAI Moderation|OpenAI 审核]]
 
-- [[Moderation|Mistral AI 审核]]
+- [[Mistral AI Moderation|Mistral AI 审核]]
 
 > [!quote]- 英文原文
-> - [[Moderation|OpenAI Moderation]]
+> - [[OpenAI Moderation|OpenAI Moderation]]
 >
-> - [[Moderation|Mistral AI Moderation]]
+> - [[Mistral AI Moderation|Mistral AI Moderation]]
 
 对于审核模型未覆盖的检查（例如提示词注入），[[Decision Models|决策模型]] 也可以充当护栏。
 

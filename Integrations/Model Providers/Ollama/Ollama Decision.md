@@ -57,10 +57,10 @@ ollama pull d1-omni:600m
 > [!quote]- 英文原文
 > To check that a model supports decisions, run `ollama show <model-name>`: its capabilities include `decision`.
 
-Spring AI 也可以在启动时为你拉取模型，如[[Decision#自动拉取模型（Auto-pulling Models）|自动拉取模型]]所述。
+Spring AI 也可以在启动时为你拉取模型，如[[Ollama Decision#自动拉取模型（Auto-pulling Models）|自动拉取模型]]所述。
 
 > [!quote]- 英文原文
-> Spring AI can also pull the model for you at startup, as described in [[Decision#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
+> Spring AI can also pull the model for you at startup, as described in [[Ollama Decision#自动拉取模型（Auto-pulling Models）|Auto-pulling Models]].
 
 ## 自动配置（Auto-configuration）
 
@@ -92,10 +92,10 @@ dependencies {
 > [!quote]- 英文原文
 > Refer to the [[Project Setup#依赖管理（Dependency Management）|Dependency Management]] section to add the Spring AI BOM to your build file.
 
-该 starter 包含决策模型所需的 `spring-ai-systemone` 模块。如果你的应用不使用决策模型，请按[[Decision#决策属性（Decision Properties）|决策属性]]中的说明，用 `spring.ai.model.decision=none` 关闭其自动配置。
+该 starter 包含决策模型所需的 `spring-ai-systemone` 模块。如果你的应用不使用决策模型，请按[[Ollama Decision#决策属性（Decision Properties）|决策属性]]中的说明，用 `spring.ai.model.decision=none` 关闭其自动配置。
 
 > [!quote]- 英文原文
-> The starter includes the `spring-ai-systemone` module that the decision model needs. If your application doesn’t use the decision model, turn off its auto-configuration with `spring.ai.model.decision=none`, as described in [[Decision#决策属性（Decision Properties）|Decision Properties]].
+> The starter includes the `spring-ai-systemone` module that the decision model needs. If your application doesn’t use the decision model, turn off its auto-configuration with `spring.ai.model.decision=none`, as described in [[Ollama Decision#决策属性（Decision Properties）|Decision Properties]].
 
 ### 连接属性（Connection Properties）
 
@@ -118,7 +118,7 @@ dependencies {
 > [!quote]- 英文原文
 > The decision model sends its requests to the same Ollama server as the chat and embedding models. Ollama needs no API key, so the auto-configuration gives the `SystemOneClient` a placeholder key.
 
-以下属性用于配置 Ollama 的初始化以及[[Decision#自动拉取模型（Auto-pulling Models）|模型的自动拉取]]。
+以下属性用于配置 Ollama 的初始化以及[[Ollama Decision#自动拉取模型（Auto-pulling Models）|模型的自动拉取]]。
 
 | 属性 | 描述 | 默认值 |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ dependencies {
 | spring.ai.ollama.init.decision.additional-models | 除通过 `spring.ai.ollama.decision.model` 设置的模型外，还要拉取的其他决策模型。 | `[]` |
 
 > [!quote]- 英文原文
-> The following properties configure the Ollama initialization and the [[Decision#自动拉取模型（Auto-pulling Models）|automatic pulling of models]].
+> The following properties configure the Ollama initialization and the [[Ollama Decision#自动拉取模型（Auto-pulling Models）|automatic pulling of models]].
 >
 > | Property | Description | Default |
 > | --- | --- | --- |
@@ -172,10 +172,10 @@ dependencies {
 > | spring.ai.ollama.decision.model | The name of the decision model to use. | `d1-omni:600m` |
 
 > [!tip] 提示
-> 你可以使用 `DecisionPrompt` 的[[Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.ollama.decision.model` 属性。
+> 你可以使用 `DecisionPrompt` 的[[Ollama Decision#运行时选项（Runtime Options）|运行时选项]]，为单次调用更改 `spring.ai.ollama.decision.model` 属性。
 
 > [!quote]- 英文原文
-> You can change the `spring.ai.ollama.decision.model` property for one call, with the [[Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
+> You can change the `spring.ai.ollama.decision.model` property for one call, with the [[Ollama Decision#运行时选项（Runtime Options）|Runtime Options]] of the `DecisionPrompt`.
 
 ## 运行时选项（Runtime Options）
 
@@ -223,10 +223,10 @@ int satisfaction = response.getScore("satisfaction").getNearestLevel();
 
 ## 自动拉取模型（Auto-pulling Models）
 
-当你的 Ollama 实例中没有模型时，Spring AI 可以自动拉取它们。拉取策略、超时时间和最大重试次数与[[Chat#自动拉取模型（Auto-pulling Models）|聊天模型]]相同。
+当你的 Ollama 实例中没有模型时，Spring AI 可以自动拉取它们。拉取策略、超时时间和最大重试次数与[[Ollama Chat#自动拉取模型（Auto-pulling Models）|聊天模型]]相同。
 
 > [!quote]- 英文原文
-> Spring AI can pull models automatically when they are not available in your Ollama instance. The strategies, the timeout and the maximum number of retries are the same as for the [[Chat#自动拉取模型（Auto-pulling Models）|chat models]].
+> Spring AI can pull models automatically when they are not available in your Ollama instance. The strategies, the timeout and the maximum number of retries are the same as for the [[Ollama Chat#自动拉取模型（Auto-pulling Models）|chat models]].
 
 你可以在启动时拉取更多决策模型，例如在运行时才选择的模型：
 

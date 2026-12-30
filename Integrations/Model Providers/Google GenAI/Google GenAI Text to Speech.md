@@ -173,10 +173,10 @@ spring.ai.model.audio.speech=google-genai
 > | spring.ai.google.genai.tts.audio-encoding | The format of the audio byte stream. The Gemini-TTS models always produce 24 kHz, 16-bit, mono PCM audio; `PCM` returns the raw bytes and `LINEAR16` wraps them in a WAV header. One of `LINEAR16`, `PCM`. | LINEAR16 |
 
 > [!note] 说明
-> Google GenAI SDK 还通过 `speechConfig.voiceConfig.replicatedVoiceConfig` 支持语音克隆（一段语音样本加上一份录制好的同意声明）。这通过 `GoogleGenAiAudioSpeechOptions.ReplicatedVoice` 以编程方式提供（参见[[Text to Speech#运行时选项（Runtime Options）|运行时选项]]），不能通过配置属性绑定。
+> Google GenAI SDK 还通过 `speechConfig.voiceConfig.replicatedVoiceConfig` 支持语音克隆（一段语音样本加上一份录制好的同意声明）。这通过 `GoogleGenAiAudioSpeechOptions.ReplicatedVoice` 以编程方式提供（参见[[Google GenAI Text to Speech#运行时选项（Runtime Options）|运行时选项]]），不能通过配置属性绑定。
 
 > [!quote]- 英文原文
-> The Google GenAI SDK also supports voice cloning through `speechConfig.voiceConfig.replicatedVoiceConfig` (a voice sample plus a recorded consent). This is exposed programmatically via `GoogleGenAiAudioSpeechOptions.ReplicatedVoice` (see [[Text to Speech#运行时选项（Runtime Options）|Runtime Options]]) and is not bindable through configuration properties.
+> The Google GenAI SDK also supports voice cloning through `speechConfig.voiceConfig.replicatedVoiceConfig` (a voice sample plus a recorded consent). This is exposed programmatically via `GoogleGenAiAudioSpeechOptions.ReplicatedVoice` (see [[Google GenAI Text to Speech#运行时选项（Runtime Options）|Runtime Options]]) and is not bindable through configuration properties.
 
 > [!tip] 提示
 > Gemini-TTS 模型仅通过自然语言进行引导：不存在 `speed`、`pitch` 或音量参数。请通过文本本身或 `style-prompt` 选项来控制语调、语速、口音和情感。
