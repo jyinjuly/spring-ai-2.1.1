@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.openai;
+package com.tengeer.springai.integrations.modelproviders.googlegenai;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOpenAI%2FEmbeddings.md)
+ * 对应文档：[Google GenAI Chat](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FGoogle%20GenAI%2FGoogle%20GenAI%20Chat.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class EmbeddingsTest {
+class GoogleGenAIChatTest {
 
     @LocalServerPort
     private int port;

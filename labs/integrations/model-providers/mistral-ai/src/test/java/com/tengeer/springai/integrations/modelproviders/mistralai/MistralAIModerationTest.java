@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.openai;
+package com.tengeer.springai.integrations.modelproviders.mistralai;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Chat](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOpenAI%2FChat.md)
+ * 对应文档：[Mistral AI Moderation](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FMistral%20AI%2FMistral%20AI%20Moderation.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class ChatTest {
+class MistralAIModerationTest {
 
     @LocalServerPort
     private int port;

@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.googlegenai;
+package com.tengeer.springai.integrations.modelproviders.quixoticaijinfercommunity;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Transcription](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FGoogle%20GenAI%2FTranscription.md)
+ * 对应文档：[Quixotic AI Jinfer (Community) Chat](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FQuixotic%20AI%20Jinfer%20%28Community%29%2FQuixotic%20AI%20Jinfer%20%28Community%29%20Chat.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class TranscriptionTest {
+class QuixoticAIJinferCommunityChatTest {
 
     @LocalServerPort
     private int port;

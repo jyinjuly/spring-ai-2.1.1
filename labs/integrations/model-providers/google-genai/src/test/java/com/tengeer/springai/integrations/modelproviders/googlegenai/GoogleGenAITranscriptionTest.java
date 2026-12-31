@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Text Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FGoogle%20GenAI%2FText%20Embeddings.md)
+ * 对应文档：[Google GenAI Transcription](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FGoogle%20GenAI%2FGoogle%20GenAI%20Transcription.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class TextEmbeddingsTest {
+class GoogleGenAITranscriptionTest {
 
     @LocalServerPort
     private int port;

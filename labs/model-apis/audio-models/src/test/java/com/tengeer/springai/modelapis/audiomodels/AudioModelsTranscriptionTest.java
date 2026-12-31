@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.quixoticaijinfercommunity;
+package com.tengeer.springai.modelapis.audiomodels;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Text to Speech](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FQuixotic%20AI%20Jinfer%20%28Community%29%2FText%20to%20Speech.md)
+ * 对应文档：[Audio Models Transcription](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Model%20APIs%2FAudio%20Models%2FAudio%20Models%20Transcription.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class TextToSpeechTest {
+class AudioModelsTranscriptionTest {
 
     @LocalServerPort
     private int port;

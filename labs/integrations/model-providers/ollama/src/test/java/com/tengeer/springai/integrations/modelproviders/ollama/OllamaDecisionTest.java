@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.mistralai;
+package com.tengeer.springai.integrations.modelproviders.ollama;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FMistral%20AI%2FEmbeddings.md)
+ * 对应文档：[Ollama Decision](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOllama%2FOllama%20Decision.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class EmbeddingsTest {
+class OllamaDecisionTest {
 
     @LocalServerPort
     private int port;

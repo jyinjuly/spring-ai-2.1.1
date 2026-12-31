@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.jitllmcommunity;
+package com.tengeer.springai.integrations.modelproviders.mistralai;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Chat](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FjitLLM%20%28Community%29%2FChat.md)
+ * 对应文档：[Mistral AI Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FMistral%20AI%2FMistral%20AI%20Embeddings.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class ChatTest {
+class MistralAIEmbeddingsTest {
 
     @LocalServerPort
     private int port;

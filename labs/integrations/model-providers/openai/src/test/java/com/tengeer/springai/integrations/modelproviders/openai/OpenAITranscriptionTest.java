@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.ollama;
+package com.tengeer.springai.integrations.modelproviders.openai;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Decision](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOllama%2FDecision.md)
+ * 对应文档：[OpenAI Transcription](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOpenAI%2FOpenAI%20Transcription.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class DecisionTest {
+class OpenAITranscriptionTest {
 
     @LocalServerPort
     private int port;

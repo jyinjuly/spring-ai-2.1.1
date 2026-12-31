@@ -4,17 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "02138f0450cec4b6",
+        "id": "66b8e9695c1393e1",
         "type": "tabs",
         "children": [
           {
-            "id": "5ed16ac9a9801d32",
+            "id": "72041e19588bd7f5",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Integrations/Model Providers/Mistral AI/Mistral AI Moderation.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "Mistral AI Moderation"
             }
           }
         ]
@@ -157,6 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
+                "file": "Integrations/Model Providers/Mistral AI/Mistral AI Moderation.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -244,8 +252,10 @@
       "code-linker:Code index": false
     }
   },
-  "active": "5ed16ac9a9801d32",
+  "active": "72041e19588bd7f5",
   "lastOpenFiles": [
+    "Integrations/Model Providers/Mistral AI/Mistral AI Chat.md",
+    "Integrations/Model Providers/Mistral AI/Mistral AI Embeddings.md",
     "Core Features/Retrieval Augmented Generation/ETL Pipeline/ETL Pipeline.md",
     "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/ETLPipelineTest.class",
     "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/WritersTest.class",
@@ -279,7 +289,6 @@
     "Integrations/Model Providers/OpenAI/Transcription.md",
     "Integrations/Model Providers/OpenAI/Text to Speech.md",
     "Integrations/Model Providers/OpenAI/Embeddings.md",
-    "Integrations/Model Providers/OpenAI/Decision.md",
-    "Integrations/Model Providers/OpenAI/Chat.md"
+    "Integrations/Model Providers/OpenAI/Decision.md"
   ]
 }

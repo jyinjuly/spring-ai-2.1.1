@@ -1,4 +1,4 @@
-package com.tengeer.springai.integrations.modelproviders.ollama;
+package com.tengeer.springai.integrations.modelproviders.quixoticaijinfercommunity;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
@@ -6,11 +6,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
- * 对应文档：[Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FOllama%2FEmbeddings.md)
+ * 对应文档：[Quixotic AI Jinfer (Community) Embeddings](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Integrations%2FModel%20Providers%2FQuixotic%20AI%20Jinfer%20%28Community%29%2FQuixotic%20AI%20Jinfer%20%28Community%29%20Embeddings.md)
  */
 @Slf4j
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-class EmbeddingsTest {
+class QuixoticAIJinferCommunityEmbeddingsTest {
 
     @LocalServerPort
     private int port;
