@@ -124,6 +124,8 @@ ETL 管道由以下接口和实现组成。详细的 ETL 类图见 [[ETL Pipelin
 > [!quote]- 英文原文
 > Provides a source of documents from diverse origins.
 
+[documentReader](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.etlpipeline.ETLPipelineTest.documentReader)  ^s9hvox
+
 ```java
 public interface DocumentReader extends Supplier<List<Document>> {
 
@@ -140,6 +142,8 @@ public interface DocumentReader extends Supplier<List<Document>> {
 > [!quote]- 英文原文
 > Transforms a batch of documents as part of the processing workflow.
 
+[documentTransformer](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.etlpipeline.ETLPipelineTest.documentTransformer)  ^0unmw7
+
 ```java
 public interface DocumentTransformer extends Function<List<Document>, List<Document>> {
 
@@ -155,6 +159,8 @@ public interface DocumentTransformer extends Function<List<Document>, List<Docum
 
 > [!quote]- 英文原文
 > Manages the final stage of the ETL process, preparing documents for storage.
+
+[documentWriter](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.etlpipeline.ETLPipelineTest.documentWriter)  ^4e4di0
 
 ```java
 public interface DocumentWriter extends Consumer<List<Document>> {

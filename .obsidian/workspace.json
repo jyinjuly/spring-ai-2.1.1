@@ -4,24 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "b8dc539a5c26e906",
+        "id": "02138f0450cec4b6",
         "type": "tabs",
         "children": [
           {
-            "id": "cc26813be1820d30",
+            "id": "5ed16ac9a9801d32",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Core Features/Retrieval Augmented Generation/Modular RAG.md",
-                "mode": "preview",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Modular RAG"
+              "title": "新标签页"
             }
           }
         ]
@@ -164,7 +157,6 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Core Features/Retrieval Augmented Generation/Modular RAG.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -252,22 +244,22 @@
       "code-linker:Code index": false
     }
   },
-  "active": "cc26813be1820d30",
+  "active": "5ed16ac9a9801d32",
   "lastOpenFiles": [
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.java~",
+    "Core Features/Retrieval Augmented Generation/ETL Pipeline/ETL Pipeline.md",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/ETLPipelineTest.class",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/WritersTest.class",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/TransformersTest.class",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai/corefeatures",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer/springai",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com/tengeer",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/test-classes/com",
+    "labs/core-features/retrieval-augmented-generation/etl-pipeline/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/etlpipeline/ETLPipelineApplication.class",
+    "Core Features/Retrieval Augmented Generation/Modular RAG.md",
     "Integrations/Model Providers/System One.md",
     "Model APIs/Decision Models.md",
-    "Core Features/Retrieval Augmented Generation/Modular RAG.md",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/SemanticCachingTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RAGTestsApplication.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
     "Integrations/Model Providers/Ollama/Ollama Decision.md",
     "Integrations/Model Providers/Model Providers.md",
     "Get Started/Project Setup.md",
@@ -288,7 +280,6 @@
     "Integrations/Model Providers/OpenAI/Text to Speech.md",
     "Integrations/Model Providers/OpenAI/Embeddings.md",
     "Integrations/Model Providers/OpenAI/Decision.md",
-    "Integrations/Model Providers/OpenAI/Chat.md",
-    "Integrations/Model Providers/Ollama/Embeddings.md"
+    "Integrations/Model Providers/OpenAI/Chat.md"
   ]
 }
