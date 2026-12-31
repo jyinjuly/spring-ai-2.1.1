@@ -7,9 +7,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.UserMessage;
+import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.decision.DecisionModel;
+import org.springframework.ai.decision.question.YesNoQuestion;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.rag.Query;
+import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
+import org.springframework.ai.rag.generation.augmentation.ContextualQueryAugmenter;
+import org.springframework.ai.rag.postretrieval.document.DecisionDocumentFilter;
+import org.springframework.ai.rag.postretrieval.document.DecisionDocumentReranker;
 import org.springframework.ai.rag.preretrieval.query.expansion.MultiQueryExpander;
 import org.springframework.ai.rag.preretrieval.query.transformation.CompressionQueryTransformer;
 import org.springframework.ai.rag.preretrieval.query.transformation.QueryTransformer;
@@ -32,6 +39,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * 对应文档：[Modular RAG](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FModular%20RAG.md)
@@ -238,6 +246,111 @@ class ModularRAGTest {
         log.info(JSONObject.toJSONString(documents));
     }
 
+    /**
+     * [Modular RAG](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FModular%20RAG.md&block=mfor7i)
+     */
+    @Test
+    void decisionDocumentReranker() {
+        DocumentRetriever documentRetriever = VectorStoreDocumentRetriever.builder()
+                .vectorStore(vectorStore)
+                .topK(10)
+                .build();
 
+        Query query = new Query("帮我查询一下李芊昊在哪所学校就读。");
+        List<Document> candidates = documentRetriever.retrieve(query);
+        log.info("Retrieved {} candidates before reranking", candidates.size());
+
+        DecisionDocumentReranker documentReranker = DecisionDocumentReranker.builder(decisionModel)
+                .topK(3)
+                .minimumScore(0.5)
+                .question(YesNoQuestion.builder() // 可选项，DecisionDocumentReranker 包含默认的 YesNoQuestion
+                        .text("""
+                                Does the following passage answer the query?
+                                Query: {query}
+                                Passage: {passage}
+                                Answer yes only if the passage contains the direct answer.
+                                """)
+                        .whenYes("The passage directly answers the query")
+                        .whenNo("The passage does not directly answer the query")
+                        .build())
+                .build();
+
+        List<Document> reranked = documentReranker.process(query, candidates);
+        log.info("Reranked result ({} docs): {}", reranked.size(), JSONObject.toJSONString(reranked));
+    }
+
+    /**
+     * [Modular RAG](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FModular%20RAG.md&block=5cfs9f)
+     */
+    @Test
+    void decisionDocumentFilter() {
+        DocumentRetriever documentRetriever = VectorStoreDocumentRetriever.builder()
+                .vectorStore(vectorStore)
+                .topK(10)
+                .build();
+
+        Query query = new Query("帮我查询一下李芊昊在哪所学校就读。");
+        List<Document> candidates = documentRetriever.retrieve(query);
+        log.info("Retrieved {} candidates before filtering", candidates.size());
+
+        DecisionDocumentFilter documentFilter = DecisionDocumentFilter.builder(decisionModel)
+                .policy(new DecisionDocumentFilter.Policy(0.70d, 0.70d, 0.45d, 0.55d))
+                .failClosed(true) // 模型筛不了就丢弃，宁可不用也不放行
+                .build();
+
+        List<Document> filtered = documentFilter.process(query, candidates);
+        log.info("Filtered result ({} docs): {}", filtered.size(), JSONObject.toJSONString(filtered));
+    }
+
+    /**
+     * [Modular RAG](obsidian://adv-uri?vault=spring-ai-2.1.1&filepath=Core%20Features%2FRetrieval%20Augmented%20Generation%2FModular%20RAG.md&block=xjyvug)
+     */
+    @Test
+    void contextualQueryAugmenter() {
+        String sessionId = UUID.randomUUID().toString();
+
+        RetrievalAugmentationAdvisor retrievalAugmentationAdvisor = RetrievalAugmentationAdvisor.builder()
+                .documentRetriever(VectorStoreDocumentRetriever.builder()
+                        .similarityThreshold(0.5)
+                        .vectorStore(vectorStore)
+                        .build())
+                .queryAugmenter(ContextualQueryAugmenter.builder()
+                        .allowEmptyContext(false) // false: 当检索不到文档时，用户查询被替换为 emptyContextPromptTemplate; true: 当检索不到文档时，用户查询保持不变。
+                        .emptyContextPromptTemplate(new PromptTemplate("""
+                                The user query is outside your knowledge base.
+                                Politely inform the user that you can't answer it.
+                                """))
+                        .documentFormatter(documents -> "李芊昊就读于清华大学计算机专业。") // 当检索不到文档时不会执行
+                        .promptTemplate(new PromptTemplate( // 当检索不到文档时不会执行
+                                """
+                                Context information is below.
+                    
+                                ---------------------
+                                {context}
+                                ---------------------
+                    
+                                Given the context information and no prior knowledge, answer the query.
+                    
+                                Follow these rules:
+                    
+                                1. If the answer is not in the context, just say that you don't know.
+                                2. Avoid statements like "Based on the context..." or "The provided information...".
+                    
+                                Query: {query}
+                    
+                                Answer:
+                                """))
+                        .build())
+                .build();
+
+        ChatResponse chatResponse = this.chatClient.prompt("帮我查询一下李芊昊在哪所学校就读。")
+                .advisors(SessionAdvisors.session(sessionId))
+                .advisors(retrievalAugmentationAdvisor)
+                .call()
+                .chatResponse();
+
+        log.info(JSONObject.toJSONString(chatResponse.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT)));
+        log.info(chatResponse.getResult().getOutput().getText());
+    }
 
 }

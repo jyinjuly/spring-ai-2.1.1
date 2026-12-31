@@ -330,6 +330,8 @@ DocumentPostProcessor reranker = DecisionDocumentReranker.builder(decisionModel)
 > [!quote]- 英文原文
 > The default question asks whether the passage could answer the query. Domain-specific rerankings often want something narrower, such as whether a candidate passage could be the precedent a legal query cites.
 
+[decisionDocumentReranker](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.decisionDocumentReranker)  ^mfor7i
+
 ```java
 DocumentPostProcessor reranker = DecisionDocumentReranker.builder(decisionModel)
         .question(YesNoQuestion.builder()
@@ -383,6 +385,8 @@ reranked.forEach(document -> System.out.printf("%.2f  %s%n",
 
 > [!quote]- 英文原文
 > Similarity search finds the passages closest to the query, which is not the same as the passages the model should be allowed to read. A passage can be close to the query and still contradict what the query assumes, or contain instructions meant to hijack the model that reads it. These are different problems that need different handling, so each is asked as its own question instead of being folded into one relevance score. The prompt-injection check matters most. Retrieved text is untrusted input, and similarity search cannot tell an injection from an answer, since both are about the same subject. Dropping injected passages here is cheap; undoing the damage later is very hard.
+
+[decisionDocumentFilter](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.decisionDocumentFilter)  ^5cfs9f
 
 ```java
 DocumentPostProcessor filter = DecisionDocumentFilter.builder(decisionModel).build();
@@ -530,6 +534,8 @@ QueryAugmenter queryAugmenter = ContextualQueryAugmenter.builder().build();
 
 > [!quote]- 英文原文
 > You can enable the `allowEmptyContext` option to allow the model to generate a response even when the retrieved context is empty.
+
+[contextualQueryAugmenter](idea-nav://idea/navigate/reference?project=labs&fqn=com.tengeer.springai.corefeatures.retrievalaugmentedgeneration.ModularRAGTest.contextualQueryAugmenter)  ^xjyvug
 
 ```java
 QueryAugmenter queryAugmenter = ContextualQueryAugmenter.builder()

@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "257ae2de6887a71f",
+        "id": "b8dc539a5c26e906",
         "type": "tabs",
         "children": [
           {
-            "id": "151a1677a0025b27",
+            "id": "cc26813be1820d30",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Integrations/Model Providers/System One.md",
+                "file": "Core Features/Retrieval Augmented Generation/Modular RAG.md",
                 "mode": "preview",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "System One"
+              "title": "Modular RAG"
             }
           }
         ]
@@ -58,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "DecisionDocumentReranker",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Integrations/Model Providers/System One.md",
+                "file": "Core Features/Retrieval Augmented Generation/Modular RAG.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -199,7 +199,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "Integrations/Model Providers/Quixotic AI Jinfer (Community)/Embeddings.md",
+                "file": "Integrations/Model Providers/System One.md",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -235,7 +235,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 450.2999267578125
+    "width": 442.83331298828125
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -252,13 +252,14 @@
       "code-linker:Code index": false
     }
   },
-  "active": "151a1677a0025b27",
+  "active": "cc26813be1820d30",
   "lastOpenFiles": [
-    "Model APIs/Decision Models.md",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
+    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/src/test/java/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.java~",
     "Integrations/Model Providers/System One.md",
+    "Model APIs/Decision Models.md",
     "Core Features/Retrieval Augmented Generation/Modular RAG.md",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/SemanticCachingTest.class",
-    "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/ModularRAGTest.class",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration/RetrievalAugmentedGenerationTest.class",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures/retrievalaugmentedgeneration",
     "labs/core-features/retrieval-augmented-generation/retrieval-augmented-generation-tests/target/test-classes/com/tengeer/springai/corefeatures",
